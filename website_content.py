@@ -176,7 +176,6 @@ ADVENTURE_ORDER_PER_LEVEL_OLD = {
     8: [
         'repeat_command',
         'story',
-        'years',
         'songs',
         'music',
         'dishes',
@@ -198,6 +197,7 @@ ADVENTURE_ORDER_PER_LEVEL_OLD = {
         'music',
         'if_command',
         'story',
+        'years',
         'restaurant',
         'turtle',
         'turtle_draw_it',
