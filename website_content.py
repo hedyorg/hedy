@@ -265,7 +265,6 @@ ADVENTURE_ORDER_PER_LEVEL_OLD = {
         'quizmaster',
         'operators',
         'carnival',
-        'for_command',
         'debugging',
         'hospital',
         'free_play'
