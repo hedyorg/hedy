@@ -1,70 +1,101 @@
 adventures:
     story:
-        name: Hikaye
+        name: hikaye
         default_save_name: Hikaye
         description: Kısa bir hikaye oluşturun
         levels:
             1:
                 story_text: |
-                    Seviye 1'de, kendi oluşturduğunuz farklı bir ana karakterle bir hikaye oluşturabilirsiniz.
+                    1. seviyede ana karakterini her seferinde kendi belirlediğin bir hikaye yazabilirsin.
 
-                    İlk satırda `{ask}` kullanın ve hikayenin ana karakterinin kim olacağını sorun.
+                    İlk satırda `{ask}` ile hikayenin ana karakterinin kim olacağını sor. Karakterin adını kullanmak istediğinde `{answer}` yaz.
                 example_code: |
                     ```
                     {ask} Bu hikayenin ana karakteri kim?
-                    {print} Ana karakter şimdi ormanda yürüyecek
-                    {print} Biraz korkmuşlar, {answer}
-                    {print} Her yerde çılgın sesler duyuyorlar.
-                    {print} Buranın perili bir orman olmasından korkuyorlar.
+                    {print} {answer} şimdi ormanda yürüyecek
+                    {print} {answer} biraz korkuyor ama yürümeye devam ediyor
+                    {print} {answer} her yerden tuhaf sesler duyuyor
+                    {print} Buranın perili bir orman olmasından korkuyor
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Şimdi en az 6 satır koddan oluşan kendi hikayenizi oluşturun.
+                    Şimdi en az 6 satır koddan oluşan kendi hikayeni yaz.
                     Bu hikaye örnek kod ile aynı olamaz.
-                    En az bir tane `{ask}` ve bir tane `{answer}` komutu kullanın.
-                    İstediğiniz herhangi bir konu hakkında yapabilirsiniz.
-                    Aklınıza bir konu gelmiyorsa, seçeneklerimizden birini kullanın: sinemaya gitmek, bir spor karşılaşması veya hayvanat bahçesinde bir gün.
+                    En az bir tane `{ask}` ve bir tane `{answer}` kullan.
+                    İstediğin herhangi bir konu hakkında yazabilirsin.
+                    Aklına bir konu gelmiyorsa, seçeneklerimizden birini kullan: sinemaya gitmek, bir spor karşılaşması veya hayvanat bahçesinde bir gün.
+                answer_code: |
+                    ```
+                    {print} Bir gün hayvanat bahçesine gittim
+                    {ask} İlk hangi hayvanı gördüm?
+                    {print} Önce bir {answer} gördüm
+                    {print} Sonra bir penguen gördüm
+                    {print} Öğle yemeği yiyordu
+                    {ask} Penguen ne yiyordu?
+                    {print} Penguen öğle yemeğinde {answer} yiyordu
+                    ```
             2:
                 story_text: |
-                    Bu 2. seviyede, hikayenizi daha eğlenceli hale getirebilirsiniz. Ana karakterinizin adı artık cümle içinde herhangi bir yerde olabilir.
+                    2. seviyede hikayeni daha eğlenceli hale getirebilirsin. Ana karakterinin adı artık cümlenin herhangi bir yerinde olabilir.
 
-                    Bunun için birazcık daha fazla programlamanız gerekiyor. İlk önce ana karakterinize isim vermelisiniz.
+                    Bunun için biraz daha programlaman gerekiyor. Önce ana karakterine bir ad vermelisin.
 
-                    Daha sonra bu ismi cümle içinde herhangi bir yere koyabilirsiniz.
+                    Sonra bu adı cümlenin herhangi bir yerine koyabilirsin.
                 example_code: |-
                     ```
                     isim {is} {ask} Ana karakterin adı nedir?
                     {print} isim şimdi ormanda koşacak
                     {print} isim biraz korkuyor
-                    {print} Aniden çılgın bir ses duydu....
+                    {print} Aniden tuhaf bir ses duyuyor...
                     {sleep}
                     {print} isim buranın perili bir orman olmasından korkuyor
                     ```
+                story_text_2: |
+                    ### Alıştırma
+                    Şimdi önceki seviyede yazdığın kendi hikayene değişken ekleme zamanı.
+                    1\. seviyedeki hikaye macerana git ve kodu kopyala. Kodu bu seviyedeki girdi ekranına yapıştır.
+
+                    Kod bu seviyede çalışmayacak, çünkü henüz değişken kullanmadın.
+                    Bu seviyede öğrendiğin gibi değişkenleri ve `{ask}` komutuyla birlikte `{is}` kullanarak kodu düzelt.
+
+                    **Ek Görev** Hikayende gerilimi artırmak için koduna bir `{sleep}` komutu ekle.
+                answer_code: |
+                    ```
+                    {print} Bir gün hayvanat bahçesine gittim
+                    ilk_hayvan {is} {ask} İlk hangi hayvanı gördüm?
+                    {print} Önce bir ilk_hayvan gördüm
+                    {print} Sonra bir penguen gördüm
+                    {print} Öğle yemeği yiyordu
+                    yemek {is} {ask} Penguen ne yiyordu?
+                    {print} Penguen şunu yiyordu...
+                    {sleep} 3
+                    {print} yemek
+                    ```
             3:
                 story_text: |
-                    Seviye 3'te, hikayenizi artık daha eğlenceli hale getirebilirsiniz. Bunun gibi herhangi bir canavar, hayvan veya diğer engeller için rastgelelik kullanabilirsiniz:
+                    Hikayeni 3. seviyede daha eğlenceli hale getirebilirsin. Herhangi bir canavar, hayvan ya da başka bir engel için rastgeleliği şöyle kullanabilirsin:
                 example_code: |
                     ```
                     hayvanlar {is} 🦔, 🐿, 🦉, 🦇
                     {print} Şimdi bir hayvanlar {at} {random} sesini duyuyorlar
                     ```
                 story_text_2: |
-                    Hikayenizde `{add}` komutu da kullanışlı olabilir.
+                    `{add}` komutu da hikayende işine yarayabilir.
                 example_code_2: |
                     ```
                     {print} Bir ses duydular
                     hayvanlar {is} 🐿, 🦔, 🦇, 🦉
                     hayvan {is} {ask} Ne olduğunu düşünüyorsun?
                     {add} hayvan {to_list} hayvanlar
-                    {print} bu bir hayvanlar {at} {random}
+                    {print} Bu bir hayvanlar {at} {random}
                     ```
                 story_text_3: |
-                    Bu, hikayenizdeki `{remove}` komutunun bir örneğidir
+                    İşte hikayende `{remove}` komutuna bir örnek.
 
                     ### Alıştırma
-                    Önceki seviyelerdeki hikayenizi bu seviyeye kopyalayın.
-                    Bu seviyede, 3 yeni komut öğrendiniz `{at} {random}` , `{add} {to_list}` ve `{remove} {from}`.
-                    Hikayenize yeni kod satırları ekleyin, böylece tüm yeni komutlar hikayenizde en az bir kez yer alsın.
+                    Önceki seviyelerdeki hikayeni bu seviyeye kopyala.
+                    Bu seviyede 3 yeni komut öğrendin: `{at} {random}`, `{add} {to_list}` ve `{remove} {from}`.
+                    Hikayene yeni kod satırları ekle, böylece yeni komutların hepsi hikayende en az bir kez geçsin.
                 example_code_3: |
                     ```
                     {print} Sırt çantası çok ağırlaştı.
@@ -185,11 +216,11 @@ adventures:
                     ```
             11:
                 story_text: |
-                    Bu seviyede {for} komutunu hikayenizde kullanabilirsiniz. Bu şekilde 'Brown bear, Brown bear, what do you see' adlı çocuk kitabını kolayca programlayabilirsiniz.
+                    Bu seviyede hikayende `{for}` komutunu kullanabilirsin. Böylece 'Brown bear, Brown bear, what do you see' adlı çocuk kitabını kolayca programlayabilirsin.
 
                     ### Alıştırma
 
-                    Eğer bilmiyorsanız <a href="https://www.yonkerspublicschools.org/cms/lib/NY01814060/Centricity/Domain/1621/Brown%20Bear%20Book.pdf"> hikayeye bir göz atın</a> , ve kitapta yazıldığı gibi yazdığınızdan emin olun. (Bunun gibi bir Türkçe kitap biliyorsanız onu da yazabilirsiniz)
+                    Bilmiyorsan <a href="https://fliphtml5.com/jmlya/nquy">hikayeye</a> bir göz at ve kitaptaki gibi yazdırıldığından emin ol.
                 example_code: "```\nhayvanlar = _ , _ , _ \n{print} 'Brown bear, Brown bear'\n {print} 'What do you see?'\n```\n"
             13:
                 example_code: |
@@ -212,7 +243,7 @@ adventures:
             3:
                 story_text: |
                     ## {add} {to_list}
-                    Listeye `{add} {to_list}` komutu ile yeni öğeler ekleyebilirsiniz. Listeye bir öğe eklemek için sadece şunu yazın: `{add} penguen {to_list} hayvanlar` , ya da örnek koddaki gibi `{ask}` komutunu kullanabilirsiniz.
+                    Listeye `{add} {to_list}` komutuyla eleman ekleyebilirsin. Bir listeye eleman eklemek için şunu yazman yeterli: `{add} penguen {to_list} hayvanlar`. Ya da örnek koddaki gibi `{ask}` komutunu kullanabilirsin.
                 example_code: |
                     ```
                     hayvanlar {is} köpek, kedi, kanguru
@@ -221,8 +252,8 @@ adventures:
                     {print} Benim seçimim hayvanlar {at} {random}
                     ```
                 story_text_2: |
-                    ## kaldır şuradan
-                    Bir listeye öğe ekleyebiliyorsanız, elbette bunları listeden çıkarabilirsiniz de. Bu işlem `{remove} {from}` komutu ile yapılır.
+                    ## {remove} {from}
+                    Bir listeye eleman ekleyebiliyorsan, elbette listeden eleman da çıkarabilirsin. Bunu `{remove} {from}` komutuyla yaparsın.
                 example_code_2: |
                     ```
                     hayvanlar {is} köpek, kedi, kanguru
@@ -232,12 +263,12 @@ adventures:
                     ```
                 story_text_3: |
                     ### Alıştırma
-                    Bu yeni komutları sanal restoranımızda deneyin. Oyuncunun istediği lezzeti listeye ekleyin ve alerjisi olduğu lezzetleri listeden çıkarın.
+                    Yeni komutları bu sanal restoranda dene. Oyuncunun istediği çeşidi listeye ekle ve alerjisi olduğu çeşitleri listeden çıkar.
                 example_code_3: |
                     ```
                     {print} Gizemli milkshake
                     çeşitler {is} çilek, çikolata, vanilya
-                    beklenti {is} {ask} Nasıl bir lezzet bekliyorsunuz?
+                    beklenti {is} {ask} Hangi çeşidi istersiniz?
                     _
                     alerjiler {is} {ask} Herhangi bir çeşide alerjiniz var mı?
                     _
@@ -246,18 +277,45 @@ adventures:
     and_or_command:
         levels: {}
     ask_command:
-        name: sor
+        name: '{ask}'
         default_save_name: sor_komutu
-        description: sor komutuna giriş
+        description: '{ask} komutuna giriş'
         levels:
             1:
                 story_text: |
-                    ## sor komutu
-                    Artık `{print}` komutunu kullanabildiğinize göre, bir sonraki komutu öğrenmeye hazırsınız: `{ask}`. `{ask}` komutunu kullanarak bir soru sorabilirsiniz. Şuna bir bakın:
+                    ## `{ask}` komutu
+                    Artık `{print}` komutunu kullanabildiğine göre bir sonraki komutu öğrenmeye hazırsın: `{ask}`. `{ask}` komutuyla bir soru sorabilirsin. Şuna bir bak:
                 example_code: |
                     ```
                     {print} Merhaba!
                     {ask} Senin adın ne?
+                    ```
+                story_text_2: |
+                    ## `{answer}`
+                    Cevabı yazdırmak istersen şöyle yapabilirsin:
+                example_code_2: |
+                    ```
+                    {print} Merhaba!
+                    {ask} Senin adın ne?
+                    {print} Selam, {answer}!
+                    ```
+                story_text_3: |
+                    ### Alıştırma
+                    `{ask}` ve `{answer}` kullanmayı dene. Önce programın çalışması için boşlukları doldur.
+                    Sonra `{ask}` ile 2 soru daha sor; her `{ask}` satırından sonra cevabı ekrana yazdırmak için `{answer}` kullan.
+                example_code_3: |
+                    ```
+                    _ Nasıl hissediyorsun?
+                    _ Kendini _ hissediyorsun
+                    ```
+                answer_code: |
+                    ```
+                    {ask} Nasıl hissediyorsun?
+                    {print} Kendini {answer} hissediyorsun
+                    {ask} En sevdiğin spor ne?
+                    {print} En sevdiğin spor {answer}
+                    {ask} En sevmediğin spor ne?
+                    {print} En sevmediğin spor {answer}
                     ```
             2:
                 example_code: |
@@ -265,7 +323,36 @@ adventures:
                     isim {is} {ask} Senin adın ne?
                     {print} Merhaba isim
                     yaş {is} {ask} Kaç yaşındasın?
-                    {print} isim yaş yaşındadır.
+                    {print} isim yaş yaşında.
+                    ```
+                story_text: |
+                    ## Değişken kullanmak
+                    Önceki seviyede bir sorunun cevabını yazdırmak için `{answer}` kullanmayı öğrendin. Peki ya birden fazla cevap kullanmak istersen?
+                    Bu seviyede birden fazla **değişken** kullanmayı öğreneceksin. Değişken, kullanıcının verdiği bir cevabın (ya da *girdinin*) saklandığı yerdir. `{answer}` değişkenini zaten kullanıyordun, ama şimdi daha fazla değişken kullanmayı öğreneceksin!
+                    Bu örnek, 'isim' ve 'yaş' değişkenlerini nasıl kullanabileceğini gösteriyor.
+
+                    ## {ask}
+                    `{ask}` komutunun da değiştiğini fark ettin mi? Cevabı hangi değişkende saklamak istediğini bilgisayara söylemek için satıra değişkenin adıyla başlarsın, ardından `{is}` ve `{ask}` yazarsın.
+                story_text_2: |
+                    ### Alıştırma
+                    Kendi değişkenlerini oluşturma zamanı! Oyuncuya en sevdiği içeceği ve en sevdiği kitabı sor, cevapları ekrana yazdır.
+                    Programı bitirmek için oyuncunun sevdiği her şeyi tek satırda sırala.
+                example_code_2: |
+                    ```
+                    favori_hayvan {is} {ask} En sevdiğin hayvan ne?
+                    {print} Ben favori_hayvan severim
+
+                    {print} Demek _ , _ ve _ seviyorsun.
+                    ```
+                answer_code: |
+                    ```
+                    favori_hayvan {is} {ask} En sevdiğin hayvan ne?
+                    {print} Ben favori_hayvan severim
+                    favori_içecek {is} {ask} En sevdiğin içecek ne?
+                    {print} Ben favori_içecek içmeyi severim
+                    favori_kitap {is} {ask} En sevdiğin kitap ne?
+                    {print} Ben favori_kitap okumayı severim
+                    {print} Demek favori_hayvan, favori_içecek ve favori_kitap seviyorsun.
                     ```
             13:
                 story_text: Python kodunu elde etmek için yapmamız gereken son değişiklik `{ask}` ifadesini `{input}` olarak değiştirmektir.
@@ -390,20 +477,87 @@ adventures:
     debugging:
         name: hata ayıklama
         default_save_name: hata ayıklama
-        levels: {}
+        levels:
+            1:
+                story_text: |-
+                    Hata ayıklama macerasına hoş geldin. Bir kodda hata ayıklamak, koddaki hatalardan kurtulmak demektir.
+                    Yani bu hata ayıklama maceralarında sana henüz çalışmayan kodlar göstereceğiz.
+                    Neyin yanlış olduğunu bulup hataları düzeltmen gerekecek.
+
+                    ### Alıştırma
+                    Bu kodda hata ayıkla. Bol şans!
+                example_code: |
+                    **Dikkat! Bu kodda hata ayıklamak gerekiyor!**
+                    ```
+                    {print} Programlamayı seviyorum
+                    Programlamayı sen de seviyor musun?
+                    {answer}
+                    {print} Hobilerin neler?
+                    {print} Hobilerin:
+                    ```
+            2:
+                story_text: |-
+                    Hata ayıklama macerasına hoş geldin. Bir kodda hata ayıklamak, koddaki hatalardan kurtulmak demektir.
+                    Yani bu hata ayıklama maceralarında sana henüz çalışmayan bir kod vereceğiz.
+                    Neyin yanlış olduğunu bulup hataları düzeltmen gerekecek.
+
+                    ### Alıştırma
+                    Bu kodda hata ayıkla. Bol şans!
+                example_code: |
+                    **Dikkat! Bu kodda hata ayıklamak gerekiyor!**
+                    ```
+                    tatil_yeri {ask} Tatile nereye gidiyorsunuz?
+                    {print} tatl_yeri uçağı saat 15.00'te kalkıyor.
+                    {ask} Bagajınızı teslim ettiniz mi?
+                    {answer}
+                    {print} Biniş kartınızı yazdırayım.
+                    {sleep}
+                    Buyurun! İyi yolculuklar!
+                    ```
+                answer_code: |-
+                    ```
+                    tatil_yeri {is} {ask} Tatile nereye gidiyorsunuz?
+                    {print} tatil_yeri uçağı saat 15.00'te kalkıyor.
+                    bagaj {is} {ask} Bagajınızı teslim ettiniz mi?
+                    {print} bagaj
+                    {print} Biniş kartınızı yazdırayım.
+                    {sleep}
+                    {print} Buyurun! İyi yolculuklar!
+                    ```
+            3:
+                story_text: |-
+                    Hata ayıklama macerasına hoş geldin. Bir kodda hata ayıklamak, koddaki hatalardan kurtulmak demektir.
+                    Yani bu hata ayıklama maceralarında sana henüz çalışmayan bir kod vereceğiz.
+                    Neyin yanlış olduğunu bulup hataları düzeltmen gerekecek.
+
+                    ### Alıştırma
+                    Bu kodda hata ayıkla. Bol şans!
+                example_code: |
+                    **Dikkat! Bu kodda hata ayıklamak gerekiyor!**
+                    ```
+                    film_seçenekleri {is} drakula, hızlı ve öfkeli, evde tek başına, barbie
+                    seçilen_film {is} filmler {at} {random}
+                    {print} Bu akşam seçilen _film izleyeceğiz
+                    beğendin_mi {ask} Bu filmi beğendin mi?
+                    {print} Yarın başka bir şey izleyeceğiz.
+                    {add} seçilen_film {to_list} film_seçenekleri
+                    {print} Yarın yarının_filmi izleyeceğiz
+                    yarının_filmi {is} film_seçenekleri {at} {random}
+                    Patlamış mısırı getireyim! {print}
+                    ```
     dice:
-        name: Zar
+        name: zar
         default_save_name: Zar
         description: Kendi zarınızı yapın
         levels:
             3:
                 story_text: |
-                    Bu seviyede bir listeden seçim yapabiliriz. Bununla bilgisayarın zarın bir tarafını seçmesini sağlayabiliriz.
-                    Evinizde dolabınızda bulunan oyunlara bir göz atın.
-                    (Özel) bir zarı olan oyunlar var mı? Onları da bu kodla da kopyalayabilirsiniz.
-                    Örneğin, üzerinde 1'den 5'e kadar sayılar ve bir solucan bulunan Solucan oyunu zarı.
+                    Bu seviyede bir listeden seçim yapabiliriz. Böylece zarın bir yüzünü bilgisayara seçtirebiliriz.
+                    Evdeki dolabında duran oyunlara bir göz at.
+                    (Özel) bir zarı olan oyunlar var mı? Onu da bu kodla kopyalayabilirsin.
+                    Örneğin, üzerinde 1'den 5'e kadar sayılar ve bir solucan bulunan Solucanlar oyununun zarı.
 
-                    ![üzerinde 1'den 5'e kadar sayılar ve solucan olan bir solucan zarı](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
+                    ![üzerinde 1'den 5'e kadar sayılar ve bir solucan olan bir solucan zarı](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
                     ```
                     seçimler {is} 1, 2, 3, 4, 5, solucan
@@ -411,8 +565,8 @@ adventures:
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Yukarıdaki örnekteki zarlar belirli bir oyun için zarlardır. Normal bir zar yapabilir misiniz?
-                    Ya da farklı bir oyundaki diğer özel zarları?
+                    Yukarıdaki örnekteki zar belirli bir oyunun zarı. Normal bir zar yapabilir misin?
+                    Ya da başka bir oyunun özel zarını?
                 example_code_2: |
                     ```
                     seçimler {is} _
@@ -479,25 +633,25 @@ adventures:
                         {sleep}
                     ```
     dishes:
-        name: Bulaşıklar mı?
+        name: bulaşıklar mı?
         default_save_name: Bulaşıklar
         description: Bulaşıkları kimin yıkayacağını seçmek için bilgisayarı kullanın
         levels:
             3:
                 story_text: |
-                    Bugün bulaşıkları kimin yıkayacağı ya da kedinin kum kabını kimin değiştireceği konusunda evde hep anlaşmazlığa mı düşüyorsunuz?
-                    O zaman bilgisayarın çok adil bir şekilde seçim yapmasını sağlayabilirsiniz. Bunu bu seviyede programlayabilirsiniz!
+                    Bugün bulaşıkları kimin yıkayacağı ya da kedinin kum kabını kimin değiştireceği konusunda evde hep anlaşamıyor musunuz?
+                    O zaman bilgisayarın çok adil bir seçim yapmasını sağlayabilirsin. Bunu bu seviyede programlayabilirsin!
                 example_code: |
                     ```
-                    kişiler {is} anne, baba, Ali, Ayşe
+                    kişiler {is} anne, baba, Emma, Sofya
                     {print} kişiler {at} {random} bulaşığı yıkayacak
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Bulaşık makinesi programının kendi çeşidinizi yapın. Öncelikle aile üyelerinizin bir listesini yapın.
-                    Ardından yapılması gereken bir görev düşünün ve bilgisayarın `{at} {random}` komutuyla görevi kimin yapması gerektiğine karar vermesini sağlayın.
+                    Bulaşık programının kendi sürümünü yap. Önce aile üyelerinin listesini yap.
+                    Sonra yapılması gereken bir görev düşün ve `{at} {random}` komutuyla görevi kimin yapacağına bilgisayarın karar vermesini sağla.
 
-                    **Ek Görev** Bulaşıkları kendiniz yıkamak istemiyor musunuz? Adınızı `{remove}` `{from}` komutuyla listeden kaldırarak programda hile yapın.
+                    **Ek Görev** Bulaşıkları kendin yıkamak istemiyor musun? Adını `{remove}` `{from}` komutuyla listeden çıkararak programda hile yap.
             5:
                 story_text: |
                     `{if}` ile artık programda seçim yaparak daha fazla eğlenebilirsiniz. Programınızın bilgisayarın yaptığı seçime yanıt vermesini sağlayabilirsiniz.
@@ -574,7 +728,7 @@ adventures:
                         {print} 'Benim sevdiğim ' hayvan
                     ```
     fortune:
-        name: Falcı
+        name: falcı
         default_save_name: Falcı
         description: Hedy'nin geleceği tahmin etmesini sağlayın
         levels:
@@ -596,15 +750,15 @@ adventures:
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Örnek kodu girdi ekranınıza kopyalayın ve kodun çalışması için boşlukları doldurun.
-                    **Ek Görev** Kodu değiştirin ve falcının yalnızca adınızı değil, yaşınızı, tuttuğunuz spor takımını veya kendinizle ilgili başka bir şeyi de tahmin etmesini sağlayın.
+                    Örnek kodu girdi ekranına kopyala ve kodun çalışması için boşlukları doldur.
+                    **Ek Görev** Kodu değiştir ve falcının yalnız senin adını değil, yaşını, tuttuğun spor takımını ya da kendinle ilgili başka bir şeyi de tahmin etmesini sağla.
             3:
                 story_text: |
-                    Önceki seviyelerde ilk fal makinenizi yapmıştınız, ancak Hedy gerçekten hiçbir şey tahmin edemedi.
-                    Bu seviyede, Hedy'nin sizin için bir cevap seçmesini gerçekten sağlamak için bir değişken ve `{at} {random}` komutunu kullanabilirsiniz. Örneğin bu koda göz atın:
+                    Önceki seviyelerde ilk fal makineni yaptın, ama Hedy aslında hiçbir şey tahmin edemiyordu.
+                    Bu seviyede bir değişken ve `{at} {random}` komutuyla Hedy'nin senin için gerçekten bir cevap seçmesini sağlayabilirsin. Örneğin şu koda bir bak:
                 example_code: |
                     ```
-                    {print} Ben falcı Hedy'im!
+                    {print} Ben falcı Hedy'yim!
                     soru {is} {ask} Ne bilmek istiyorsun?
                     {print} Demek bilmek istediğin şey: soru
                     cevaplar {is} evet, hayır, belki
@@ -614,7 +768,7 @@ adventures:
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Şimdilik, Hedy sadece evet, hayır veya belki cevaplarını verebiliyor. Hedy'ye 'kesinlikle' veya 'tekrar sor' gibi daha fazla cevap seçeneği verebilir misiniz?
+                    Şu an Hedy yalnız evet, hayır ya da belki diye cevap verebiliyor. Hedy'ye 'kesinlikle' ya da 'tekrar sor' gibi daha fazla cevap seçeneği verebilir misin?
             4:
                 story_text: |
                     ### Alıştırma
@@ -751,25 +905,25 @@ adventures:
                     _ {print} isim ' en çok şundan korkuyor: ' korkular {at} {random}
                     ```
     haunted:
-        name: Perili Ev
+        name: perili ev
         default_save_name: Perili Ev
         description: Perili evden kaçış
         levels:
             1:
                 story_text: |
-                    Bu macerada, doğru kapıyı seçerek perili bir evden kaçmanız gereken bir oyun yapmak için çalışıyorsunuz.
-                    Eğer doğru kapıyı seçerseniz hayatta kalırsınız, ama seçmezseniz korkunç bir canavar sizi...
+                    Bu macerada adım adım bir kaçış oyunu yapacaksın. Oyunda perili bir evden çıkmak için doğru kapıyı bulman gerekiyor.
+                    Doğru kapıyı seçersen kurtulursun, yoksa korkunç bir canavar seni...
 
-                    1. seviyede, perili ev oyunumuza korkutucu bir hikaye uydurarak başlıyoruz ve oyuncuya perili evde hangi canavarı göreceklerini soruyoruz.
+                    1. seviyede oyuna ürkütücü bir hikaye uydurarak başlıyoruz ve oyuncuya hangi kapıyı seçeceğini soruyoruz.
                 example_code: |
                     ```
                     {print} Buraya nasıl geldim?
-                    {print} Arkadaşımın bana eski malikaneye gitmemi söylediğini hatırlıyorum...
+                    {print} Arkadaşımın bana eski malikaneye girmemi söylediğini hatırlıyorum...
                     {print} sonra her şey aniden karardı.
                     {print} Ama nasıl oldu da kendimi yerde buldum?
                     {print} Başım beyzbol sopasıyla vurulmuş gibi ağrıyor!
                     {print} Bu ses de ne?
-                    {print} Oh hayır! Bu evde yalnız değilmişim gibi hissediyorum!
+                    {print} Eyvah! Bu evde yalnız değilmişim gibi hissediyorum!
                     {print} Buradan çıkmam lazım!
                     {print} Önümde 3 kapı var...
                     {ask} Hangi kapıyı seçmeliyim?
@@ -778,59 +932,90 @@ adventures:
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Sarı düğmeye tıklayarak örnek kodu girdi ekranınıza kopyalayın.
-                    Şimdi en az 5 satır kod ekleyerek hikayeyi bitirin.
-                    Her kod satırına `{print}` komutuyla başlamayı unutmayın.
+                    Sarı düğmeye basarak örnek kodu girdi ekranına kopyala.
+                    Sonra en az 5 satır daha yazarak hikayeyi tamamla.
+                    Unutma, her satır `{print}` ya da `{ask}` ile başlamalı.
+                answer_code: |
+                    ```
+                    {print} Buraya nasıl geldim?
+                    {print} Arkadaşımın bana eski malikaneye girmemi söylediğini hatırlıyorum...
+                    {print} sonra her şey aniden karardı.
+                    {print} Ama nasıl oldu da kendimi yerde buldum?
+                    {print} Başım beyzbol sopasıyla vurulmuş gibi ağrıyor!
+                    {print} Bu ses de ne?
+                    {print} Eyvah! Bu evde yalnız değilmişim gibi hissediyorum!
+                    {print} Buradan çıkmam lazım!
+                    {print} Önümde 3 kapı var...
+                    {ask} Hangi kapıyı seçmeliyim?
+                    {print} Seçtiğim kapı {answer}
+                    {print} Kapıyı dikkatlice açıyorum
+                    {print} Köşeden bakıyorum
+                    {print} Eyvah!
+                    {print} Aç bir kurt sürüsü bana bakıyor
+                    {print} Kapıyı hızla kapatıyorum.
+                    ```
             2:
                 story_text: |
-                    Bu perili evde canavarlarınızı emojilerle seçebilirsiniz. Tabii ki yine kelimeleri de kullanabilirsiniz.
+                    Bu perili evde canavarlarını emojilerle seçebilirsin. Tabii ki kelime de kullanabilirsin.
                 example_code: |
                     ```
                     canavar_1 {is} 👻
                     canavar_2 {is} 🤡
                     canavar_3 {is} 👶
-                    {print} Perili eve giriyorsunuz.
-                    {print} Aniden bir canavar_1 görüyorsunuz
-                    {print} Diğer odaya koşuyorsunuz...
-                    {print} Ama canavar_2 sizi orada bekliyor!
-                    {print} Olamaz! Çabuk mutfağa gidin.
-                    {print} Ama siz içeri girerken canavar_3 size saldırıyor!
+                    {print} Perili eve giriyorsun.
+                    {print} Aniden bir canavar_1 görüyorsun
+                    {print} Diğer odaya koşuyorsun...
+                    {print} Ama canavar_2 seni orada bekliyor!
+                    {print} Eyvah! Çabuk mutfağa git.
+                    {print} Ama içeri girerken canavar_3 sana saldırıyor!
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Yukarıdaki örnekte canavarlar önceden belirlenmiştir. Yani kodunuzu her çalıştırdığınızda çıktı aynı olacaktır.
-                    Perili evi etkileşimli hale getirmek ve oyuncuların karşılaştıkları canavarları seçmelerini sağlamak için `{ask}` komutları ekleyebilir misiniz?
+                    Yukarıdaki örnekte canavarlar önceden belirlenmiş. Yani kodunu her çalıştırdığında çıktı aynı oluyor.
+                    Perili evi etkileşimli hale getirmek ve oyuncuların karşılaştığı canavarları seçmesini sağlamak için `{ask}` komutu ekleyebilir misin?
                 example_code_2: |
                     ```
                     canavar_1 {is} _
                     canavar_2 {is} _
                     canavar_3 {is} _
-                    {print} Perili eve giriyorsunuz.
-                    {print} Aniden bir canavar_1 görüyorsunuz
-                    {print} Diğer odaya koşuyorsunuz...
-                    {print} Ama canavar_2 sizi orada bekliyor!
-                    {print} Olamaz! Çabuk mutfağa gidin.
-                    {print} Ama siz içeri girerken canavar_3 size saldırıyor!
+                    {print} Perili eve giriyorsun.
+                    {print} Aniden bir canavar_1 görüyorsun
+                    {print} Diğer odaya koşuyorsun...
+                    {print} Ama canavar_2 seni orada bekliyor!
+                    {print} Eyvah! Çabuk mutfağa git.
+                    {print} Ama içeri girerken canavar_3 sana saldırıyor!
+                    ```
+                answer_code: |
+                    ```
+                    canavar_1 {is} {ask} Hangi canavar seni biraz korkutur?
+                    canavar_2 {is} {ask} Başka hangi canavardan korkarsın?
+                    canavar_3 {is} {ask} Aklına gelen en korkunç canavar hangisi?
+                    {print} Perili eve giriyorsun.
+                    {print} Aniden bir canavar_1 görüyorsun
+                    {print} Diğer odaya koşuyorsun...
+                    {print} Ama canavar_2 seni orada bekliyor!
+                    {print} Eyvah! Çabuk mutfağa git.
+                    {print} Ama içeri girerken canavar_3 sana saldırıyor!
                     ```
             3:
                 story_text: |
-                    Önceki seviyelerde, perili ev oyununuza bir giriş yaptınız, ancak fark etmiş olabileceğiniz gibi hikaye her zaman korkunç bir sona sahip oluyordu.
-                    Bu seviyede oyunun sonucunu değiştirerek hikayenizi daha etkileşimli hale getirebilirsiniz; bazen yenileceksiniz, bazen kaçmayı başaracaksınız!
-                    Bırakın Hedy rastgele karar versin!
+                    Önceki seviyelerde perili ev oyununa bir giriş yaptın, ama fark etmiş olabileceğin gibi hikaye hep korkunç bitiyordu.
+                    Bu seviyede oyunun sonucunu değiştirerek hikayeni daha etkileşimli hale getirebilirsin: bazen yem olacaksın, bazen kaçacaksın!
+                    Bırak, Hedy rastgele karar versin!
 
                     ### Alıştırma
-                    Örnek kodları kopyalayın ve çalışmasını sağlamak için boşlukları doldurun!
+                    Örnek kodları kopyala ve çalışması için boşlukları doldur!
 
-                    **Ek Görev** Bu hikaye oldukça basit, belki daha heyecanlı bir hikaye ekleyerek biraz canlandırabilirsiniz.
-                    Ayrıca şu anda çok sınırlı sonuçlarınız var, kapıların arkasında ne olduğuna dair sadece 3 seçenek var. Belki listeye eklemek için daha fazla canavar düşünebilirsiniz!
+                    **Ek Görev** Bu hikaye oldukça sade. Daha heyecanlı bir hikaye ekleyerek onu biraz daha ürkütücü yapabilirsin.
+                    Ayrıca şu an sonuçlar çok sınırlı: kapıların arkasındakiler için yalnız 3 seçenek var. Belki listeye eklemek için daha fazla canavar düşünebilirsin!
                 example_code: |
                     ```
                     _ Perili evden kaçış!
-                    _ Önünüzde 3 kapı var...
-                    _ _ _ Hangi kapıyı seçiyorsunuz?
-                    _ Seçtiğiniz kapı ... choice
-                    canavarlar _ bir zombi, bir vampir, KAÇAMAYACAĞINIZ BİR ŞEY
-                    _ Karşınıza çıkan...
+                    _ Önünde 3 kapı var...
+                    _ _ _ Hangi kapıyı seçiyorsun?
+                    _ Seçtiğin kapı ... seçim
+                    canavarlar _ bir zombi, bir vampir, HİÇBİR ŞEY YOK KURTULDUN
+                    _ Karşına çıkan...
                     {sleep}
                     _ _ _ _
                     ```
@@ -907,7 +1092,23 @@ adventures:
                         {print} 'Harika! Hayatta kaldınız!'
                     ```
     hospital:
-        levels: {}
+        levels:
+            1:
+                story_text: |
+                    Hastane macerasına hoş geldin. Bu macerada bir hastanenin müdürüne, hastanede çıkan bazı sorunları çözmesi için yardım edeceksin. İlk görevin şu:
+
+                    Danışma masamızın önünde upuzun bir kuyruk var ve görevli çok yoğun. Kendi kendine kayıt kiosku programlayarak bu görevliye yardım edebilir misin?
+                    ### Alıştırma
+                    Kendi kendine kayıt kiosku şunları yapmalı:
+                    * Hastayı selamlamak
+                    * Hastanın adını sormak ve cevabı yazdırmak
+                    * Doğum tarihini sormak ve cevabı yazdırmak
+                    * Randevusunun hangi bölümde olduğunu sormak
+                    * Randevusunun hangi doktorla olduğunu sormak
+                    * Kaydını başarıyla yaptığı için hastaya teşekkür etmek
+                    * Hastaya bekleme salonunda oturmasını söylemek
+        name: hastane
+        default_save_name: hastane
     hotel:
         levels: {}
     if_command:
@@ -1003,15 +1204,45 @@ adventures:
                     _ 'En sevdiğim hayvanlar köpekler, inekler ve koyunlar'
                     ```
     is_command:
-        default_save_name: eşit_komutu
-        description: eşit komutuna giriş
+        default_save_name: eşittir_komutu
+        description: '{is} komutuna giriş'
         levels:
             2:
                 example_code: |
                     ```
                     isim {is} Hedy
                     yaş {is} 15
-                    {print} isim yaş yaşındadır
+                    {print} isim yaş yaşında
+                    ```
+                story_text: |
+                    ## Değişkenlere değer atamak
+                    `{ask}` ile oyuncudan girdi alarak değişkenlere değer atamayı öğrendin. Peki değişkenlere kendin de değer atayabileceğini biliyor muydun?
+                story_text_2: |
+                    ### Alıştırma
+                    6 değişkene değer atayarak programı bitir.
+                example_code_2: |
+                    ```
+                    isim {is} _
+                    _
+                    _
+                    _
+                    _
+                    _
+                    {print} Benim adım isim ve yaş yaşındayım.
+                    {print} Yaşadığım yer şehir, okulum okul_adı.
+                    {print} En sevdiğim ders favori_ders, ama sevmediğim_ders dersini sevmiyorum.
+                    ```
+                answer_code: |
+                    ```
+                    isim {is} Hedy
+                    yaş {is} 10
+                    şehir {is} Ankara
+                    okul_adı {is} Atatürk İlkokulu
+                    favori_ders {is} resim
+                    sevmediğim_ders {is} matematik
+                    {print} Benim adım isim ve yaş yaşındayım.
+                    {print} Yaşadığım yer şehir, okulum okul_adı.
+                    {print} En sevdiğim ders favori_ders, ama sevmediğim_ders dersini sevmiyorum.
                     ```
             7:
                 story_text: |
@@ -1021,6 +1252,7 @@ adventures:
                     isim = Hedy
                     cevap = 20 + 4
                     ```
+        name: '{is}'
     language:
         name: Dil
         default_save_name: Dil
@@ -1068,14 +1300,16 @@ adventures:
         levels:
             7:
                 story_text: "Instead of playing notes, you can also play numbers now. Simply type `{play} 1` for the lowest note, `{play} 70` for the highest note, or anything in between.\n\n### Exercise\n This calls for musical maths! Try out the example code a couple of times with different starting numbers. \nThen, see if you can compose a song using the numbers.\n"
+        name: müzik
+        default_save_name: müzik
     parrot:
-        name: Papağan
+        name: papağan
         default_save_name: Papağan
         description: Sizi taklit edecek kendi çevrimiçi evcil papağanınızı yaratın!
         levels:
             1:
                 story_text: |
-                    Sizi taklit edecek kendi çevrimiçi evcil papağanınızı yaratın!
+                    Seni taklit edecek kendi çevrimiçi evcil papağanını yarat!
                 example_code: |
                     ```
                     {print} Ben papağan Hedy.
@@ -1085,19 +1319,29 @@ adventures:
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Sarı düğmeye tıklayarak örnek kodu girdi ekranınıza kopyalayın.
-                    Papağanın farklı bir soru sormasını sağlayın. Örnekteki boşlukları doldurun!
-                    **Ek Görev** Papağanın birden fazla soru sormasını da sağlayabilirsiniz. Kendi kodunuzun altına birkaç satır daha kod yazın.
+                    Sarı düğmeye basarak örnek kodu girdi ekranına kopyala.
+                    Papağanın farklı bir soru sormasını sağla. Örnekteki boşlukları doldur!
+                    **Ek Görev** Papağanın birden fazla soru sormasını da sağlayabilirsin. Kendi kodunun altına birkaç satır daha kod yaz.
                 example_code_2: |
                     ```
                     {print} Ben papağan Hedy.
                     {ask} _
                     {print} {answer}
                     {print} {answer}
+                answer_code: |
+                    ```
+                    {print} Ben papağan Hedy.
+                    {ask} En sevdiğin kelime ne?
+                    {print} {answer}
+                    {print} {answer}
+                    {ask} Bu papağan daha fazla soruyu cevaplayabilir mi?
+                    {print} {answer}
+                    {print} {answer}
+                    ```
             2:
                 story_text: |
-                    Bir önceki seviyede, sizden sonra tekrar eden bir papağan yapmıştınız. Bu seviyede papağanı bir değişken ve `{ask}` komutu kullanarak etkileşimli hale getireceğiz.
-                    Ayrıca bir şey söylendikten sonra `{sleep}` komutları ekleyerek papağanı daha gerçekçi hale getireceğiz.
+                    Önceki seviyede söylediklerini tekrar eden bir papağan yaptın. Bu seviyede papağanı bir değişken ve `{ask}` komutuyla etkileşimli hale getireceğiz.
+                    Ayrıca bir şey söylendikten sonra `{sleep}` komutu ekleyerek papağanı daha gerçekçi yapacağız.
                 example_code: |
                     ```
                     {print} Ben papağan Hedy.
@@ -1110,22 +1354,32 @@ adventures:
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    İlk olarak, 2. satırı bir `{is}` ve bir `{ask}` komutuyla bitirin.
-                    Ardından papağanın bir süre sessiz kalmasını sağlamak için 4. ve 6. satırlara `{sleep}` komutunu girin.
+                    Önce 2. satırı bir `{is}` ve bir `{ask}` komutuyla bitir.
+                    Sonra papağanın biraz sessiz kalması için 4. ve 6. satırlara `{sleep}` komutunu yaz.
 
-                    **Ek Görev** Daha fazla kod satırı ekleyerek papağanın sadece adınızdan daha fazlasını sormasını sağlayabilir misiniz?
+                    **Ek Görev** Daha fazla kod satırı ekleyerek papağanın sana yalnız adını değil, başka şeyler de sormasını sağlayabilir misin?
+                answer_code: |
+                    ```
+                    {print} Ben papağan Hedy.
+                    isim {is} {ask} Adın ne senin?
+                    {print} isim
+                    {sleep} 2
+                    {print} gaak
+                    {sleep} 2
+                    {print} isim
+                    ```
             3:
                 story_text: |
-                    Papağanınıza `{add}` ile yeni bir kelime öğretin.
+                    Papağanına `{add}` ile yeni bir kelime öğret.
                     ### Alıştırma
-                    Kodun çalışması için `{add} {to_list}` komutunu ekleyebilir misiniz?
+                    Kodun çalışması için `{add} {to_list}` komutunu ekleyebilir misin?
                 example_code: |
                     ```
                     kelimeler {is} gaak, Hedy
-                    {print} Papağanınızı eğitin!
-                    yeni_kelime {is} {ask} Ona hangi kelimeyi öğretmek istiyorsunuz?
+                    {print} Papağanını eğit!
+                    yeni_kelime {is} {ask} Ona hangi kelimeyi öğretmek istiyorsun?
                     _ yeni_kelime _ kelimeler
-                    {print} 🧒 hadi yeni_kelime de, Hedy!
+                    {print} 🧒 Hadi yeni_kelime de, Hedy!
                     {print} 🦜 kelimeler {at} {random}
                     ```
             4:
@@ -1189,8 +1443,8 @@ adventures:
         levels:
             1:
                 story_text: |
-                    ## yazdır komutu
-                    `{print}` komutunu kullanarak ekrana metin yazdırabilirsiniz.
+                    ## {print} komutu
+                    `{print}` komutuyla ekrana yazı yazdırabilirsin.
                 example_code: |
                     ```
                     {print} Merhaba, programcı!
@@ -1198,14 +1452,23 @@ adventures:
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Hedy'de, her macerada alıştırmalar bulacaksınız. Bir alıştırma, yeni komutları ve kavramları uygulamanıza ve örnek kodlara kendi yorumunuzu katmanıza olanak tanır.
-                    Bu alıştırmada pembe bir boşluk göreceksiniz. Kodun çalıştırılabilmesi için boş alanın yerine bir şey yazıp doldurmanız gerekiyor.
+                    Hedy'de her macerada alıştırmalar bulacaksın. Alıştırmalar yeni komutlarla ve kavramlarla pratik yapmanı, örnek kodlara kendi dokunuşunu katmanı sağlar.
+                    Bu alıştırmada pembe bir boşluk göreceksin. Kodu çalıştırabilmek için önce bu boşluğa bir şey yazman gerekiyor.
 
-                    Boş alana `{print}` komutunu girin ve ardından beş tane daha kod satırı ekleyin. Her satır bir `{print}` komutu ile başlamalıdır.
+                    Boşluğa `{print}` komutunu yaz, sonra beş satır kod daha ekle. Her satır `{print}` komutuyla başlamalı.
                     İyi eğlenceler!
                 example_code_2: |
                     ```
                     _ Merhaba!
+                    ```
+                answer_code: |
+                    ```
+                    {print} Merhaba!
+                    {print} Kod yazıyorum
+                    {print} Bu çok kolay
+                    {print} Hem de çok havalı!
+                    {print} Bu daha 1. seviye
+                    {print} Umarım çok daha fazlasını öğrenirim!
                     ```
             13:
                 story_text: |-
@@ -1227,6 +1490,7 @@ adventures:
                     isim = 'Hedy'
                     {print}('Benim adım ', isim)
                     ```
+        name: '{print}'
     quizmaster:
         name: Kısa sınav ustası
         default_save_name: Kısa sınav ustası
@@ -1261,37 +1525,38 @@ adventures:
                     {print} 'Çocuklarla oyun'dan daha eğlenceli ne olabilir ki?'
                     ```
     random_command:
-        default_save_name: restgele_komutu
+        default_save_name: rastgele_komutu
         description: şurada rastgele komutuna giriş
         levels:
             3:
                 story_text: |
-                    ## şurada rastgele
-                    Bu seviyede `{is}` komutunu kullanarak bir liste oluşturabileceksiniz. Bilgisayarın bu listeden rastgele bir öğe seçmesini sağlayabilirsiniz. Bunu `{at} {random}` ile yaparsınız.
+                    ## Rastgele
+                    Bu seviyede `{is}` komutuyla bir liste oluşturabilirsin. Bilgisayarın bu listeden rastgele bir eleman seçmesini sağlayabilirsin. Bunu `{at} {random}` ile yaparsın.
                 example_code: |
                     ```
                     hayvanlar {is} köpekler, kediler, kangurular
                     {print} hayvanlar {at} {random}
                     ```
                 story_text_2: |
-                    `{at} {random}` komutunu cümle içinde de kullanabilirsiniz.
+                    `{at} {random}` komutunu cümle içinde de kullanabilirsin.
                 example_code_2: |
                     ```
-                    yemek {is} sandviç, bir dilim pizza, salata, dürüm
+                    yemek {is} sandviç, dilim pizza, salata, dürüm
                     {print} Öğle yemeğinde bir yemek {at} {random} yiyeceğim.
                     ```
                 story_text_3: |
                     ### Alıştırma
-                    Bir kapı veya bir bavul seçtiğiniz ve içinde büyük bir ödül bulunan kendi oyun programınızı (televizyondakiler gibi) yapmak için `{at} {random}` komutunu deneyin!
-                    Bunu yapabilir misiniz? İlk satırları sizin için örnek koda zaten koyduk.
+                    Bir kapı ya da bavul seçtiğin ve içinde büyük bir ödül olan kendi yarışma programını (televizyondakiler gibi) yaparak `{at} {random}` komutunu dene!
+                    Bunu yapabilir misin? İlk satırları örnek koda zaten yazdık.
                 example_code_3: |
                     ```
-                    {print} Büyük oyun gösterisi!
-                    {print} Önünüzde 3 bavul var...
-                    seçim {is} {ask} Hangi bavulu seçiyorsunuz?
+                    {print} Büyük yarışma programı!
+                    {print} Önünde 3 bavul var...
+                    seçim {is} {ask} Hangi bavulu seçiyorsun?
                     ödüller {is} _
                     _
                     ```
+        name: '{random}'
     repeat_command:
         default_save_name: tekrarla_komutu
         description: tekrarla komutu
@@ -1368,20 +1633,20 @@ adventures:
                     _ {print} 'kim tanır çörek adamı, nerede yaşıyor?'
                     ```
     restaurant:
-        name: Restoran
+        name: restoran
         default_save_name: Restoran
         description: Kendi sanal restoranınızı oluşturun
         levels:
             1:
                 story_text: |
-                    Seviye 1'de, kendi sanal restoranınızı oluşturabilir ve konuklarınızın siparişlerini alabilirsiniz.
+                    1. seviyede kendi sanal restoranını kurabilir ve konuklarının siparişlerini alabilirsin.
                 story_text_2: |
                     ### Alıştırma
-                    Sarı düğmeye tıklayarak örnek kodu giriş ekranınıza kopyalayın.
-                    Öncelikle, kodun düzgün çalışması için boşluklara doğru komutu girin.
-                    Ardından restoran programına en az 4 satır kod daha ekleyin.
-                    Müşteriye ne içmek istediklerini sorun ve nakit mi yoksa kartla mı ödeme yapmak istediklerini sorun.
-                    Son olarak, müşterinize veda etmek için güzel bir yol düşünün.
+                    Sarı düğmeye basarak örnek kodu girdi ekranına kopyala.
+                    Önce kodun düzgün çalışması için boşluklara doğru komutu gir.
+                    Ardından restoran programına en az 4 satır kod daha ekle.
+                    Müşteriye ne içmek istediğini ve ödemeyi nakit mi yoksa kartla mı yapmak istediğini sor.
+                    Son olarak, müşterine veda etmek için güzel bir yol düşün.
                 example_code_2: |
                     ```
                     {print} Hedy'nin restoranına hoş geldiniz 🍟
@@ -1392,38 +1657,65 @@ adventures:
                     ```
             2:
                 story_text: |
-                    Seviye 2'de, değişkenler kullanarak restoranınızı genişletebilirsiniz. Seviye 1'de Hedy sipariş edilen şeyi hatırlayabiliyordu.
-                    Artık değişkenleri kullanabilirsiniz ve Hedy'nin hem yemeği hem de sosları hatırlamasını sağlayayabilirsiniz!
+                    2. seviyede değişken kullanarak restoranını geliştirebilirsin. 1. seviyede Hedy yalnız sipariş edilen son şeyi hatırlayabiliyordu.
+                    Artık değişken kullanabilirsin ve Hedy hem yemeği hem de üstüne konacak malzemeyi hatırlayabilir!
                 example_code: |
                     ```
                     {print} Hedy'nin restoranına hoş geldiniz!
-                    {print} Bugün pizza ya da lazanya servis edeceğiz.
+                    {print} Bugün pizza ya da lazanya var.
                     yemek {is} {ask} Ne yemek istersiniz?
-                    {print} Harika bir seçim! yemek benim de favorim!
-                    sos {is} {ask} Et mi yoksa sebze mi istersiniz?
-                    {print} sos içeren yemek hemen geliyor!
+                    {print} Harika seçim! yemek benim favorim!
+                    malzeme {is} {ask} Üstüne et mi sebze mi istersiniz?
+                    {print} Üstünde malzeme olan yemek hemen geliyor!
+                    ```
+                story_text_2: |
+                    ### Alıştırma
+                    Önceki seviyede yazdığın restoran kodunu aşağıdaki girdi ekranına kopyala.
+                    Bu seviyede öğrendiğin gibi değişkenleri ve `{ask}` komutuyla birlikte `{is}` kullanarak kodu düzelt.
+
+                    Kodun yeniden çalıştığına göre şimdi yeni bir şey ekleme zamanı.
+                    Örnek kodun son satırına bak: `{print} Üstünde malzeme olan yemek hemen geliyor!`
+                    Bu tek satırda siparişi özetlemek için 2 değişken kullanıldı.
+                    Şimdi sen de müşterinin sipariş ettiği yemek ve içeceğin özetini ekle.
+
+                    **Ek Görev** Değişken kullanmayı öğrendiğine göre bir satırda istediğin kadar değişken kullanabilirsin. Koduna burada mı yiyecek yoksa paket mi alacak, nakit mi kartla mı ödeyecek, pipet istiyor mu gibi başka değişkenler ekleyebilir misin?
+                answer_code: |
+                    ```
+                    {print} Hedy'nin restoranına hoş geldiniz 🍟
+                    yemek {is} {ask} Ne sipariş etmek istersiniz?
+                    {print} Demek yemek sipariş etmek istiyorsunuz
+                    içecek {is} {ask} Ne içmek istersiniz?
+                    {print} Demek içecek istiyorsunuz
+                    pipet {is} {ask} Yanında pipet ister misiniz?
+                    {print} Tamam!
+                    ödeme {is} {ask} Nakit mi, kartla mı ödemek istersiniz?
+                    {print} Sorun değil
+                    yer {is} {ask} Burada mı yiyeceksiniz, paket mi olsun?
+                    {print} Siparişiniz için teşekkür ederiz!
+                    {print} Hemen geliyor!
+                    {print} Teşekkürler! Güle güle!
                     ```
             3:
                 story_text: |
-                    Akşam yemeğinde ne yemek istediğinize karar vermekte zorlanıyor musunuz? Hedy'nin sizin için seçmesini sağlayabilirsiniz!
-                    En çok sevdiğiniz (veya en az sevdiğiniz) yemeklerin listesini ekleyin ve Hedy rastgele akşam yemeğinizi seçsin.
-                    Ayrıca Hedy'nin akşam yemeğinizin fiyatını seçmesini de sağlayarak biraz eğlenebilirsiniz! Ne alacaksınız?
+                    Akşam yemeğinde ne yiyeceğine karar vermekte zorlanıyor musun? Hedy'nin senin için seçmesini sağlayabilirsin!
+                    En sevdiğin (ya da en az sevdiğin) yemeklerin listesini eklemen yeterli, Hedy akşam yemeğini rastgele seçebilir.
+                    Hedy'ye akşam yemeğinin fiyatını da seçtirerek biraz eğlenebilirsin! Sana ne çıkacak?
                 example_code: |
                     ```
-                    anayemek {is} spagetti, brüksel lahanası, hamburger
+                    anayemek {is} spagetti, Brüksel lahanası, hamburger
                     {print} Bu akşam yemekte anayemek {at} {random} var!
                     fiyatlar {is} 1 lira, 10 lira, 100 lira
                     {print} Ödemeniz toplam fiyatlar {at} {random} lütfen.
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Şimdi rastgelelik restoranının kendi versiyonunuzu yapın.
-                    Başlangıçlar, ana yemekler, tatlılar, içecekler ve fiyatların bir listesini kendiniz yapın.
-                    Ardından müşteriye bu akşamın menüsünde ne olacağını söylemek için `{print}` ve `{at} {random}` komutlarını kullanın.
+                    Şimdi rastgele restoranın kendi sürümünü yap.
+                    Başlangıç, ana yemek, tatlı, içecek ve fiyat listesini kendin yap.
+                    Sonra müşteriye bu akşamki menüsünde ne olacağını söylemek için `{print}` ve `{at} {random}` komutlarını kullan.
                 example_code_2: |
                     ```
-                    {print} Kendi rastgele restoranınıza hoş geldiniz!
-                    mezeler {is} _
+                    {print} Kendi rastgele restoranına hoş geldin!
+                    başlangıçlar {is} _
                     yemekler {is} _
                     tatlılar {is} _
                     içecekler {is} _
@@ -1583,14 +1875,16 @@ adventures:
                     {print}('Teşekkür ederiz!')
                     ```
     rock:
-        name: Taş, kağıt, makas
+        name: taş, kağıt, makas
         description: Kendi taş, kağıt, makas oyununuzu yapın
         levels:
             1:
                 story_text: |
-                    Seviye 1'de, taş, kağıt, makas oyunu yazmaya başlayabilirsiniz.
+                    1. seviyede taş, kağıt, makas oyunu yapmaya başlayabilirsin.
 
-                    `{ask}` ile bir seçim yapabilir ve `{answer}` ile bu seçimi tekrarlayabilirsiniz.
+                    `{ask}` ile bir seçim yapabilir, `{answer}` ile de bu seçimi ekrana yazdırabilirsin.
+
+                    Not: Bu oyun henüz tam olarak çalışmıyor ama sonraki seviyelerde onu gerçek bir oyuna dönüştürmeyi öğreneceksin!
                 example_code: |
                     ```
                     {print} Neyi seçiyorsun?
@@ -1599,31 +1893,37 @@ adventures:
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Kelimeleri kullanmak yerine emojileri de kullanabilirsiniz: ✊✋✌
-                    Emojileri kullanarak bir kod oluşturabilir misiniz? (kopyala-yapıştır deneyin)
+                    Kelimeler yerine emoji de kullanabilirsin: ✊✋✌
+                    Emojilerle bir kod yazabilir misin?
                 example_code_2: |
                     ```
                     {print} Neyi seçiyorsun?
-                    {ask} Bunlardan birini seçin _
+                    {ask} Bunlardan birini seç _
+                    {print} Demek senin seçimin: {answer}
+                    ```
+                answer_code: |
+                    ```
+                    {print} Neyi seçiyorsun?
+                    {ask} Bunlardan birini seç ✊✋✌️
                     {print} Demek senin seçimin: {answer}
                     ```
             3:
                 story_text: |
-                    Bilgisayarın taş, kağıt veya makas seçmesini sağlamak için `{at} {random}` komutunu kullanabilirsiniz!
+                    Bilgisayarın taş, kağıt ya da makas seçmesini sağlamak için `{at} {random}` komutunu kullanabilirsin!
 
                     ### Alıştırma
-                    `{at} {random}` komutunu kullanarak kodu tamamlayın.
+                    `{at} {random}` komutuyla kodu tamamla.
                 example_code: |
                     ```
                     seçimler {is} taş, kağıt, makas
-                    {print} seçimler _ _
+                    {print} seçimler _
                     ```
                 story_text_2: |
-                    **Ek Görev** İki oyunculu bir oyun hazırlayın. İlk olarak iki oyuncudan isimlerini yazmalarını isteyin. Ardından bilgisayarın rastgele seçim yapmasını sağlayın.
+                    **Ek Görev** İki oyunculu bir oyun yap. Önce iki oyuncudan da adını yazmasını iste. Sonra oyuncuların seçimini bilgisayarın rastgele yapmasını sağla.
                 example_code_2: |
                     ```
                     seçimler {is} taş, kağıt, makas
-                    oyuncu_1 {is} {ask} 1 numaralı oyuncunun adı:
+                    oyuncu_1 {is} {ask} 1. oyuncunun adı:
                     _
                     ```
             5:
@@ -1705,15 +2005,21 @@ adventures:
                     ```
             2:
                 story_text: |
-                    Artık `{ask}` komutunu nasıl kullanacağınızı öğrendiğinize göre, taş, kağıt, makas kodunuzu da etkileşimli hale getirebilirsiniz!
+                    Artık `{ask}` komutunu kullanmayı öğrendiğine göre taş, kağıt, makas kodunu da etkileşimli hale getirebilirsin!
 
                     ### Alıştırma
-                    Taş, kağıt, makas kodunuza `{ask}` komutu ile bir soru ekleyerek kodu etkileşimli hale getirin.
+                    Taş, kağıt, makas koduna `{ask}` komutuyla bir soru ekleyerek kodu etkileşimli hale getir.
                 example_code: |
                     ```
                     seçim {is} _
                     {print} Benim seçimim seçim
                     ```
+                answer_code: |
+                    ```
+                    seçim {is} {ask} Taş mı, kağıt mı, makas mı?
+                    {print} Benim seçimim seçim
+                    ```
+        default_save_name: taş
     secret:
         name: SüperCasus
         default_save_name: SüperCasus
@@ -1739,20 +2045,34 @@ adventures:
                      ```
     sleep_command:
         default_save_name: uyu_komutu
-        description: uyku komutuna giriş
+        description: '{sleep} komutuna giriş'
         levels:
             2:
                 story_text: |
-                    Bu seviyede kullanabileceğiniz bir diğer yeni komut, programınızı bir saniyeliğine duraklatan `{sleep}` komutudur. Eğer {sleep} komutunun arkasına bir sayı yazarsanız, program o kadar saniye duraklar.
+                    Bu seviyedeki bir başka yeni komut da `{sleep}`: programını bir saniye duraklatır. `{sleep}` komutunun arkasına bir sayı yazarsan program o kadar saniye duraklar.
 
                     ### Alıştırma
-                    Bu yeni komutu, {sleep} komutunu en az 3 kez kullandığınız kendi kodunuzu oluşturarak uygulayın. Her {sleep} komutunda duraklama süresi farklı olsun.
+                    Bu yeni komutla pratik yapmak için `{sleep}` komutunu en az 3 kez kullandığın kendi kodunu yaz. Her `{sleep}` komutunda duraklama süresi farklı olsun.
                 example_code: |
                     ```
                     {print} En sevdiğim renk...
                     {sleep} 2
                     {print} yeşil!
                     ```
+                answer_code: |
+                    ```
+                    {print} Ve kazanan...
+                    {sleep} 2
+                    {print} Meryem!
+                    {print} Kazandığı ödül...
+                    {sleep} 1
+                    {print} yepyeni bir Ferrari!
+                    {print} Ve hepsi bu değil!
+                    {print} Bir de...
+                    {sleep} 5
+                    {print} Fransa'ya bir gezi kazandı!
+                    ```
+        name: '{sleep}'
     songs:
         name: Bir şarkı söyle!
         default_save_name: Şarkı
@@ -1856,51 +2176,122 @@ adventures:
                     {call} _
                     ```
     turtle:
-        name: Kaplumbağa
+        name: kaplumbağa
         default_save_name: Kaplumbağa
         description: Kendi çiziminizi yapın
         levels:
             1:
                 story_text: |
-                    Hedy'yi çizim yapmak için de kullanabilirsiniz. Dönüşleri ve çizgileri birleştirerek bir kare veya merdiven yapabilirsiniz!
+                    Hedy'yi çizim yapmak için de kullanabilirsin. Dönüşleri ve çizgileri birleştirerek bir kare veya merdiven yapabilirsin!
 
-                    `{forward}` kullanarak ileriye doğru bir çizgi çizersiniz. Ardındaki sayı kaplumbağanın ne kadar yürüyeceğini belirler. `{turn} {right}` saat yönünde çeyrek tur döner, `{turn} {left}` saat yönünün tersine döner.
+                    `{forward}` ile ileriye doğru bir çizgi çizersin. Ardındaki sayı kaplumbağanın ne kadar yürüyeceğini belirler. `{turn} {right}` ile kaplumbağa saat yönünde çeyrek tur döner, `{turn} {left}` ile saat yönünün tersine döner.
 
-                    Geriye doğru gitmek istiyorsanız, `{forward}` komutunu eksili bir sayı ile kullanırsınız. Yani örneğin `{forward} -100`
+                    Geriye doğru gitmek istiyorsan, `{forward}` komutunu eksi bir sayıyla kullanırsın. Yani örneğin `{forward} -100`
                 story_text_2: |
                     ### Alıştırma
                     Bu küçük bir merdivenin başlangıcı. Bunu beş basamaklı yapabilir misin?
-            2:
-                story_text: |
-                    Bu seviyede, kaplumbağayı etkileşimli hale getirmek için değişkenler kullanabilirsiniz. Örneğin oyuncuya kaplumbağanın kaç adım atması gerektiğini sorabilirsiniz.
                 example_code: |
                     ```
-                    cevap {is} {ask} Kaplumbağa kaç adım atsın?
-                    {forward} cevap
+                    {forward} 100
+                    {turn} {left}
                     ```
-                story_text_2: |
-                    Ayrıca, 1. seviyede kaplumbağa sadece sola veya sağa dönebiliyordu. Bu biraz sıkıcı!
-                    2. seviyede burnunu her yöne çevirebilir.
-
-                    Bir çeyrek tur döndürmek için 90 kullanın. Buna derece diyoruz. Tam dönüş 360 derecedir.
-
-                    ### Alıştırma
-                    Bu kodla bir şekil oluşturabilir misiniz? Belki bir üçgen ya da daire?
                 example_code_2: |
                     ```
-                    {print} Şekiller çizdirmek
+                    {forward} 20
+                    {turn} {right}
+                    {forward} 20
+                    {turn} {left}
+                    {forward} 20
+                    ```
+                answer_code: |
+                    ```
+                    {forward} 20
+                    {turn} {right}
+                    {forward} 20
+                    {turn} {left}
+                    {forward} 20
+                    {turn} {right}
+                    {forward} 20
+                    {turn} {left}
+                    {forward} 20
+                    {turn} {right}
+                    {forward} 20
+                    {turn} {left}
+                    {forward} 20
+                    {turn} {right}
+                    {forward} 20
+                    {turn} {left}
+                    {forward} 20
+                    {turn} {right}
+                    {forward} 20
+                    {turn} {left}
+                    ```
+            2:
+                story_text: |
+                    1. seviyede kaplumbağa yalnız sola ya da sağa dönebiliyordu. Bu biraz sıkıcı!
+                    2. seviyede burnunu her yöne çevirebilir.
+
+                    Çeyrek tur dönmek için 90 derece, yarım tur için 180 derece kullan; tam tur 360 derecedir.
+
+                    ### Alıştırma
+                    Bu kod şimdi T harfini çiziyor. Kodu B harfini çizecek şekilde değiştirebilir misin?
+
+                    **Ek Görev** Harfi başka bir harfle değiştir, örneğin adının ilk harfiyle.
+                    Harflerin arasına `{color}` `{white}` yazarak birden fazla harf de çizebilirsin.
+                example_code: |
+                    ```
+                    {forward} 80
+                    {turn} 90
+                    {forward} 50
+                    {turn} 180
+                    {forward} 100
+                    ```
+                story_text_2: |
+                    Kaplumbağayı döndürürken değişken kullanabilirsin.
+
+                    ### Alıştırma
+                    Kodu bir üçgen çizecek şekilde değiştir. İpucu: Kodu yalnız bir yerde değiştirmen yeterli.
+                example_code_2: |
+                    ```
+                    {print} Şekil çiziyoruz
                     açı {is} 90
                     {turn} açı
                     {forward} 25
                     {turn} açı
                     {forward} 25
+                    {turn} açı
+                    {forward} 25
+                    ```
+                answer_code: |
+                    ```
+                    {forward} 100
+                    {turn} 90
+                    {forward} 50
+                    {turn} 45
+                    {forward} 10
+                    {turn} 45
+                    {forward} 40
+                    {turn} 45
+                    {forward} 10
+                    {turn} 45
+                    {forward} 48
+                    {turn} 180
+                    {forward} 48
+                    {turn} 45
+                    {forward} 10
+                    {turn} 45
+                    {forward} 38
+                    {turn} 45
+                    {forward} 10
+                    {turn} 45
+                    {forward} 50
                     ```
             3:
                 story_text: |
-                    Bu seviyede, çizim kaplumbağamız ile `{at} {random}` kullanabilirsiniz. Rastgele bir seçim, kaplumbağanın her seferinde farklı bir yolda yürümesini sağlar.
-                    Listeden bir değer seçmek için `{at} {random}` kullanın.
+                    Bu seviyede çizim kaplumbağasıyla `{at} {random}` kullanabilirsin. Rastgele bir seçim, kaplumbağanın her seferinde farklı bir yolda yürümesini sağlar.
+                    Listeden bir değer seçmek için `{at} {random}` kullan.
                     ### Alıştırma
-                    Daha uzun rastgele bir yol oluşturmak için 2. ve 3. satırları kopyalayıp yapıştırabilir misiniz?
+                    Daha uzun bir rastgele yol oluşturmak için 2. ve 3. satırları kopyalayıp yapıştırabilir misin?
                 example_code: |
                     ```
                     açılar {is} 10, 50, 90, 150, 250
@@ -2059,6 +2450,123 @@ adventures:
                         {color} _
                         {repeat} _
                     ```
+            1:
+                story_text: |
+                    ### Alıştırma
+                    Çizimleri kaplumbağayla yeniden çiz!
+
+                    <div class="w-full flex flex-row gap-2">
+                        Dikdörtgen <img src="https://github.com/hedyorg/hedy/assets/80678586/77aa99d5-cd8f-4969-b49d-e8fed34ac550" width="100">
+                        Kare <img src="https://github.com/hedyorg/hedy/assets/80678586/03b96c2c-7b94-4032-9f9f-3f3b13573623" width="200">
+                        Merdiven <img src="https://github.com/hedyorg/hedy/assets/80678586/d4301e62-ec66-4031-827c-7d21f73ba106" width="200">
+                    </div>
+                answer_code: |
+                    Dikdörtgen
+                    ```
+                    {turn} {right}
+                    {forward} 50
+                    {turn} {right}
+                    {forward} 100
+                    {turn} {right}
+                    {forward} 50
+                    {turn} {right}
+                    {forward} 100
+                    ```
+
+                    Kare
+                    ```
+                    {turn} {right}
+                    {forward} 100
+                    {turn} {right}
+                    {forward} 100
+                    {turn} {right}
+                    {forward} 100
+                    {turn} {right}
+                    {forward} 100
+                    ```
+
+                    Merdiven
+                    ```
+                    {turn} {right}
+                    {forward} 20
+                    {turn} {left}
+                    {forward} 20
+                    {turn} {right}
+                    {forward} 20
+                    {turn} {left}
+                    {forward} 20
+                    {turn} {right}
+                    {forward} 20
+                    {turn} {right}
+                    {forward} 60
+                    {turn} {right}
+                    {forward} 60
+                    {turn} {right}
+                    {forward} 20
+                    ```
+            2:
+                story_text: |
+                    ### Alıştırma
+                    Çizimleri kaplumbağayla yeniden çiz!
+
+                    <div class="w-full flex flex-row gap-2">
+                    Üçgen <img src="https://github.com/hedyorg/hedy/assets/80678586/e974b62c-f0cf-445a-8bd4-5ad9f1f71204" width="100">
+                    Ok <img src="https://github.com/hedyorg/hedy/assets/80678586/803d8f42-9708-448c-82ea-d035697f08c9" width="150">
+                    Tekne <img src="https://github.com/hedyorg/hedy/assets/80678586/94ef7189-442a-4c8f-827d-12a69203c2e9" width="150">
+                    </div>
+                answer_code: |
+                    Üçgen
+                    ```
+                    {forward} 50
+                    {turn} 135
+                    {forward} 70
+                    {turn} 135
+                    {forward} 50
+                    ```
+                    Ok
+                    ```
+                    {turn} 90
+                    {forward} 100
+                    {turn} 130
+                    {forward} 40
+                    {turn} 140
+                    {forward} 60
+                    {turn} 140
+                    {forward} 40
+                    ```
+                    Tekne
+                    ```
+                    {turn} -90
+                    {forward} 55
+                    {turn}  45
+                    {forward} 60
+                    {turn} 135
+                    {forward} 70
+                    {turn} -90
+                    {forward} 60
+                    {turn} 135
+                    {forward} 25
+                    {turn} 90
+                    {forward} 25
+                    {turn} -45
+                    {forward} 24
+                    {turn} -90
+                    {forward} 70
+                    {turn} 135
+                    {forward} 60
+                    ```
+            3:
+                story_text: |
+                    ### Alıştırma
+                    Çizimleri kaplumbağayla yeniden çiz!
+
+                    <div class="w-full flex flex-row gap-2">
+                    Üçgen <img src="https://github.com/hedyorg/hedy/assets/80678586/71e04d98-9545-4614-9caf-a5f179b756a1" width="150">
+                    Yıldız <img src="https://github.com/hedyorg/hedy/assets/80678586/421c4d28-cb99-424b-be26-dcae30d65c80" width="150">
+                    Ok <img src="https://github.com/hedyorg/hedy/assets/80678586/3cbebcae-5258-47c5-a6ac-e7ee36c1d1ce" width="200">
+                    </div>
+        name: bunu çiz!
+        default_save_name: Bunu çiz
     while_command:
         default_save_name: iken_komutu
         description: iken
@@ -2082,3 +2590,6 @@ adventures:
         default_save_name: Yeni Yıl Geri Sayımı
         description: Yeni Yıl için Geri Sayım!
         levels: {}
+    free_play:
+        name: serbest oyun
+        default_save_name: serbest oyun

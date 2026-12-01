@@ -225,16 +225,16 @@ teacher-guide:
             example:
                 error_text: Une liste ne peut pas être imprimée. Vous ne pouvez imprimer qu'un seul élément de la liste, au hasard.
                 error_code: |-
-                    courses est pommes, lait, chocolat
-                    affiche courses
-                solution_text: Pour afficher une liste de toutes les courses, il suffit de les placer après une commande affiche. Sinon, vous pouvez utiliser la liste pour imprimer un article au hasard.
+                    courses {is} pommes, lait, chocolat
+                    {print} courses
+                solution_text: Pour afficher une liste de toutes les courses, il suffit de les placer après une commande `{print}`. Sinon, vous pouvez utiliser la liste pour imprimer un élément avec `{at}` `{random}`.
                 solution_code: |-
                     {print} pommes, lait, chocolat
 
-                    ou
+                    # ou
 
                     courses {is} pommes, lait, chocolat
-                    {affiche} épicerie {at} {random}
+                    {print} épicerie {at} {random}
         -   title: Le élèves utilisent le nom de la variable ou d'une liste comme du texte normal
             example:
                 error_text: Ce problème s'est probablement produit au niveau 2 également. Désormais, il peut aussi se produire avec les listes.
@@ -242,26 +242,26 @@ teacher-guide:
                     nom {is} Hedy
                     {print} Bonjour, mon nom est nom
 
-                    ou
+                    # ou
 
                     animal {is} rhinocéros, abeille, cygne
-                    {affiche} Le meilleur animal est... animal {at} {random}
+                    {print} Le meilleur animal est… animal {at} {random}
                 solution_text: N'utilisez pas les noms de variables ou de listes dans du texte normal à imprimer. Au niveau 4, ce problème est résolu avec des guillemets.
                 solution_code: |-
-                    nom est Hedy
-                    affiche Bonjour je suis nom
+                    nom {is} Hedy
+                    {print} Bonjour je suis nom
 
-                    ou
+                    # ou
 
-                    animaux est rhinocéros, abeille, cygne
-                    affiche Le meilleur animal est... animal au hasard
+                    animaux {is} rhinocéros, abeille, cygne
+                    {print} Le meilleur animal est… animal {at} {random}
         -   title: Les élèves oublient `{at}` dans `{at}` `{random}`
             example:
                 error_text: Comme dans l'exemple
                 error_code: |-
-                    oiseaux est moineau, mouette, corneille
-                    affiche oiseaux hasard
-                solution_text: Ce problème est résolu en ajoutant le mot au.
+                    oiseaux {is} moineau, mouette, corneille
+                    {print} oiseaux {random}
+                solution_text: Ce problème est résolu en ajoutant le mot `{at}`.
                 solution_code: |-
                     oiseaux {is} moineau, mouette, corneille
                     {print} oiseaux {at} {random}
@@ -295,15 +295,15 @@ teacher-guide:
                 solution_code: |-
                     clubs {is} Manchester United, FC Bayern Munich, FC Barcelona
                     {print} clubs {at} {random}
-        -   title: Les élèves essaient d'utiliser les fonctions ajouter/supprimer sans liste
+        -   title: Les élèves essaient d'utiliser ajouter/supprimer sans liste
             example:
-                error_text: Dans l'exemple ci-dessous, "noms" n'est pas une liste, mais une variable. Vous ne pouvez rien y ajouter.
+                error_text: Dans l'exemple ci-dessous, « noms » n'est pas une liste, mais une variable. Vous ne pouvez rien y ajouter.
                 error_code: |-
                     noms {is} Jacques
                     ton_nom {is} {ask} Qui es-tu ?
                     {add} ton_nom {to_list} noms
                     {print} noms {at} {random}
-                solution_text: Il faut d'abord qu'il y ait une liste, donc vous devez ajouter un deuxième nom pour transformer les noms en liste, par exemple Amy. Si vous ne voulez pas d'Amy dans votre liste, vous pouvez utiliser remove pour la supprimer ensuite.
+                solution_text: Il faut d'abord qu'il y ait une liste, donc vous devez ajouter un deuxième nom pour transformer « noms » en liste, par exemple Amy. Si vous ne voulez pas d'Amy dans votre liste, vous pouvez utiliser `{remove}` pour la supprimer ensuite.
                 solution_code: |-
                     noms {is} Jacques, Amy
                     ton_nom {is} {ask} Qui es-tu ?
@@ -314,7 +314,7 @@ teacher-guide:
                 error_text: Sans `{to}`/`{from}`, la commande `{add}`/`{remove}` ne marchera pas.
                 error_code: |-
                     aventures {is} histoire, perroquet, dé
-                    choix {is} Quelle aventure tu préfères?
+                    choix {is} Quelle aventure préfères-tu ?
                     {add} choix
                     {remove} dé
                     {print} J'aime aventures {at} {random}
@@ -340,29 +340,29 @@ teacher-guide:
         sections:
         -   title: Les élèves oublient d'utiliser les guillemets des deux côtés du texte
             example:
-                error_text: Dans ce niveau, il affiche et demande ont besoin de guillemets. Un avant le texte et un après.
+                error_text: À ce niveau, les commandes `{print}` et `{ask}` ont besoin de guillemets. Un avant le texte et un après.
                 error_code: |-
-                    {print} Hello
-                    humeur {is} {ask} 'Comment vas-tu ?'
+                    {print} Bonjour
+                    humeur {is} {ask} "Comment vas-tu ?"
                 solution_text: Ajoute correctement les guillemets.
                 solution_code: |-
-                    {print} 'Hello'
-                    humeur {is} {ask} 'Comment vas-tu?'
+                    {print} "Bonjour"
+                    humeur {is} {ask} "Comment vas-tu?"
         -   title: Les élèves utilisent les mauvais guillemets
             example:
-                error_text: Il est important de commencer votre cours en vérifiant si les étudiants savent comment taper un guillemet correctement. Sinon, ils pourraient utiliser les "doubles guillemets" ou les guillemets inversés ` .
+                error_text: Il est important de commencer votre cours en vérifiant si les étudiants savent comment taper un guillemet correctement. Sur Hedy, les élèves peuvent utiliser les apostrophes ('') et les guillemets (""). Par contre, les guillemets inversés (``) ne sont pas valides.
                 error_code: |-
                     {print} `Bienvenue au restaurant`
-                    nourriture {is} {ask} ,Que voulez-vous commander?,
+                    nourriture {is} {ask} ,Que voulez-vous commander ?,
                 solution_text: "Ce sont les guillemets corrects :"
                 solution_code: |-
-                    {print} Bienvenue au restaurant
-                    nourriture {is} {ask} 'Que voulez-vous commander ?'
-        -   title: Les élèves utilisent une apostrophe dans leur texte tout en utilisant les simples quotes comme délimiteur
+                    {print} "Bienvenue au restaurant"
+                    nourriture {is} {ask} "Que voulez-vous commander ?"
+        -   title: Les élèves utilisent une apostrophe dans leur texte tout en utilisant l'utilisant aussi comme délimiteur
             example:
-                error_text: Les apostrophes peuvent être utilisées seulement avec les doubles guillemets. Elles sont souvent utilisées en français pour signifier l'élision de voyelles comme dans « l'entrée ».
-                error_code: "{print} 'Il y a une erreur'"
-                solution_text: Utilise les guillemets doubles pour résoudre le problème.
+                error_text: Les apostrophes peuvent être utilisées seulement avec les guillemets. Elles sont souvent utilisées en français pour signifier l'élision de voyelles comme dans « l'entrée ».
+                error_code: "{print} 'j'ai une erreur'"
+                solution_text: Utilise les guillemets pour résoudre le problème.
                 solution_code: |-
                     {print} "Tu n'as plus d'erreur maintenant !"
         concepts_and_changes: |-
@@ -381,25 +381,115 @@ teacher-guide:
             example:
                 error_text: Après avoir utilisé `{if}`ou `{else}`, les élèves oublient d'utiliser une deuxième commande comme `{print}` ou `{ask}`.
                 error_code: |-
-                    {if} nom {is} Hedy 'Super !'
-                    {else} Hedy {is} mieux !
-        -   example: {}
+                    {if} nom {is} Hedy "Super !"
+                    {else} Hedy c'est mieux !
+                solution_text: Ajouter une commande `{print}` pour corriger.
+                solution_code: |-
+                    {if} nom {is} Hedy {print} "Super !"
+                    {else} {print} "Hedy c'est mieux !"
+        -   example:
+                error_text: Dans cet exemple, l'élève a utilisé « cheval » et « nom » pour la même variable.
+                error_code: |-
+                    cheval {is} {ask} "Comment s'appelle ton cheval ?"
+                    {if} nom {is} Bonfire {print} "cool"
+                    {else} {print} "moins cool !"
+                solution_text: Toujours vérifier que la variable a le même nom partout dans tout le code. De légères différences peuvent être difficiles à voir (par exemple des pluriels) mais elles empêchent l'exécution du code.
+                solution_code: |-
+                    cheval {is} {ask} "Quel est le nom de ton cheval ?"
+                    {if} cheval {is} Bonfire {print} "cool !"
+                    {else} {print} "moins cool !"
+            title: Les élèves utilisent parfois deux noms différents pour la même variable
         -   title: Les élèves oublient encore les guillemets des deux côtés
-            example: {}
+            example:
+                error_text: Utiliser la commande `{if}` peut rendre la ligne de code très longue et les élèves ont tendance à oublier d'utiliser les guillemets.
+                error_code: |-
+                    {if} nom {is} Hedy {print} joli
+                    {else} {print} "bof !
+                solution_text: Toujours utiliser les deux guillemets avec la commande `{print}`.
+                solution_code: |-
+                    {if} nom {is} Hedy {print} "joli"
+                    {else} {print} "bof !"
         -   title: Les élèves utilisent des guillemets autour des noms de variables
-            example: {}
+            example:
+                error_text: À ce niveau, il n'y a pas de guillemets autour des noms de variables.
+                error_code: |-
+                    {if}  nom  {is} "Hedy" {print} "joli"
+                    {else} {print} "bof !"
+                solution_text: Supprimer les guillemets pour faire fonctionner le code.
+                solution_code: |-
+                    {if} nom {is} Hedy {print} "joli"
+                    {else} {print} "bof !"
         -   title: Les élèves utilisent des noms de variable longs contenant 2 mots
-            example: {}
-        -   example: {}
-        -   example: {}
+            example:
+                error_text: Les variables dans Hedy ne peuvent pas contenir d'espaces, donc, pour utiliser ensemble plusieurs mots, les élèves doivent les attacher ensemble avec le caractère souligné (_)
+                error_code: porte choisie {is} {ask}  "Quelle porte choisis-tu ?"
+                solution_text: Ajouter un souligné.
+                solution_code: porte_choisie {is} {ask}  "Quelle porte choisis-tu ?"
+        -   example:
+                error_text: Par exemple cet élève veut qu'Hedy dise à tous ses amis qu'ils ou elles sont drôles, alors que les autres camarades se voient répondre qu'ils ou elles ne le sont pas.
+                error_code: "{if} nom {is} Julie, David, Momo {print} \"Tu es drôle\" {else} {print} \"tu n'es pas drôle\""
+                solution_text: |-
+                    Il faut utiliser la commande `{in}` pour ça. Ce sera expliqué à un niveau suivant, mais cela marche déjà au niveau 5.
+                    Une autre solution est d'utiliser plusieurs `{if}` et aucun `{else}`. Le désavantage est que ça ne permet pas de dire aux autres camarades qu'ils ne sont pas drôles.
+                solution_code: |-
+                    amis {is} Julie, David, Momo
+                    nom {is} {ask} "Qui es-tu ?"
+                    {if} nom {in} amis {print} "Tu es drôle"
+                    {else} {print} "Tu n'es pas drôle"
+
+                    # ou
+
+                    nom {is} {ask} "Qui es-tu ?"
+                    {if} nom {is} Julie {print} "tu es drôle"
+                    {if} nom {is} David {print} "tu es drôle"
+                    {if} nom {is} Momo {print} "tu es drôle"
+            title: Des élèves veulent avoir plusieurs réponses correctes
+        -   example:
+                error_text: Dans l'exemple suivant, le secret est « secret ». Cela donnera un résultat toujours correct.
+                error_code: |-
+                    secret {is} {ask} "Quel est le mot de passe ?"
+                    {if} secret {is} secret {print} "Accès autorisé"
+                    {else} {print} "Accès refusé !"
+                solution_text: Prendre un nom différent pour votre variable.
+                solution_code: |-
+                    mot_de_passe {is} {ask} "Quel est le mot de passe ?"
+                    {if} mot_de_passe {is} secret {print} "Accès autorisé"
+                    {else} {print} "Accès refusé !"
+            title: Les élèves font des noms de variable identiques à la valeur dans le `{if}`
         concepts_and_changes: |-
             Le `{if}` et le `{else}` sont introduits à ce niveau.
 
             Nouveautés de ce niveau :
             * Faites un choix avec `{if}` et `{else}`
     -   sections:
-        -   example: {}
-        -   example: {}
+        -   example:
+                error_text: Des élèves essayent parfois de mettre tout sur une ligne. Ceci n'est plus autorisé.
+                error_code: |-
+                    animal {is} {ask} "Quel est votre animal favori ?
+                    {if} animal {is} chien {print} "J'adore les chien aussi !"
+                    {elif} animal {is} chat {print} "Les chats sont ok"
+                    {else} {print} "C'est un animal cool"
+                solution_text: 'À partir de ce niveau, non seulement vous avez besoin de mettre `{if}` et `{else}` sur des lignes séparées. Vous avez aussi besoin de séparer la condition et la commande sur des lignes différentes. Comme ceci : '
+                solution_code: animal {is} {ask} "Quel est votre animal favori ? {if} animal {is} chien {print} "J'adore les chien aussi !" {elif} animal {is} chat {print} "Les chats sont ok" {else} {print} "C'est un animal cool"
+            title: Des élèves utilisent une seule ligne pour une instruction {if}
+        -   example:
+                error_text: Des élèves oublient qu'ils ont besoin d'une condition
+                error_code: |-
+                    couleur {is} {ask} "Quelle est votre couleur préférée ?"
+                    {if} couleur {is} vert
+                    {print} "J'aime le vert, moi aussi !"
+                    {elif}
+                    {print} "J'aime le vert"
+                solution_text: Ajouter une condition
+                solution_code: |-
+                    couleur {is} {ask} "Quelle est votre couleur préférée ?"
+                    {if} couleur {is} vert
+                    {print} "J'aime le vert, moi aussi !"
+                    {elif} couleur {is} bleu
+                    {print} "Bleu, ça va"
+                    {else}
+                    {print} "J'aime le vert"
+            title: Des élèves utilisent `{elif}` comme `{else}`, donc sans aucune condition
         concepts_and_changes: |-
             Ce niveau fait un pas de plus pour les commandes `{if}` et `{else}` découvertes au niveau précédent. Avec `{if}` et `{else}`, on ajoutait deux choix à son code. À ce niveau, les élèves apprennent à ajouter d’autres options avec `{elif}`. Il est important que les élèves apprennent à placer `{if}`, `{elif}` et `{else}` sur des lignes séparées. De plus, les élèves apprennent à utiliser `{in}` pour vérifier si une réponse se trouve dans une liste.
 
