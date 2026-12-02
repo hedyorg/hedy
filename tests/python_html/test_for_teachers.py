@@ -1184,9 +1184,24 @@ class TestForTeachersHelperMethods:
 
     def test_purge_customizations_removes_unknown_adventures(self):
         mod = self._module()
-        sorted_adventures = {'1': [{'name': 'missing', 'from_teacher': False}, {'name': 'keep', 'from_teacher': False}]}
-        mod.purge_customizations(sorted_adventures, {'keep': {}}, [{'id': 'teacher_keep'}])
-        assert {'name': 'missing', 'from_teacher': False} not in sorted_adventures['1']
+        keep = hedy_content.adventures_order_per_level()[1][0]
+        sorted_adventures = {'1': [{'name': 'missing', 'from_teacher': False},
+                                   {'name': keep, 'from_teacher': False},
+                                   {'name': 'teacher_keep', 'from_teacher': True}]}
+        mod.purge_customizations(sorted_adventures, {keep: {}}, [{'id': 'teacher_keep'}])
+        assert sorted_adventures['1'] == [{'name': keep, 'from_teacher': False},
+                                          {'name': 'teacher_keep', 'from_teacher': True}]
+
+    def test_purge_customizations_removes_adventures_not_in_level_order(self):
+        mod = self._module()
+        order = hedy_content.adventures_order_per_level()
+        # 'years' exists as an adventure, but is only part of the default order of level 9
+        assert 'years' in order[9] and 'years' not in order[8]
+        sorted_adventures = {'8': [{'name': 'years', 'from_teacher': False}],
+                             '9': [{'name': 'years', 'from_teacher': False}]}
+        mod.purge_customizations(sorted_adventures, {'years': {}}, [])
+        assert sorted_adventures['8'] == []
+        assert sorted_adventures['9'] == [{'name': 'years', 'from_teacher': False}]
 
     def test_get_unused_adventures_returns_per_level_map(self, app):
         mod = self._module()
