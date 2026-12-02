@@ -2705,8 +2705,8 @@ class ForTeachersModule(WebsiteModule):
         return customizations, adventures, adventure_names, available_adventures, min_level
 
     # Remove adventures from customizations that aren't in use anymore
-    # They can be default and therefore we removed then, or from the teacher
-    # and tehrefore removed by the user.
+    # They can be default and therefore removed by us, or from the teacher
+    # and therefore removed by the user.
     # Default adventures are also removed from levels where they are no longer
     # part of the default order (e.g. because their content moved to another level),
     # since students would not see them there anyway.
