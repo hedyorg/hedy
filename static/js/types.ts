@@ -66,7 +66,12 @@ export interface ServerSaveInfo {
   /**
    * Submitted is false, true or undefined
    */
-  submitted?: boolean;
+  submitted?: boolean | null;
+
+  /**
+   * True when a teacher has unsubmitted (sent back) this program
+   */
+  unsubmitted?: boolean | null;
 
   /**
    * URL for this program if it is public

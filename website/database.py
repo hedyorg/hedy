@@ -152,7 +152,9 @@ class Database:
                                          'name': str,
                                          'username_level': str,
                                          'error': OptionalOf(bool),
-                                         'is_modified': OptionalOf(bool)
+                                         'is_modified': OptionalOf(bool),
+                                         'submitted': OptionalOf(bool),
+                                         'unsubmitted': OptionalOf(bool)
                                      }),
                                      indexes=[
                                          dynamo.Index('username', sort_key='date', index_name='username-index'),
@@ -528,11 +530,17 @@ class Database:
         return self.programs.update({"id": id}, {"public": 1 if public else 0})
 
     def submit_program_by_id(self, id, submit):
-        """Switch a program to submitted.
+        """Switch a program's submitted state.
+
+        When ``submit`` is False (teacher unsubmitting/sending back a program),
+        marks ``unsubmitted`` as True; submitting clears ``unsubmitted``.
 
         Return the updated program state.
         """
-        return self.programs.update({"id": id}, {"submitted": submit, "date": timems()})
+        return self.programs.update(
+            {"id": id},
+            {"submitted": submit, "unsubmitted": not submit, "date": timems()},
+        )
 
     def delete_program_by_id(self, id):
         """Delete a program by id."""

@@ -290,7 +290,10 @@ describe('Redesigned class grading and management pages', () => {
 
       cy.get('#grade-class-table-body [data-cy="teacher_cell"]', { timeout: 15000 }).should('have.length.greaterThan', 0);
 
-      cy.get('#grade-class-table-body a[href*="/view/redesign"]').first().invoke('attr', 'href').then((href) => {
+      cy.get('#grade-class-table-body tr').first().then(($row) => {
+        const studentName = $row.find('[data-cy="teacher_cell"]').text().trim();
+        const href = $row.find('a[href*="/view/redesign"]').first().attr('href');
+        cy.wrap(studentName).as('unsubmittedStudentName');
         cy.visit(href);
       });
 
@@ -314,6 +317,40 @@ describe('Redesigned class grading and management pages', () => {
       cy.getDataCy('redesign_confirm_yes_button').click();
       cy.wait('@unsubmitProgram').its('response.statusCode').should('eq', 200);
       cy.get('#unsubmit-program-button').should('not.be.visible');
+
+      // Student sees the unsubmitted round-arrow icon in the adventure index,
+      // and it switches back to the paper plane immediately when resubmitted.
+      cy.get('@unsubmittedStudentName').then((studentName) => {
+        cy.get('@studentCredentials').then((studentCredentials) => {
+          const student = studentCredentials.find((s) => s.username === studentName);
+          expect(student).to.exist;
+          login(student.username, student.password);
+        });
+      });
+
+      cy.visit('/hedy/1');
+      cy.getDataCy('dropdown_open_button').should('not.be.disabled').click();
+      cy.get('#level_1_adventures li[data-level="1"]')
+        .first()
+        .find('i[data-status-icon]')
+        .should('have.class', 'fa-solid')
+        .and('have.class', 'fa-arrow-rotate-right')
+        .and('not.have.class', 'fa-paper-plane');
+
+      cy.getDataCy('dropdown_open_button').click();
+      cy.get('button#hand_in').should('not.be.disabled').click();
+      cy.intercept('POST', '/programs/submit').as('resubmitProgram');
+      cy.get('#share_modal #do_hand_in_button').should('be.visible').click();
+      cy.wait('@resubmitProgram').its('response.statusCode').should('eq', 200);
+
+      cy.getDataCy('dropdown_open_button').click();
+      cy.get('#level_1_adventures li[data-level="1"]')
+        .first()
+        .find('i[data-status-icon]')
+        .should('have.class', 'fa-regular')
+        .and('have.class', 'fa-paper-plane')
+        .and('not.have.class', 'fa-arrow-rotate-right')
+        .and('not.have.class', 'fa-solid');
     });
   });
 

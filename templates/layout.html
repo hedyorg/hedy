@@ -22,20 +22,10 @@
         {{ title }}
       </span>
       <div class="flex-1" ></div>
-      <i class="fa-regular
-                {% if state == 'ticked' %}
-                  fa-circle-check
-                {% elif state == 'submitted' %}
-                  fa-paper-plane
-                {% endif %}"
-                data-status-icon
-                style="line-height: inherit;">
+      <i class="{% if state == 'ticked' %}fa-regular fa-circle-check{% elif state == 'submitted' %}fa-regular fa-paper-plane{% elif state == 'unsubmitted' %}fa-solid fa-arrow-rotate-right{% endif %}"
+         data-status-icon
+         style="line-height: inherit;">
       </i>
-    
-      {% if state == 'ticked' %}
-      {% elif state == 'submitted' %}
-      {% else %}
-      {% endif %}
     </div>
   </li>
 {% endmacro %}
