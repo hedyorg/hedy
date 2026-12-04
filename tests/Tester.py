@@ -21,7 +21,7 @@ from functools import cache
 from hedy.error import get_error_text
 import hedy
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(hedy.__file__)))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEDY_PACKAGE_DIR = os.path.dirname(os.path.abspath(hedy.__file__))
 
 

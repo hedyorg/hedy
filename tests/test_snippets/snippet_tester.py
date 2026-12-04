@@ -11,11 +11,13 @@ TODO:
   'yaml_locator'.
 """
 
+from collections import defaultdict
 import os
 from os import path
 
 from dataclasses import dataclass
 import functools
+from parameterized import parameterized
 from hedy import exceptions
 import hedy
 import utils
@@ -131,7 +133,7 @@ def find_yaml_files(repository_path):
     YAML file, which can be indexed using `[]` and by using `.items()` and `.values()`.
     """
     path = os.path.join(rootdir(), repository_path)
-    files = [f for f in os.listdir(path) if os.path.isfile(os.path.join(path, f)) and f.endswith('.yaml')]
+    files = sorted(f for f in os.listdir(path) if os.path.isfile(os.path.join(path, f)) and f.endswith('.yaml'))
 
     for f in files:
         filename = os.path.join(path, f)
@@ -171,6 +173,54 @@ def snippets_with_names(snippets):
     This is necessary to stick it into @parameterized.expand.
     """
     return ((s.name, s) for s in snippets)
+
+
+def create_language_test_classes(namespace, class_prefix, test_method_name, snippets):
+    """Create one HedySnippetTester subclass per language in ``namespace``.
+
+    Grouping tests into per-language classes lets ``pytest-xdist`` with
+    ``--dist loadscope`` schedule every snippet for a language on a single
+    worker, avoiding redundant Lark grammar compilation across workers,
+    parser LRU-cache thrashing, and concurrent writes to the same YAML file
+    when ``FIX_FOR_WEBLATE`` is enabled.
+    """
+    snippets_by_lang = defaultdict(list)
+    for snippet in snippets:
+        snippets_by_lang[snippet.language].append(snippet)
+
+    module_name = namespace['__name__']
+
+    if not snippets_by_lang:
+        class EmptyTestCase(HedySnippetTester):
+            @parameterized.expand([], skip_on_empty=True)
+            def test_empty(self, name, snippet):
+                self.do_snippet(snippet)
+
+        EmptyTestCase.__name__ = class_prefix
+        EmptyTestCase.__qualname__ = class_prefix
+        EmptyTestCase.__module__ = module_name
+        namespace[class_prefix] = EmptyTestCase
+        return
+
+    def _name_func(func, num, p):
+        return f'{test_method_name}_{num}_{parameterized.to_safe_name(p.args[0])}'
+
+    for language, lang_snippets in sorted(snippets_by_lang.items()):
+        class_name = f'{class_prefix}_{language}'
+
+        class LanguageTestCase(HedySnippetTester):
+            @parameterized.expand(
+                snippets_with_names(lang_snippets),
+                name_func=_name_func,
+                skip_on_empty=True,
+            )
+            def _test(self, name, snippet):
+                self.do_snippet(snippet)
+
+        LanguageTestCase.__name__ = class_name
+        LanguageTestCase.__qualname__ = class_name
+        LanguageTestCase.__module__ = module_name
+        namespace[class_name] = LanguageTestCase
 
 
 @dataclass
