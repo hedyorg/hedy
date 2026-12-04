@@ -6,6 +6,22 @@ from website.auth import current_user
 from website.flask_hedy import g_db
 
 
+def fetch_student_adventures_cached(ids):
+    """Fetch student_adventure rows by ID, reusing any already loaded on flask.g."""
+    if not ids:
+        return {}
+    cache = getattr(g, '_student_adventures_cache', None)
+    if cache is None:
+        cache = {}
+        g._student_adventures_cache = cache
+    missing = [sid for sid in ids if sid not in cache]
+    if missing:
+        fetched = g_db().student_adventures_by_ids(missing)
+        for sid in missing:
+            cache[sid] = fetched.get(sid)
+    return {sid: cache[sid] for sid in ids if cache.get(sid) is not None}
+
+
 def load_all_adventures_for_index(customizations, user_programs, all_languages_adventures):
     """
     Loads all the default adventures in a dictionary that will be used to populate
@@ -72,10 +88,8 @@ def load_all_adventures_for_index(customizations, user_programs, all_languages_a
                 student_adventure_id = f"{username}-{name}-{level}"
                 matched.append((adventure, level_programs[name], student_adventure_id))
 
-        student_adventures = (
-            g_db().student_adventures_by_ids([sid for _, _, sid in matched])
-            if matched
-            else {}
+        student_adventures = fetch_student_adventures_cached(
+            [sid for _, _, sid in matched]
         )
         for adventure, program, student_adventure_id in matched:
             student_adventure = student_adventures.get(student_adventure_id)
