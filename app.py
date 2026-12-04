@@ -57,7 +57,10 @@ from website import (ab_proxying, admin, auth_pages, aws_helpers,
 from website.auth import (current_user, is_admin, is_teacher, is_second_teacher, is_super_teacher, is_students_teacher,
                           has_public_profile, login_user_from_token_cookie, requires_login, requires_login_redirect,
                           forget_current_user)
-from website.hedy_website_utils import load_all_adventures_for_index
+from website.hedy_website_utils import (
+    fetch_student_adventures_cached,
+    load_all_adventures_for_index,
+)
 from website.log_fetcher import log_fetcher
 from website.frontend_types import Adventure, Program, ExtraStory, SaveInfo, Solution
 from website.flask_hedy import g_db
@@ -359,10 +362,8 @@ def load_saved_programs(level, into_adventures, preferential_program: Optional[P
         student_adventure_id = f"{username}-{program['adventure_name']}-{level}"
         matched.append((adventure, program, student_adventure_id))
 
-    student_adventures = (
-        g_db().student_adventures_by_ids([sid for _, _, sid in matched])
-        if matched
-        else {}
+    student_adventures = fetch_student_adventures_cached(
+        [sid for _, _, sid in matched]
     )
     for adventure, program, student_adventure_id in matched:
         student_adventure = student_adventures.get(student_adventure_id)
