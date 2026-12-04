@@ -74,6 +74,7 @@ class Program:
     adventure_name: str
     public: Optional[int] = None
     submitted: Optional[bool] = None
+    unsubmitted: Optional[bool] = None
 
     def __getitem__(self, key):
         return getattr(self, key)
@@ -88,7 +89,8 @@ class Program:
             adventure_name=r.get('adventure_name', 'default'),
             id=r.get('id', ''),
             public=r.get('public'),
-            submitted=r.get('submitted'))
+            submitted=r.get('submitted'),
+            unsubmitted=r.get('unsubmitted'))
 
 
 @require_kwargs
@@ -97,6 +99,7 @@ class SaveInfo:
     id: str
     public: Optional[int] = None
     submitted: Optional[bool] = None
+    unsubmitted: Optional[bool] = None
     public_url: Optional[str] = None
 
     def __getitem__(self, key):
@@ -108,6 +111,7 @@ class SaveInfo:
             id=program.id,
             public=program.public,
             submitted=program.submitted,
+            unsubmitted=program.unsubmitted,
             public_url=f'{utils.base_url()}/hedy/{program.id}/view' if program.public or program.submitted else None,
         )
 
