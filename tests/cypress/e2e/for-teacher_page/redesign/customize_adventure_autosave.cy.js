@@ -86,6 +86,7 @@ describe('Customize adventure redesign autosave', () => {
 
   it('keeps comments in the saved adventure and solution code', () => {
     const adventureName = uniqueName('comment-lines');
+    const solutionMarker = 'Solution for this comment sample';
     loginForTeacher('teacher1');
     cy.visit(`/for-teachers/customize-adventure?name=${adventureName}&level=1`);
     cy.location('pathname').then((pathname) => {
@@ -97,18 +98,19 @@ describe('Customize adventure redesign autosave', () => {
       });
       cy.window().then((win) => {
         win.ckEditor.setData('<p>Example</p><pre><code class="language-python"># Body comment\nask What is your name?\nprint hello</code></pre>');
-        win.ckSolutionEditor.setData('<p>Solution</p><pre><code class="language-python"># Solution comment\nprint hello</code></pre>');
+        win.ckSolutionEditor.setData(`<p>${solutionMarker}</p><pre><code class="language-python"># Solution comment with a literal {\nprint hello</code></pre>`);
       });
 
       function waitForSavedComments(remainingAttempts = 6) {
         cy.wait('@uploadComments', { timeout: 20000 }).then(({ request, response }) => {
           expect(response?.statusCode).to.eq(200);
-          if (!request.body.content.includes('# Body comment')) {
+          const { content, formatted_content, formatted_solution_code } = request.body;
+          if (!content?.includes('# Body comment') || !formatted_solution_code?.includes(solutionMarker)) {
             if (remainingAttempts <= 1) throw new Error('Expected the comment sample to be saved');
             return waitForSavedComments(remainingAttempts - 1);
           }
-          expect(request.body.formatted_content).to.include('# Body comment');
-          expect(request.body.formatted_solution_code).to.include('# Solution comment');
+          expect(formatted_content).to.include('# Body comment');
+          expect(formatted_solution_code).to.include('# Solution comment with a literal {{');
         });
       }
 
@@ -117,6 +119,12 @@ describe('Customize adventure redesign autosave', () => {
       cy.get(`[data-tabtarget="${adventureId}"] .cm-content`, { timeout: 20000 })
         .should('contain.text', '# Body comment')
         .and('contain.text', 'ask What is your name?');
+      cy.request(`/for-teachers/customize-adventure/${adventureId}?keyword_language=en`).then(({ body }) => {
+        const editor = new DOMParser().parseFromString(body, 'text/html').querySelector('#adventure-solution-editor');
+        expect(editor.value).to.include('# Solution comment with a literal {');
+        expect(editor.value).not.to.include('# Solution comment with a literal {{');
+        expect(editor.value).to.include('print hello');
+      });
     });
   });
 
