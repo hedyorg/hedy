@@ -2705,13 +2705,20 @@ class ForTeachersModule(WebsiteModule):
         return customizations, adventures, adventure_names, available_adventures, min_level
 
     # Remove adventures from customizations that aren't in use anymore
-    # They can be default and therefore we removed then, or from the teacher
-    # and tehrefore removed by the user
+    # They can be default and therefore removed by us, or from the teacher
+    # and therefore removed by the user.
+    # Default adventures are also removed from levels where they are no longer
+    # part of the default order (e.g. because their content moved to another level),
+    # since students would not see them there anyway.
     def purge_customizations(self, sorted_adventures, adventures, teacher_adventures):
         teacher_adventures_set = {adventure['id'] for adventure in teacher_adventures}
-        for _, adventure_list in sorted_adventures.items():
+        order_per_level = hedy_content.adventures_order_per_level()
+        for level, adventure_list in sorted_adventures.items():
+            level_order = order_per_level.get(int(level), [])
             for adventure in list(adventure_list):
-                if adventure['name'] not in adventures and adventure['name'] not in teacher_adventures_set:
+                if adventure['name'] in teacher_adventures_set:
+                    continue
+                if adventure['name'] not in adventures or adventure['name'] not in level_order:
                     adventure_list.remove(adventure)
 
     def get_unused_adventures(self, adventures, teacher_adventures_db, adventure_names):
