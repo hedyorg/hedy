@@ -274,6 +274,16 @@ adventures:
                     _
                     {print} Size çeşitler {at} {random} milkshake hazırladık
                     ```
+                answer_code: |
+                    ```
+                    {print} Gizemli milkshake
+                    çeşitler {is} çilek, çikolata, vanilya
+                    beklenti {is} {ask} Hangi çeşidi istersiniz?
+                    {add} beklenti {to_list} çeşitler
+                    alerjiler {is} {ask} Herhangi bir çeşide alerjiniz var mı?
+                    {remove} alerjiler {from} çeşitler
+                    {print} Size çeşitler {at} {random} milkshake hazırladık
+                    ```
     and_or_command:
         levels: {}
     ask_command:
@@ -571,6 +581,11 @@ adventures:
                     ```
                     seçimler {is} _
                     ```
+                answer_code: |
+                    ```
+                    seçimler {is} 1, 2, 3, 4, 5, 6
+                    {print} Zarı attın... seçimler {at} {random}
+                    ```
             5:
                 story_text: |
                     Zarımıza `{if}` ve `{else}` komutlarını ekleyeceğiz!
@@ -751,7 +766,7 @@ adventures:
                 story_text_2: |
                     ### Alıştırma
                     Örnek kodu girdi ekranına kopyala ve kodun çalışması için boşlukları doldur.
-                    **Ek Görev** Kodu değiştir ve falcının yalnız senin adını değil, yaşını, tuttuğun spor takımını ya da kendinle ilgili başka bir şeyi de tahmin etmesini sağla.
+                    **Ek Görev** Kodu değiştir ve falcının sadece senin adını değil, yaşını, tuttuğun spor takımını ya da kendinle ilgili başka bir şeyi de tahmin etmesini sağla.
             3:
                 story_text: |
                     Önceki seviyelerde ilk fal makineni yaptın, ama Hedy aslında hiçbir şey tahmin edemiyordu.
@@ -768,7 +783,17 @@ adventures:
                     ```
                 story_text_2: |
                     ### Alıştırma
-                    Şu an Hedy yalnız evet, hayır ya da belki diye cevap verebiliyor. Hedy'ye 'kesinlikle' ya da 'tekrar sor' gibi daha fazla cevap seçeneği verebilir misin?
+                    Şu an Hedy sadece evet, hayır ya da belki diye cevap verebiliyor. Hedy'ye 'kesinlikle' ya da 'tekrar sor' gibi daha fazla cevap seçeneği verebilir misin?
+                answer_code: |-
+                    ```
+                    {print} Ben falcı Hedy'yim!
+                    soru {is} {ask} Ne bilmek istiyorsun?
+                    {print} Demek bilmek istediğin şey: soru
+                    cevaplar {is} evet, hayır, belki, kesinlikle, bilmiyorum, tekrar sor
+                    {print} Kristal kürem diyor ki...
+                    {sleep} 2
+                    {print} cevaplar {at} {random}
+                    ```
             4:
                 story_text: |
                     ### Alıştırma
@@ -1007,7 +1032,7 @@ adventures:
                     Örnek kodları kopyala ve çalışması için boşlukları doldur!
 
                     **Ek Görev** Bu hikaye oldukça sade. Daha heyecanlı bir hikaye ekleyerek onu biraz daha ürkütücü yapabilirsin.
-                    Ayrıca şu an sonuçlar çok sınırlı: kapıların arkasındakiler için yalnız 3 seçenek var. Belki listeye eklemek için daha fazla canavar düşünebilirsin!
+                    Ayrıca şu an sonuçlar çok sınırlı: kapıların arkasındakiler için sadece 3 seçenek var. Belki listeye eklemek için daha fazla canavar düşünebilirsin!
                 example_code: |
                     ```
                     _ Perili evden kaçış!
@@ -1357,7 +1382,7 @@ adventures:
                     Önce 2. satırı bir `{is}` ve bir `{ask}` komutuyla bitir.
                     Sonra papağanın biraz sessiz kalması için 4. ve 6. satırlara `{sleep}` komutunu yaz.
 
-                    **Ek Görev** Daha fazla kod satırı ekleyerek papağanın sana yalnız adını değil, başka şeyler de sormasını sağlayabilir misin?
+                    **Ek Görev** Daha fazla kod satırı ekleyerek papağanın sana sadece adını değil, başka şeyler de sormasını sağlayabilir misin?
                 answer_code: |
                     ```
                     {print} Ben papağan Hedy.
@@ -1556,6 +1581,14 @@ adventures:
                     ödüller {is} _
                     _
                     ```
+                answer_code: |-
+                    ```
+                    {print} Büyük yarışma programı!
+                    {print} Önünde 3 bavul var...
+                    seçim {is} {ask} Hangi bavulu seçiyorsun?
+                    ödüller {is} bir dürüm, bir kalem, bir milyon dolar
+                    {print} Kazandın... ödüller {at} {random}
+                    ```
         name: '{random}'
     repeat_command:
         default_save_name: tekrarla_komutu
@@ -1657,7 +1690,7 @@ adventures:
                     ```
             2:
                 story_text: |
-                    2. seviyede değişken kullanarak restoranını geliştirebilirsin. 1. seviyede Hedy yalnız sipariş edilen son şeyi hatırlayabiliyordu.
+                    2. seviyede değişken kullanarak restoranını geliştirebilirsin. 1. seviyede Hedy sadece sipariş edilen son şeyi hatırlayabiliyordu.
                     Artık değişken kullanabilirsin ve Hedy hem yemeği hem de üstüne konacak malzemeyi hatırlayabilir!
                 example_code: |
                     ```
@@ -1721,6 +1754,20 @@ adventures:
                     içecekler {is} _
                     fiyatlar {is} _
                     _
+                    ```
+                answer_code: |
+                    ```
+                    {print} Kendi rastgele restoranına hoş geldin!
+                    başlangıçlar {is} çorba, salata, boş tabak
+                    yemekler {is} Brüksel lahanası, kızarmış örümcek bacağı, pizza
+                    tatlılar {is} çikolatalı pasta, Fransız peynir tabağı, panna cotta
+                    içecekler {is} kola, su, ayran
+                    fiyatlar {is} 50 kuruş, 50 lira, 500 lira
+                    {print} Başlangıç olarak başlangıçlar {at} {random} alacaksınız
+                    {print} Ardından yemekler {at} {random} gelecek
+                    {print} Son olarak tatlılar {at} {random} yiyeceksiniz
+                    {print} Yanında içecekler {at} {random} içeceksiniz
+                    {print} Ödemeniz toplam fiyatlar {at} {random} lütfen!
                     ```
             4:
                 story_text: |
@@ -1925,6 +1972,14 @@ adventures:
                     seçimler {is} taş, kağıt, makas
                     oyuncu_1 {is} {ask} 1. oyuncunun adı:
                     _
+                    ```
+                answer_code: |
+                    ```
+                    seçimler {is} taş, kağıt, makas
+                    oyuncu_1 {is} {ask} 1. oyuncunun adı:
+                    oyuncu_2 {is} {ask} 2. oyuncunun adı:
+                    {print} oyuncu_1 seçimler {at} {random} seçiyor
+                    {print} oyuncu_2 seçimler {at} {random} seçiyor
                     ```
             5:
                 story_text: |
@@ -2228,7 +2283,7 @@ adventures:
                     ```
             2:
                 story_text: |
-                    1. seviyede kaplumbağa yalnız sola ya da sağa dönebiliyordu. Bu biraz sıkıcı!
+                    1. seviyede kaplumbağa sadece sola ya da sağa dönebiliyordu. Bu biraz sıkıcı!
                     2. seviyede burnunu her yöne çevirebilir.
 
                     Çeyrek tur dönmek için 90 derece, yarım tur için 180 derece kullan; tam tur 360 derecedir.
@@ -2250,7 +2305,7 @@ adventures:
                     Kaplumbağayı döndürürken değişken kullanabilirsin.
 
                     ### Alıştırma
-                    Kodu bir üçgen çizecek şekilde değiştir. İpucu: Kodu yalnız bir yerde değiştirmen yeterli.
+                    Kodu bir üçgen çizecek şekilde değiştir. İpucu: Kodu sadece bir yerde değiştirmen yeterli.
                 example_code_2: |
                     ```
                     {print} Şekil çiziyoruz

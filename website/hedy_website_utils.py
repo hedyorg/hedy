@@ -60,6 +60,7 @@ def load_all_adventures_for_index(customizations, user_programs, all_languages_a
                     all_adventures[int(level)].append(adv)
 
     if user_programs and any(user_programs.values()) and (username := current_user().get('username')):
+        matched = []
         for level, adventures in all_adventures.items():
             level_programs = user_programs.get(level, {})
             if not level_programs:
@@ -69,14 +70,21 @@ def load_all_adventures_for_index(customizations, user_programs, all_languages_a
                 if name not in level_programs:
                     continue
                 student_adventure_id = f"{username}-{name}-{level}"
-                student_adventure = g_db().student_adventure_by_id(student_adventure_id)
-                program = level_programs[name]
-                if student_adventure and student_adventure['ticked']:
-                    adventure['state'] = 'ticked'
-                elif program.submitted:
-                    adventure['state'] = 'submitted'
-                elif program.unsubmitted:
-                    adventure['state'] = 'unsubmitted'
+                matched.append((adventure, level_programs[name], student_adventure_id))
+
+        student_adventures = (
+            g_db().student_adventures_by_ids([sid for _, _, sid in matched])
+            if matched
+            else {}
+        )
+        for adventure, program, student_adventure_id in matched:
+            student_adventure = student_adventures.get(student_adventure_id)
+            if student_adventure and student_adventure['ticked']:
+                adventure['state'] = 'ticked'
+            elif program.submitted:
+                adventure['state'] = 'submitted'
+            elif program.unsubmitted:
+                adventure['state'] = 'unsubmitted'
 
     return all_adventures
 

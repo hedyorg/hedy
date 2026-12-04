@@ -25,7 +25,7 @@ eval python -m pytest -n $workers \
 
 if $all; then
   # Add in the slow suites
-  eval python -m pytest -n $workers --tb=no \
+  eval python -m pytest -n $workers --dist loadscope --tb=no \
     tests/test_snippets \
     "$@"
 
