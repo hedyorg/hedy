@@ -46,6 +46,11 @@ from website_content import (adventures_order_per_level, KEYWORDS_ADVENTURES, AL
 
 from logging_config import LOGGING_CONFIG
 from utils import timems, version, strip_accents
+
+# Sentry for error tracking and observability
+import sentry_sdk
+from sentry_sdk.integrations.flask import FlaskIntegration
+from sentry_sdk.integrations.logging import LoggingIntegration
 from website import (ab_proxying, admin, auth_pages, aws_helpers,
                      cdn, classes, database, for_teachers, s3_logger,
                      profile, programs, querylog, statistics,
@@ -118,6 +123,26 @@ def create_app(for_testing=False):
     app_obj.json = JinjaCompatibleJsonProvider(app_obj)
     app_obj.register_blueprint(app)
 
+    # Initialize Sentry for production observability
+    sentry_dsn = os.getenv('SENTRY_DSN')
+    if sentry_dsn and not for_testing:
+        sentry_logging = LoggingIntegration(
+            level=logging.INFO,
+            event_level=logging.ERROR
+        )
+        sentry_sdk.init(
+            dsn=sentry_dsn,
+            integrations=[
+                FlaskIntegration(),
+                sentry_logging,
+            ],
+            traces_sample_rate=0.1,
+            profiles_sample_rate=0.1,
+            environment=os.getenv('ENVIRONMENT', 'development'),
+            release=os.getenv('HEROKU_SLUG_COMMIT', 'dev'),
+            send_default_pii=False,
+        )
+
     # An extra object to hold per-Flask app global variables
     app_obj.config['hedy_globals'] = {}
 
@@ -163,6 +188,30 @@ def create_app(for_testing=False):
     # running locally, so that session cookies work well without HTTPS
     Compress(app_obj)
     Commonmark(app_obj)
+
+    # Request ID middleware for distributed tracing and request logging
+    @app_obj.before_request
+    def add_request_id():
+        import uuid
+        import time
+        g.request_id = request.headers.get('X-Request-ID', str(uuid.uuid4())[:8])
+        g.request_start_time = time.time()
+
+    @app_obj.after_request
+    def log_request(response):
+        if os.getenv('ENVIRONMENT') == 'production':
+            import time
+            duration = time.time() - getattr(g, 'request_start_time', time.time())
+            logger.info('request_completed',
+                        extra={
+                            'request_id': getattr(g, 'request_id', 'unknown'),
+                            'path': request.path,
+                            'method': request.method,
+                            'status': response.status_code,
+                            'duration_ms': int(duration * 1000),
+                            'user_id': current_user().get('username') if current_user() else None,
+                        })
+        return response
 
     # Explicitly substitute the flask gettext function with our custom definition which uses fallback languages
     app_obj.jinja_env.globals.update(_=gettext)
@@ -1872,6 +1921,36 @@ def get_cheatsheet_page(level):
     commands = COMMANDS[g.lang].get_commands_for_level(level, g.keyword_lang)
 
     return render_template("printable/cheatsheet.html", commands=commands, level=level)
+
+
+@app.route('/healthz', methods=['GET'])
+def health_check():
+    """Health check endpoint for load balancers and monitoring."""
+    return jsonify({
+        'status': 'healthy',
+        'version': os.getenv('HEROKU_SLUG_COMMIT', 'dev'),
+        'environment': os.getenv('ENVIRONMENT', 'development'),
+    }), 200
+
+
+@app.route('/readyz', methods=['GET'])
+def readiness_check():
+    """Readiness check - verifies basic service availability."""
+    try:
+        # Quick check - if we can import and instantiate Database, we're ready
+        from website import database
+        db = database.Database(for_testing=True)
+        return jsonify({
+            'status': 'ready',
+            'database': 'available',
+        }), 200
+    except Exception as e:
+        logger.error('readiness_check_failed', extra={'error': str(e)})
+        return jsonify({
+            'status': 'not_ready',
+            'database': 'unavailable',
+            'error': str(e),
+        }), 503
 
 
 def not_found(exception):

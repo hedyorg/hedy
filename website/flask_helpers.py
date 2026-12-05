@@ -1,6 +1,7 @@
 """General helpers for Flask that are not Hedy-specific."""
 import dataclasses
 import json
+import logging
 
 from markupsafe import Markup
 
@@ -10,6 +11,9 @@ import flask
 from flask_babel import force_locale, gettext
 from flask.json.provider import JSONProvider
 from jinja2 import Undefined
+
+# Standard logger for the module
+logger = logging.getLogger(__name__)
 
 
 @querylog.timed

@@ -5,7 +5,7 @@ import os
 import re
 import time
 import uuid
-from venv import logger
+from website.flask_helpers import logger
 
 from bs4 import BeautifulSoup
 from flask import g, make_response, request, session, url_for, redirect
