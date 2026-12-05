@@ -7255,7 +7255,7 @@ adventures:
                             {call} нарисовать_квадрат
                         {elif} фигура = triangle
                             {call} нарисовать_треугольник
-                        {elif} фигура = "star"
+                        {elif} фигура = star
                             {call} нарисовать_звезду
                     {color} gray
                     {forward} 100
@@ -7767,7 +7767,7 @@ adventures:
                 answer_code: |
                     ```
                     {define} нарисовать_снежинку
-                        {color} 'синий'
+                        {color} blue
                         {repeat} 6 {times}
                             {repeat} 3 {times}
                                 {forward} 20
@@ -7786,7 +7786,7 @@ adventures:
 
                     {repeat} 6 {times}
                         {call} нарисовать_снежинку
-                        {color} 'белый'
+                        {color} white
                         {turn} градусы {at} {random}
                         {forward} расстояния {at} {random}
                     ```
