@@ -1,65 +1,54 @@
-import { SyntaxNode } from "@lezer/common";
-
 import { PARSER_FACTORIES, keywords } from "./lezer-parsers/language-packages";
 import { traductionMap } from "./lezer-parsers/tokens";
 
+function escapeLiteralBraces(text: string) {
+    // The server expands keyword placeholders with Python's str.format().
+    return text.replace(/[{}]/g, brace => brace + brace);
+}
+
 export function addCurlyBracesToCode(code: string, level: number, language: string = 'en') {
-    if (code.match(/\{(\w|_)+\}/g)) return code
+    const tree = PARSER_FACTORIES[level](language).parse(code);
+    const placeholders = /\{\w+\}/g;
+    let match;
+    while ((match = placeholders.exec(code)) !== null) {
+        const node = tree.resolveInner(match.index, 1);
+        if (node.name !== 'Comment' && node.name !== 'String') return code;
+    }
 
-    let parser = PARSER_FACTORIES[level](language);
-    let parseResult = parser.parse(code);
-    let formattedCode = ''
-    let previous_node: SyntaxNode | undefined = undefined
+    const translations = traductionMap(language);
+    let result = '';
+    let cursor = 0;
+    let previousKeyword: string | undefined;
+    let previousStart = 0;
 
-    parseResult.iterate({
-        enter: (node) => {
-            const nodeName = node.node.name;
-            let number_spaces = 0
-            let previous_name = ''
-            if (keywords.includes(nodeName)) {
-                if (previous_node !== undefined) {
-                    number_spaces = node.from - previous_node.to
-                    previous_name = previous_node.name
+    tree.iterate({
+        enter(node) {
+            const name = node.type.name;
+            const keyword = name === 'notIn' ? 'not_in' : name;
+            if (!keywords.includes(keyword) || node.from < cursor || node.from === node.to) return;
+
+            if (keyword === previousKeyword && /^[ \t]+$/.test(code.slice(cursor, node.from))) {
+                // Multi-word translations usually have sibling tokens. Some, such as
+                // Dutch "Niet waar", wrap the words in separate Expression nodes.
+                const sibling = node.node.prevSibling;
+                const translation = translations.get(keyword);
+                const isTranslatedPhrase = translation?.includes(' ')
+                    && new RegExp(`^(?:${translation.replace(/ /g, '[ \\t]+')})$`, 'u')
+                        .test(code.slice(previousStart, node.to));
+                if ((sibling?.name === name && sibling.to === cursor) || isTranslatedPhrase) {
+                    cursor = node.to;
+                    return;
                 }
-                if (previous_name !== nodeName) {
-                    formattedCode += ' '.repeat(number_spaces) + '{' + nodeName + '}';
-                }
-                previous_node = node.node
-            } else if (['Number', 'String', 'Text', 'Op', 'Comma', 'Int'].includes(nodeName)) {
-                if (previous_node !== undefined) {
-                    number_spaces = node.from - previous_node.to
-                    previous_name = previous_node.name
-                }
-                formattedCode += ' '.repeat(number_spaces) + code.slice(node.from, node.to)
-                previous_node = node.node
             }
+
+            result += escapeLiteralBraces(code.slice(cursor, node.from)) + `{${keyword}}`;
+            cursor = node.to;
+            previousKeyword = keyword;
+            previousStart = node.from;
         },
-        leave: (node) => {
-            if (node.node.name === "Command" && formattedCode[formattedCode.length - 1] !== '\n') {
-                formattedCode += '\n'
-                previous_node = undefined
-            }
-        }
     });
 
-    let formattedLines = formattedCode.split('\n');
-    let lines = code.split('\n');
-    let resultingLines = []
-
-    for (let i = 0, j = 0; i < lines.length; i++) {
-        if (lines[i].trim() === '') {
-            resultingLines.push(lines[i]);
-            continue;
-        }
-        const indent_number = lines[i].search(/\S/)
-        if (indent_number > -1) {
-            resultingLines.push(' '.repeat(indent_number) + formattedLines[j])
-        }
-        j += 1;
-    }
-    formattedCode = resultingLines.join('\n');
-
-    return formattedCode;
+    return result + escapeLiteralBraces(code.slice(cursor));
 }
 
 export function addCurlyBracesToKeyword(name: string, language?: string) {

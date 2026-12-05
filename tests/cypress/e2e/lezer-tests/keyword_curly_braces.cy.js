@@ -105,6 +105,70 @@ describe('Adds curly braces around keywords, mainting the original code as much 
         })
     })
 
+    describe('Comments in teacher adventure code', () => {
+        it('preserves whole-line and indented comments and their positions', () => {
+            const code = "# Before\nif name is Hedy\n    # Explain the next command\n    print 'Hello'\n# After";
+            const expected = "# Before\n{if} name {is} Hedy\n    # Explain the next command\n    {print} 'Hello'\n# After";
+
+            expect(addCurlyBracesToCode(code, 9, 'en')).to.equal(expected);
+        });
+
+        it('preserves inline comments without treating hashes in strings as comments', () => {
+            const code = "print 'a # sign'  # explanation\nprint 'done'";
+            const expected = "{print} 'a # sign'  # explanation\n{print} 'done'";
+
+            expect(addCurlyBracesToCode(code, 12, 'en')).to.equal(expected);
+        });
+
+        it('preserves comments while formatting translated and multi-word keywords', () => {
+            const translated = '# Saludo\nimprimir hola';
+            const multiWord = 'if 1 not in list # explanation';
+
+            expect(addCurlyBracesToCode(translated, 1, 'es')).to.equal('# Saludo\n{print} hola');
+            expect(addCurlyBracesToCode(multiWord, 9, 'en')).to.equal('{if} 1 {not_in} list # explanation');
+        });
+    });
+
+    describe('Preserves source outside keyword spans', () => {
+        it('keeps a translated boolean together without merging separate values', () => {
+            expect(addCurlyBracesToCode('a is Niet waar', 13, 'nl')).to.equal('a {is} {False}');
+            expect(addCurlyBracesToCode('a is E vërtetë', 13, 'sq')).to.equal('a {is} {True}');
+            expect(addCurlyBracesToCode('print True True', 13, 'en')).to.equal('{print} {True} {True}');
+        });
+
+        it('escapes literal braces so keyword substitution preserves them', () => {
+            const code = "# Keep {word} and }\nprint '{print}' # keep {";
+            const expected = "# Keep {{word}} and }}\n{print} '{{print}}' # keep {{";
+
+            expect(addCurlyBracesToCode(code, 12, 'en')).to.equal(expected);
+        });
+
+
+        it('keeps punctuation, CRLF and trailing whitespace', () => {
+            const code = 'print Hello!  \r\n\r\nprint Goodbye?  ';
+            const expected = '{print} Hello!  \r\n\r\n{print} Goodbye?  ';
+
+            expect(addCurlyBracesToCode(code, 2, 'en')).to.equal(expected);
+        });
+
+        it('keeps punctuation in a partially parsed range expression', () => {
+            const code = 'for i in range(3):\n  print i';
+            const expected = '{for} i {in} {range}(3):\n  {print} i';
+
+            expect(addCurlyBracesToCode(code, 14, 'en')).to.equal(expected);
+        });
+
+        it('formats the level 13–16 notIn token as not_in', () => {
+            const code = "if 1 not in items\n\tprint 'not in' # keep this";
+            const expected = "{if} 1 {not_in} items\n\t{print} 'not in' # keep this";
+
+            for (const level of [13, 14, 15, 16]) {
+                expect(addCurlyBracesToCode(code, level, 'en')).to.equal(expected);
+            }
+            expect(addCurlyBracesToCode('si 1 no en lista', 13, 'es')).to.equal('{if} 1 {not_in} lista');
+        });
+    });
+
     describe('Inline keyword tests', () => {
         it('wraps multi-word keyword not in', () => {
             const generatedKeyword = addCurlyBracesToKeyword('not in', 'en');
