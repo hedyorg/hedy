@@ -104,6 +104,19 @@ adventures:
                     atılacak {is} {ask} Hangi eşyayı atmalı?
                     {remove} atılacak {from} çanta
                     ```
+                answer_code: |
+                    ```
+                    hayvanlar {is} aslan, zebra, flamingo
+                    {print} Merhaba çocuklar! Bugün hayvanat bahçesine gidiyoruz!
+                    favori_hayvan {is} {ask} Bugün görmek istediğin hayvan hangisi?
+                    {add} favori_hayvan {to_list} hayvanlar
+                    {sleep} 2
+                    {print} Hadi hayvanlar {at} {random} bölümüne gidelim
+                    {sleep}
+                    sevilmeyen_hayvan {is} {ask} Görmek istemediğin hayvan hangisi?
+                    {remove} sevilmeyen_hayvan {from} hayvanlar
+                    {print} Şimdi de hayvanlar {at} {random} bölümüne gidelim!
+                    ```
             4:
                 story_text: |
                     ### Alıştırma
@@ -482,6 +495,7 @@ adventures:
                     {clear}
                     {print} 'SÜRPRİZ!'
                     ```
+        name: '{clear}'
     congratulations:
         levels: {}
     debugging:
@@ -554,6 +568,18 @@ adventures:
                     {print} Yarın yarının_filmi izleyeceğiz
                     yarının_filmi {is} film_seçenekleri {at} {random}
                     Patlamış mısırı getireyim! {print}
+                    ```
+                answer_code: |-
+                    ```
+                    film_seçenekleri {is} drakula, hızlı ve öfkeli, evde tek başına, barbie
+                    seçilen_film {is} film_seçenekleri {at} {random}
+                    {print} Bu akşam seçilen_film izleyeceğiz
+                    beğendin_mi {is} {ask} Bu filmi beğendin mi?
+                    {print} Yarın başka bir şey izleyeceğiz.
+                    {remove} seçilen_film {from} film_seçenekleri
+                    yarının_filmi {is} film_seçenekleri {at} {random}
+                    {print} Yarın yarının_filmi izleyeceğiz
+                    {print} Patlamış mısırı getireyim!
                     ```
     dice:
         name: zar
@@ -667,6 +693,13 @@ adventures:
                     Sonra yapılması gereken bir görev düşün ve `{at} {random}` komutuyla görevi kimin yapacağına bilgisayarın karar vermesini sağla.
 
                     **Ek Görev** Bulaşıkları kendin yıkamak istemiyor musun? Adını `{remove}` `{from}` komutuyla listeden çıkararak programda hile yap.
+                answer_code: |-
+                    ```
+                    kişiler {is} anne, baba, Emma, Sofya
+                    isim {is} {ask} Adın ne?
+                    {remove} isim {from} kişiler
+                    {print} kişiler {at} {random} bulaşığı yıkayacak
+                    ```
             5:
                 story_text: |
                     `{if}` ile artık programda seçim yaparak daha fazla eğlenebilirsiniz. Programınızın bilgisayarın yaptığı seçime yanıt vermesini sağlayabilirsiniz.
@@ -1044,6 +1077,17 @@ adventures:
                     {sleep}
                     _ _ _ _
                     ```
+                answer_code: |
+                    ```
+                    {print} Perili evden kaçış!
+                    {print} Önünde 3 kapı var...
+                    seçim {is} {ask} Hangi kapıyı seçiyorsun?
+                    {print} Seçtiğin kapı ... seçim
+                    canavarlar {is} bir zombi, bir vampir, bir cadı, bir mumya, HİÇBİR ŞEY YOK KURTULDUN
+                    {print} Karşına çıkan...
+                    {sleep}
+                    {print} canavarlar {at} {random}
+                    ```
             4:
                 story_text: |
                     Bu seviyede oyunlarınızda tırnak işaretlerini nasıl kullanacağınızı öğreneceksiniz.
@@ -1407,6 +1451,15 @@ adventures:
                     {print} 🧒 Hadi yeni_kelime de, Hedy!
                     {print} 🦜 kelimeler {at} {random}
                     ```
+                answer_code: |
+                    ```
+                    kelimeler {is} gaak, Hedy
+                    {print} Papağanını eğit!
+                    yeni_kelime {is} {ask} Ona hangi kelimeyi öğretmek istiyorsun?
+                    {add} yeni_kelime {to_list} kelimeler
+                    {print} 🧒 Hadi yeni_kelime de, Hedy!
+                    {print} 🦜 kelimeler {at} {random}
+                    ```
             4:
                 story_text: |
                     Bu seviyede `{ask}` ve `{print}` komutları ile tırnak işaretlerini kullanmamız gerekiyor.
@@ -1549,6 +1602,7 @@ adventures:
                     {print} 'Ayşe'nin çocuklarına bakıyorum.'
                     {print} 'Çocuklarla oyun'dan daha eğlenceli ne olabilir ki?'
                     ```
+        default_save_name: tırnak_işaretleri
     random_command:
         default_save_name: rastgele_komutu
         description: şurada rastgele komutuna giriş
@@ -2343,13 +2397,25 @@ adventures:
                     ```
             3:
                 story_text: |
-                    Bu seviyede çizim kaplumbağasıyla `{at} {random}` kullanabilirsin. Rastgele bir seçim, kaplumbağanın her seferinde farklı bir yolda yürümesini sağlar.
+                    Bu seviyede çizen kaplumbağayla `{at} {random}` kullanabilirsin. Rastgele bir seçim, kaplumbağanın her seferinde farklı bir yolda yürümesini sağlar.
                     Listeden bir değer seçmek için `{at} {random}` kullan.
                     ### Alıştırma
                     Daha uzun bir rastgele yol oluşturmak için 2. ve 3. satırları kopyalayıp yapıştırabilir misin?
                 example_code: |
                     ```
                     açılar {is} 10, 50, 90, 150, 250
+                    {turn} açılar {at} {random}
+                    {forward} 25
+                    ```
+                answer_code: |
+                    ```
+                    açılar {is} 10, 50, 90, 150, 250
+                    {turn} açılar {at} {random}
+                    {forward} 25
+                    {turn} açılar {at} {random}
+                    {forward} 25
+                    {turn} açılar {at} {random}
+                    {forward} 25
                     {turn} açılar {at} {random}
                     {forward} 25
                     ```
@@ -2620,6 +2686,50 @@ adventures:
                     Yıldız <img src="https://github.com/hedyorg/hedy/assets/80678586/421c4d28-cb99-424b-be26-dcae30d65c80" width="150">
                     Ok <img src="https://github.com/hedyorg/hedy/assets/80678586/3cbebcae-5258-47c5-a6ac-e7ee36c1d1ce" width="200">
                     </div>
+                answer_code: |
+                    Yıldız
+                    ```
+                    {forward} 100
+                    {turn} 144
+                    {forward} 100
+                    {turn} 144
+                    {forward} 100
+                    {turn} 144
+                    {forward} 100
+                    {turn} 144
+                    {forward} 100
+                    {turn} 144
+                    ```
+
+                    Ok
+                    ```
+                    {turn} 90
+                    {forward} 100
+                    {turn} 90
+                    {forward} 20
+                    {turn} 225
+                    {forward} 50
+                    {turn} 270
+                    {forward} 50
+                    {turn} 225
+                    {forward} 20
+                    {turn} 90
+                    {forward} 100
+                    {turn} 270
+                    {forward} 30
+                    ```
+
+                    Üçgen
+                    ```
+                    {turn} 90
+                    {forward} 50
+                    {turn} 240
+                    {forward} 100
+                    {turn} 240
+                    {forward} 100
+                    {turn} 240
+                    {forward} 50
+                    ```
         name: bunu çiz!
         default_save_name: Bunu çiz
     while_command:
@@ -2648,3 +2758,12 @@ adventures:
     free_play:
         name: serbest oyun
         default_save_name: serbest oyun
+    house:
+        name: ev dekoratörü
+        default_save_name: ev_dekoratörü
+    party_planner:
+        name: parti düzenleyicisi
+        default_save_name: parti_düzenleyicisi
+    monster:
+        name: canavar
+        default_save_name: canavar

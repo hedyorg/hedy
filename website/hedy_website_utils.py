@@ -6,6 +6,22 @@ from website.auth import current_user
 from website.flask_hedy import g_db
 
 
+def fetch_student_adventures_cached(ids):
+    """Fetch student_adventure rows by ID, reusing any already loaded on flask.g."""
+    if not ids:
+        return {}
+    cache = getattr(g, '_student_adventures_cache', None)
+    if cache is None:
+        cache = {}
+        g._student_adventures_cache = cache
+    missing = [sid for sid in ids if sid not in cache]
+    if missing:
+        fetched = g_db().student_adventures_by_ids(missing)
+        for sid in missing:
+            cache[sid] = fetched.get(sid)
+    return {sid: cache[sid] for sid in ids if cache.get(sid) is not None}
+
+
 def load_all_adventures_for_index(customizations, user_programs, all_languages_adventures):
     """
     Loads all the default adventures in a dictionary that will be used to populate
@@ -31,37 +47,35 @@ def load_all_adventures_for_index(customizations, user_programs, all_languages_a
             len(adventures_order)))
 
     sorted_adventures = customizations.get('sorted_adventures')
-    if not sorted_adventures:
-        return all_adventures
-    # We make sure to only get valid levels
-    sorted_adventures = {k: v for k, v in sorted_adventures.items() if int(k) <= hedy.HEDY_MAX_LEVEL}
+    if sorted_adventures:
+        # We make sure to only get valid levels
+        sorted_adventures = {k: v for k, v in sorted_adventures.items() if int(k) <= hedy.HEDY_MAX_LEVEL}
 
-    builtin_map = {i: [] for i in range(1, hedy.HEDY_MAX_LEVEL + 1)}
-    adventure_ids = []
-    for level, order_for_level in sorted_adventures.items():
-        if int(level) > hedy.HEDY_MAX_LEVEL:
-            continue
-        for a in order_for_level:
-            if a['from_teacher']:
-                adventure_ids.append(a['name'])
-        builtin_map[int(level)] = {a['short_name']: a for a in all_adventures[int(level)]}
+        builtin_map = {i: [] for i in range(1, hedy.HEDY_MAX_LEVEL + 1)}
+        adventure_ids = []
+        for level, order_for_level in sorted_adventures.items():
+            if int(level) > hedy.HEDY_MAX_LEVEL:
+                continue
+            for a in order_for_level:
+                if a['from_teacher']:
+                    adventure_ids.append(a['name'])
+            builtin_map[int(level)] = {a['short_name']: a for a in all_adventures[int(level)]}
 
-    teacher_adventure_map = g_db().batch_get_adventures(adventure_ids)
-    all_adventures = {i: [] for i in range(1, hedy.HEDY_MAX_LEVEL + 1)}
-    for level, order_for_level in sorted_adventures.items():
-        for adventure in order_for_level:
-            if adventure['from_teacher'] and (db_row := teacher_adventure_map.get(adventure['name'])):
-                all_adventures[int(level)].append({
-                    'short_name': db_row['id'],
-                    'name': db_row['name'],
-                    'is_teacher_adventure': True,
-                    'is_command_adventure': False
-                })
-            if not adventure['from_teacher'] and (adv := builtin_map[int(level)].get(adventure['name'])):
-                all_adventures[int(level)].append(adv)
+        teacher_adventure_map = g_db().batch_get_adventures(adventure_ids)
+        all_adventures = {i: [] for i in range(1, hedy.HEDY_MAX_LEVEL + 1)}
+        for level, order_for_level in sorted_adventures.items():
+            for adventure in order_for_level:
+                if adventure['from_teacher'] and (db_row := teacher_adventure_map.get(adventure['name'])):
+                    all_adventures[int(level)].append({
+                        'short_name': db_row['id'],
+                        'name': db_row['name'],
+                        'is_teacher_adventure': True,
+                        'is_command_adventure': False
+                    })
+                if not adventure['from_teacher'] and (adv := builtin_map[int(level)].get(adventure['name'])):
+                    all_adventures[int(level)].append(adv)
 
-    username = current_user()['username']
-    if username:
+    if user_programs and any(user_programs.values()) and (username := current_user().get('username')):
         matched = []
         for level, adventures in all_adventures.items():
             level_programs = user_programs.get(level, {})
@@ -74,17 +88,17 @@ def load_all_adventures_for_index(customizations, user_programs, all_languages_a
                 student_adventure_id = f"{username}-{name}-{level}"
                 matched.append((adventure, level_programs[name], student_adventure_id))
 
-        student_adventures = (
-            g_db().student_adventures_by_ids([sid for _, _, sid in matched])
-            if matched
-            else {}
+        student_adventures = fetch_student_adventures_cached(
+            [sid for _, _, sid in matched]
         )
         for adventure, program, student_adventure_id in matched:
-            if program.submitted:
-                adventure['state'] = 'submitted'
             student_adventure = student_adventures.get(student_adventure_id)
             if student_adventure and student_adventure['ticked']:
                 adventure['state'] = 'ticked'
+            elif program.submitted:
+                adventure['state'] = 'submitted'
+            elif program.unsubmitted:
+                adventure['state'] = 'unsubmitted'
 
     return all_adventures
 
