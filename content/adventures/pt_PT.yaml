@@ -132,6 +132,16 @@ adventures:
                     {print} _ Ele ouve o som de um _ animais {at} {random}
                     {print} nome _ receia que é uma floresta assombrada _
                     ```
+                answer_code: |
+                    ```
+                    nome {is} {ask} 'Como te chamas?'
+                    {print}  'O(a) personagem principal chama-se ' nome
+                    {print} nome  ' vai passear na floresta'
+                    {print} nome ' tem um pouco de medo'
+                    animais {is} 🦔, 🐿, 🦉, 🦇
+                    {print} 'Ele(a) ouve o ruído de um(a) ' animais {at} {random}
+                    {print} nome ' tem medo que esta floresta seja assombrada'
+                    ```
             5:
                 story_text: |
                     Neste nível podes programar diferentes finais, o que irá tornar a tua história ainda mais divertida.
@@ -149,6 +159,15 @@ adventures:
                     Encontra uma forma de incluíres na tua história, pelo menos, 2 comandos `{if}` e `{else}`.
                     Podes fazê-lo com um final feliz e outro triste, mas podes também experimentar outras maneiras de incorporar os comandos.
                 example_code: "```\nnome {is} {ask} 'Quem está a andar na floresta?'\n{print} nome 'caminha pela floresta'\n{print} nome 'encontra um monstro'\nfim {is} {ask} 'Preferes um final bom ou mau?'\n{if} fim {is} bom {print} nome 'pega na espada e o monstro foge rapidamente'\n{else} {print} 'O monstro comeu' nome\n"
+                answer_code: |
+                    ```
+                    nome {is} {ask} 'Quem é o herói?'
+                    {print} 'Ó não, o avião está a cair, quem vai salvar-nos?'
+                    {print} "Olha quem está a voar, é o(a) " nome
+                    final {is} {ask} 'Vais salvar o avião ou destruí-lo?'
+                    {if} final {is} salvar {print} nome " aterrou o avião, ele salvou-nos!"
+                    {else} {print} "Ó não! " nome " está a destruir o avião, socorro!"
+                    ```
             6:
                 story_text: "Agora que podes usar `{elif}` podes criar uma história ainda mais interativa! Podes criar múltiplos personagens que tenham por exemplo, diferentes personalidades\n\n###Exercício\nCria a tua própria história com 3 ou mais opções usando o {elif}."
             8:
