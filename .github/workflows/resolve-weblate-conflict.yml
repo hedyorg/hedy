@@ -152,4 +152,4 @@ jobs:
 
         git push --force origin HEAD:refs/heads/automatic/weblate-conflicts
         gh pr create -R hedyorg/hedy --base main --head automatic/weblate-conflicts \
-          --title 'Translations from Hosted Weblate' --label translations --body-file "$body"
+          --title 'Resolve Weblate merge conflicts' --label translations --body-file "$body"
