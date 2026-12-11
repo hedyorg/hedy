@@ -112,27 +112,7 @@ adventures:
                     {print} Vamos ver animais {at} {random} agora
                     ```
             4:
-                story_text: |
-                    ### Exercício
-                    Copie o código exemplo e o complete adicionando aspas nas lacunas das linhas 1 e 2.
-                    As lacunas das linhas 3 e 4 não devem ser preenchidas com aspas, mas sim com os comandos `{sleep}` e `{clear}`. Você consegue fazer ele funcionar?
-
-                    ### Exercício 2
-                    Volte ao nível anterior e copie o código da sua história. Faça o código funcionar nesse nível adicionando aspas nos lugares certos.
-                    Atenção: As variáveis da sua história devem ficar do lado de fora das aspas. Assim como na segunda linha do código exemplo: naquela linha, o nome da variável se encontra por fora das aspas.
                 example_code: |
-                    ```
-                    nome {is} {ask} _ Qual é o seu nome? _
-                    {print}  _ O(a) personagem principal se chama _ nome
-                    _
-                    _
-                    {print} nome _ agora está indo andar na floresta _
-                    {print} nome _ está um pouco assustado(a) _
-                    animais {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Ele(a) ouve um som de _ animais {at} {random}
-                    {print} nome _ tem medo de que esta seja uma floresta mal-assombrada _
-                    ```
-                answer_code: |
                     ```
                     nome {is} {ask} 'Qual é o seu nome?'
                     {print} 'A personagem principal é o(a)' nome
@@ -177,22 +157,12 @@ adventures:
                     {else} {print} "Oh não!" nome "está destruindo o avião, ajuda!"
                     ```
             8:
-                story_text: |
-                    Em uma história, alguém diz a mesma palavra várias vezes. Por exemplo, quando alguém pede ajuda ou canta uma música.
-                    Você pode colocar tais repetições em sua história neste nível, com `{repeat}`.
-
-                    ### Exercício
-                    Adicione uma repetição à sua própria história. Volte aos seus programas salvos, escolha a sua história de um dos níveis anteriores,
-                    encontre uma linha contendo `{print}` e a repita!
                 example_code: |
                     ```
                     {print} 'O príncipe não parava de pedir ajuda'
                     {repeat} 5 {times} {print} 'Socorro!'
                     {print} 'Por que ninguém está me ajudando?'
                     ```
-                answer_code: |
-                    {print} 'Todas as crianças queriam ir ao zoológico e não paravam de gritar!'
-                    {repeat} 3 {times}{print} "Vamos para o zoológico!"
             9:
                 story_text: |
                     Neste nível você pode usar várias linhas em seus comandos `{if}`, desta forma você pode atualizar seu final feliz ou triste!
@@ -937,27 +907,7 @@ adventures:
         description: Faça seu próprio dado
         levels:
             3:
-                story_text: |
-                    Neste nível, podemos escolher algo de uma lista. Com isso, podemos deixar o computador escolher uma face do dado.
-                    Dê uma olhada nos jogos que você tem guardados em casa.
-                    Há algum jogo que usa um dado especial? Você também pode copiá-lo com esse código.
-                    Por exemplo, os dados do jogo Earthworms (Minhocas) têm faces numeradas de 1 a 5 e uma minhoca na sexta face.
-
-                    ![Dado de Earthworms com faces numeradas de 1 a 5 e uma minhoca na sexta face](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    escolhas {is} 1, 2, 3, 4, 5, minhoca
-                    {print} Você tirou _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Exercício
-                    Os dados no exemplo acima são para um jogo específico. Você consegue fazer dados normais?
-                    Ou outros dados especiais para um jogo diferente?
-                example_code_2: |
-                    ```
-                    escolhas {is} _
-                    ```
-                answer_code: |
                     ```
                     escolhas {is} 1, 2, 3, 4, 5, 6
                     {print} Você jogou um... escolhas {at} {random}
@@ -1047,19 +997,6 @@ adventures:
                     Então, pense em uma tarefa que precisa ser feita e deixe que o computador decida quem terá de fazê-la, usando o comando `{at} {random}`.
 
                     **Extra** Não está a fim de lavar a louça? Hackeie o programa removendo o seu próprio nome da lista com o comando `{remove}``{from}`.
-            5:
-                story_text: |
-                    Com o `{if}` agora você pode se divertir mais com a escolha do programa. Você pode fazer com que seu programa responda à escolha que o computador fez.
-
-                    Você pode terminar o código para que ele imprima 'muito ruim' quando for sua vez e, caso contrário, 'sim!'?
-                    Não se esqueça das aspas simples!
-                example_code: |
-                    ```
-                    pessoas {is} mãe, pai, Eva, Sofia
-                    lavador {is} pessoas {at} {random}
-                    _ lavador {is} Sofia {print} _ pena que tenho que lavar os pratos _
-                    _ {print} 'felizmente sem pratos para lavar porque ' _ ' já está lavando'
-                    ```
             7:
                 story_text: |
                     Quantas vezes todo mundo vai lavar a louça? Isso é justo? Você pode contá-lo neste nível.
@@ -1102,20 +1039,6 @@ adventures:
                     ```
                     pessoas = mãe, pai, Eva, Sofia
                     {repeat} _ _ {print} 'A louça será lavada por ' _ _ _
-                    ```
-            11:
-                story_text: |
-                    Neste nível, você poderá fazer um cronograma para a semana inteira de uma maneira mais fácil!
-
-                    ### Exercício
-                    Adicione uma segunda tarefa, como aspirar ou arrumar, e certifique-se de também dividí-la para a semana inteira.
-                    <br> **Extra** O programa não é justo, você pode ter azar e ter de lavar a louça a semana toda. De que modo você poderia deixar o programa mais justo?
-                example_code: |
-                    ```
-                    dias = Segunda, Terça, Quarta, Quinta, Sexta, Sábado, Domingo
-                    nomes = mãe, pai, Eva, Sofia
-                    {for} dia {in} dias
-                        {print} nomes {at} {random} ' irá lavar a louça ' dia
                     ```
     elif_command:
         default_save_name: senão se
@@ -1800,17 +1723,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Exercício
-                    Copie o código exemplo à sua tela de entrada clicando no botão amarelo.
-                    Faça a papagaia perguntar outra coisa. Preencha as lacunas no exemplo!
-                    **Extra** Você também pode deixar a papagaia fazer múltiplas perguntas. Escreva mais algumas linhas de código embaixo de seu programa.
-                example_code_2: |
-                    ```
-                    {print} Sou Hedy, a papagaia
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
             2:
                 story_text: |
                     No nível anterior, você fez uma papagaia que repete o que você diz. Neste nível, tornaremos a papagaia interativa usando uma variável e o comando `{ask}`.
@@ -2154,12 +2066,6 @@ adventures:
                     ### Exercício
                     Deixe o jogo mais interativo adicionando um comando `{ask}` para fazer uma pergunta em seu jogo de pedra, papel e tesoura.
                 example_code: |
-                    ```
-                    escolha {is} _
-                    {print} Eu escolho escolha
-                    ```
-                answer_code: |
-                    ```
                     escolha {is} {ask} Pedra, papel ou tesoura?
                     {print} Eu escolho escolha
                     ```

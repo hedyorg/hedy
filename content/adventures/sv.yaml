@@ -73,27 +73,6 @@ adventures:
                     kasta {is} {ask} Vad ska han kasta bort?
                     {remove} kasta {from} säck
                     ```
-            4:
-                story_text: |
-                    ### Övning
-                    Kopiera exempelkoden och avsluta den genom att lägga till citattecken på de tomma fälten på rad 1 och 2.
-                    De tomma fälten på rad 3 och 4 ska inte ersättas med citattecken, utan ett `{sleep}`- och ett `{clear}`-kommando. Kan du få det att fungera?
-
-                    ### Övning 2
-                    Gå tillbaka till föregående nivå och kopiera din berättelsekod. Få koden att fungera på den här nivån genom att lägga till citattecken på rätt ställen.
-                    Tänk på: Variablerna i din egen berättelse ska vara utanför citattecknen. Precis som den andra raden i exempelkoden. På den raden placeras variabelnamnet utanför citattecken.
-                example_code: |
-                    ```
-                    name {is} {ask} _ Vad heter du? _
-                    {print} Huvudpersonen heter _ namn
-                    _
-                    _
-                    {print} namn _ ska nu vandra i skogen _
-                    {print} namn _ är lite rädd _
-                    djur {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Han hör ljudet av _ djur {at} {random}
-                    {print} namn _ är rädd för att detta är en trollskog _
-                    ```
             5:
                 story_text: |
                     På den här nivån kan du programmera olika slut, vilket gör din berättelse ännu roligare.
@@ -120,13 +99,6 @@ adventures:
                     {else} {print} 'Monstret äter upp ' namn
                     ```
             8:
-                story_text: |
-                    I en berättelse säger någon samma ord flera gånger. Till exempel när någon ropar på hjälp eller sjunger en sång.
-                    Du kan lägga in sådana upprepningar i din berättelse, på den här nivån med `{repeat}`.
-
-                    ### Övning
-                    Lägg till upprepningar i din egen berättelse. Gå tillbaka till dina sparade program, välj ditt berättelseprogram från nivå 6 och
-                    hitta en rad som innehåller `{print}` och upprepa den!
                 example_code: |
                     ```
                     {print} 'Prinsen fortsatte ropa på hjälp'
@@ -381,27 +353,6 @@ adventures:
         default_save_name: Tärning
         description: Gör din egen tärning
         levels:
-            3:
-                story_text: |
-                    På den här nivån kan vi välja från en lista. I och med det kan vi låta datorn kasta tärning åt oss.
-                    Ta en titt på de spel du har i garderoben hemma.
-                    Finns det spel med en (speciell) tärning? Du kan också kopiera den med den här koden.
-                    Till exempel tärningen i spelet Earthworms som har siffrorna 1 till 5 och en daggmask.
-
-                    ![Tärning av daggmaskar med 1 till 5 och en daggmask på den](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    val {is} 1, 2, 3, 4, 5, earthworm
-                    {print} Du kastade _ {at} {random}
-                    ```
-                story_text_2: |
-                    ### Övning
-                    Tärningarna i exemplet ovan är för ett visst spel. Kan du göra vanliga tärningar?
-                    Eller andra specialtärningar från ett annat spel?
-                example_code_2: |
-                    ```
-                    val {is} _
-                    ```
             5:
                 story_text: |
                     Vi ska lägga till kommandona `{if}` och `{else}` till vår tärning!
@@ -483,19 +434,6 @@ adventures:
                     Tänk sedan ut en uppgift som måste göras och låt datorn bestämma vem som ska göra uppgiften med kommandot `{at} {random}`.
 
                     **Extra** Känner du inte för att diska själv? Hacka programmet genom att ta bort ditt namn från listan med kommandot `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Med `{if}` kan du nu ha roligare valmöjligheter i programmet. Du kan låta programmet reagera på datorns val.
-                    ### Övning
-                    Kan du avsluta koden så att den skriver ut 'tyvärr' när det är din tur och annars 'ja!'?
-                    Glöm inte citattecken!
-                example_code: |
-                    ```
-                    personer {is} mamma, pappa, Emma, Sophie
-                    diskare {is} personer {at} {random}
-                    _ diskare {is} Sophie {print} _ synd att jag måste diska _
-                    _ {print} 'lyckligtvis ingen disk eftersom ' _ ' redan diskar'
-                    ```
             7:
                 story_text: |
                     Hur ofta ska var och en diska? Är det rättvist? Du kan räkna ut det på den här nivån.
@@ -525,20 +463,6 @@ adventures:
                     ```
                     personer = mamma, pappa, Emma, Sophie
                     {repeat} _ _ {print} 'Disken kommer att skötas av ' _ _ _
-                    ```
-            11:
-                story_text: |
-                    På den här nivån kan du göra ett schema för hela veckan på ett enkelt sätt!
-
-                    ### Övning
-                    Lägg till en andra syssla, t.ex. dammsugning eller städning, och se till att den också är uppdelad för hela veckan.
-                    <br> **Extrauppgift** Programmet är inte rättvist – du kan ha otur och behöva diska hela veckan. Hur skulle du kunna göra programmet mer rättvist?
-                example_code: |
-                    ```
-                    dagar = måndag, tisdag, onsdag, torsdag, fredag, lördag, söndag
-                    namn = mamma, pappa, Emma, Sophie
-                    {for} dag {in} dagar
-                        {print} namn {at} {random} ' diskar på ' dag
                     ```
     elif_command:
         default_save_name: annarsom
@@ -1040,17 +964,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Övning
-                    Kopiera exempelkoden till din inmatningsskärm genom att klicka på den gula knappen.
-                    Låt papegojan ställa en annan fråga. Fyll i de tomma rutorna i exemplet!
-                    **Extra** Du kan också låta papegojan ställa flera frågor. Lägg till några fler rader kod under din egen kod.
-                example_code_2: |
-                    ```
-                    {print} Jag heter papegojan Hedy
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
             2:
                 story_text: |
                     På förra nivån skapade du en papegoja som härmar dig. På den här nivån kommer vi att göra papegojan interaktiv med en variabel och `{ask}`-kommandot.
@@ -1456,24 +1369,6 @@ adventures:
                     {print} 'Välkommen till restaurang Chez Hedy'
                     people = {ask} 'Hur många personer är det i sällskapet?'
                     ```
-            9:
-                story_text: |
-                    På den här nivån kan du göra din virtuella restaurang mer avancerad genom att upprepa flera kodrader. Till exempel så här:
-
-                    ### Övning
-                    Den här koden kan utökas med fler alternativ på menyn, t.ex. drycker eller flera rätter eller efterrätter. Lägg till minst ett ytterligare alternativ.
-                    **Extrauppgift** Lägg till ännu fler artiklar, så många alternativ du vill!
-                example_code: |
-                    ```
-                    {print} 'Välkommen till restaurang Chez Hedy!'
-                    personer = {ask} 'Hur många personer är det i sällskapet idag?'
-                    {print} 'Bra!'
-                    {repeat} personer {times}
-                        mat = {ask} 'Vad skulle du vilja beställa?'
-                        {print} mat
-                    {print} 'Tack för beställningen!'
-                    {print} 'Smaklig måltid!'
-                    ```
             10:
                 story_text: "På den här nivån kan du använda dig av nästlad kod för att göra din restaurang mer realistisk och roligare!\n\n### Övning\nIndragen (mellanslagen) togs bort i exempelkoden. \nKan du räkna ut hur mycket indrag varje rad behöver för att koden ska fungera korrekt?\nOm kunden beställer pizza ska Hedy inte fråga vilken sås kunden vill ha.\n\n**Extrauppgift** En restaurang har inte alla såser i lager. Gör en lista över tillgängliga såser och ge ett svar vid varje beställning om ni säljer den. <br>\n**Extrauppgift** Pizzor har en fyllning. Fråga kunderna vad de vill ha.<br>\n**Extrauppgift** Vill kunderna ha något att dricka? Fråga dem också! <br>\n"
                 example_code: |
@@ -1607,24 +1502,6 @@ adventures:
                     ```
 
                     Fyll i rätt kod i tomrummen för att se om det är oavgjort.
-            10:
-                story_text: "På den här nivån kan du programmera hela spelet sten, sax, påse genom att nästla `{if}` -kommandon. \n\n### Övning\nKan du göra klart koden? Programmet behöver berätta vem som har vunnit för varje kombination.\n\n **Extrauppgift** Vill du spela mer än en omgång? Bygg ut koden så att du kan spela flera omgångar. Du kan till och med använda en `{ask}` för att fråga användaren hur många rundor hen vill spela.\n"
-                example_code: |
-                    ```
-                    val = sten, sax, påse
-                    ditt_val = {ask} 'Vad väljer du?'
-                    {print} 'Du väljer ' ditt_val
-                    datorval = val {at} {random}
-                    {print} 'Datorn väljer ' datorval
-                    {if} datorval {is} ditt_val
-                        {print} 'Oavgjort'
-                    {if} datorval {is} sten
-                        {if} ditt_val {is} påse
-                            {print} 'Du vann!'
-                        {if} ditt_val {is} sax
-                            {print} 'Du förlorade!'
-                    # gör klart koden
-                    ```
             11:
                 story_text: |
                     ### Övning
@@ -1663,11 +1540,6 @@ adventures:
 
                     ### Övning
                     Gör sten, sax, påse-koden interaktiv genom att lägga till kommandot `{ask}` och en fråga.
-                example_code: |
-                    ```
-                    val är _
-                    {print} Jag väljer val
-                    ```
     secret:
         name: SuperSpion
         default_save_name: SuperSpion
@@ -1729,19 +1601,6 @@ adventures:
                     {print} 'Ta en ner, skicka runt den'
                     vers = vers - 1
                     {print} vers ' ölflaskor på väggen'
-                    {sleep}
-                    ```
-                story_text_2: |
-                    Denna barnvisa räknar ner från fem små apor till en apa.
-                    Om du kopierar rad 2–7 och klistrar in dem under koden kan du sjunga hela sången!
-                example_code_2: |
-                    ```
-                    antal = 6
-                    antal = antal - 1
-                    {print} antal ' små apor som hoppar på sängen.'
-                    {print} 'En av dem ramla ner av och slog huvudet.'
-                    {print} 'Mamma ringde till doktorn och doktorn sa'
-                    {print} 'INGA FLER APOR SOM HOPPAR PÅ SÄNGEN!'
                     {sleep}
                     ```
             8:

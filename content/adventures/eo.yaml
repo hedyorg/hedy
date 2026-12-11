@@ -91,9 +91,6 @@ adventures:
                     {else} {print} nomo 'estis manĝita de monstro'
                     ```
             8:
-                story_text: |
-                    En rakonto, iu diras vortojn plurajn fojojn. Ekzemple, kiam iu vokas helpon aŭ kantas kanton.
-                    Vi povas meti tiajn ripetojn en vian rakonton, en ĉi tiu nivelo per `{repeat}`.
                 example_code: |
                     ```
                     {print} 'La princo petadis por helpo.'
@@ -214,19 +211,6 @@ adventures:
         default_save_name: Ĵetkuboj
         description: Fari viajn proprajn ĵetkubojn
         levels:
-            3:
-                story_text: |
-                    En ĉi tiu nivelo, oni povas elekti el listo. Per tio, oni povas igi la komputilon elekti unu flankon de ĵetkubo.
-                    Rigardu tiujn ludojn, kiujn vi havas en via ŝranko hejme.
-                    Ĉu ekzistas ludoj uzantaj (specialajn) ĵetkubojn? Vi ankaŭ povas kopii ĝin per ĉi tiu kodo.
-                    Ekzemple, la ĵetkubo de la ludo Lumbrikoj kun la numeroj 1 ĝis 5 kaj lumbriko sur ĝi.
-
-                    ![Ĵetkubo de Lumbrikoj montrante la numerojn 1 ĝis 5 kaj lumbrikon](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    elektoj {is} 1, 2, 3, 4, 5, lumbriko
-                    {print} elektoj {at} {random}
-                    ```
             5:
                 story_text: |
                     You can also make a die again in this level using the `{if}`.
@@ -299,18 +283,6 @@ adventures:
                     ```
                 story_text_2: |
                     Ĉu vi ne emas prepari la telerojn mem? Haki la programon por forigi vian nomon de la listo.
-            5:
-                story_text: |
-                    Per la `{if}` vi nun povas amuziĝi pli kun elekto en la programo. Vi povas havi vian programon respondi al la elekto kiun la komputilo faris.
-
-                    Ĉu vi povas fini la kodon por ke ĝi presiĝu «domaĝe» kiam estas via vico kaj alie «jes!»?
-                    Ne forgesu la citaĵojn!
-                example_code: |
-                    ```
-                    homoj {is} panjo, paĉjo, Emilio, Sofio
-                    lavonto {is} homoj {at} {random}
-                    {if} lavonto {is} Sofio {print} _ domaĝe ke mi devas lavadi _ {else} {print} 'feliĉe neniuj teleroj ĉar' _ 'jam lavas'
-                    ```
             7:
                 story_text: |
                     Kiom ofte ĉiuj lavos la telerojn? Ĉu tio estas justa? Vi povas kalkuli tion en ĉi tiu nivelo.
@@ -338,16 +310,6 @@ adventures:
                     ```
                     homoj = panjo, paĉjo, Emilio, Sofio
                     {repeat} _ _ {print} 'la lavonto estas' _
-                    ```
-            11:
-                story_text: |
-                    En ĉi tiu nivelo, vi povas fari eĉ pli bonan lavadhoraron.
-                example_code: |
-                    ```
-                    tagoj = Lundo, Mardo, Merkolo, Ĵaŭdo, Vendredo, Sabato, Dimanĉo
-                    nomoj = panjo, paĉjo, Emilio, Sofio
-                    {for} tago {in} tagoj
-                        {print} nomoj {at} {random} ' lavas telerojn je ' tago
                     ```
     elif_command:
         levels: {}
@@ -858,25 +820,6 @@ adventures:
                     ```
 
                     Plenigu la ĝustan kodon en la spacoj por kontroli, ĉu la partio estas vana.
-            10:
-                story_text: |
-                    En ĉi tiu nivelo, vi povas programi la tutan ludon de roko, papero kaj tondilo ingante la {if}-komandojn. Ĉu vi povas fini la kodon?
-                example_code: |
-                    ```
-                    elektoj = roko, papero, tondilo
-                    via_elekto = {ask} 'Kion vi elektas?'
-                    {print} 'Vi elektas ' via_elekto 'n'
-                    komputila_elekto = elektoj {at} {random}
-                    {print} 'La komputilo elektas ' komputila_elekto 'n'
-                    {if} komputila_elekto {is} via_elekto
-                        {print} 'Vana partio'
-                    {if} komputila_elekto {is} roko
-                        {if} via_elekto {is} papero
-                            {print} 'Vi gajnas!'
-                        {if} via_elekto {is} tondilo
-                            {print} 'Vi malgajnas!'
-                    # finu ĉi tiun kodon
-                    ```
             11:
                 story_text: |
                     Ĉu vi estas tro maldiligenta por ludi la ludon mem? Lasu Hedy ludi ĝin por vi!

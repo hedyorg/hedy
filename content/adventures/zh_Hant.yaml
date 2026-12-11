@@ -108,27 +108,7 @@ adventures:
                     {print} 現在去看 animals {at} {random} 吧！
                     ```
             4:
-                story_text: |
-                    ### 練習
-                    複製範例程式碼，並在第 1 行和第 2 行的空格處加上引號，完成程式。
-                    第 3 行和第 4 行的空格不能換成引號，而要分別填入 `{sleep}` 和 `{clear}` 指令。你能讓程式正確執行嗎？
-
-                    ### 練習 2
-                    回到上一關，複製你寫的故事程式碼。在正確的位置加上引號，讓程式能在這一關執行。
-                    請注意：故事中的變數要放在引號外，就像範例程式碼的第 2 行；這一行把變數名稱放在引號外。
                 example_code: |
-                    ```
-                    name {is} {ask} _ 你叫什麼名字？ _
-                    {print} _ 主角叫做 _ name
-                    _
-                    _
-                    {print} name _ 現在要走進森林 _
-                    {print} name _ 有點害怕 _
-                    animals {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ 他聽到一隻 _ animals {at} {random} _ 的聲音
-                    {print} name _ 擔心這是一座鬧鬼的森林 _
-                    ```
-                answer_code: |
                     ```
                     name {is} {ask} '你叫什麼名字？'
                     {print}  '主角的名字是 ' name
@@ -192,22 +172,12 @@ adventures:
                 answer_code: |
                     自行作答
             8:
-                story_text: |
-                    故事中的角色有時會重複說同一句話，例如呼救或唱歌時。
-                    在這一關，你可以使用 `{repeat}` 把這種重複加入故事中。
-
-                    ### 練習
-                    在自己的故事裡加入重複內容。回到已儲存的程式，選擇你在前一關寫的故事，
-                    找出包含 `{print}` 的一行，讓它重複執行！
                 example_code: |
                     ```
                     {print} '王子不停大聲求救'
                     {repeat} 5 {times} {print} '救命啊！'
                     {print} '為什麼沒有人來救我？'
                     ```
-                answer_code: |
-                    {print} '所有孩子都想去動物園，還一直大聲喊著！'
-                    {repeat} 3 {times} {print} "我們去動物園吧！"
             9:
                 story_text: |
                     在這個級別中，`{if}` 指令裡可以使用多行程式碼，讓故事的快樂或悲傷結局更精彩！
@@ -1642,27 +1612,7 @@ adventures:
     dice:
         levels:
             3:
-                story_text: |
-                    在這一關，我們可以從清單中選擇項目，讓電腦選出骰子的其中一面。
-                    看看你家裡的櫃子中有哪些遊戲。
-                    裡面有使用（特殊）骰子的遊戲嗎？你也可以用這段程式碼做出一樣的骰子。
-                    例如，遊戲 Earthworms 使用的骰子，上面有 1 到 5 的數字和一隻蚯蚓。
-
-                    ![骰子上有 1 到 5 和一隻蚯蚓](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    choices {is} 1, 2, 3, 4, 5, 蚯蚓
-                    {print} 你擲出了 _ {at} {random}！
-                    ```
-                story_text_2: |
-                    ### 練習
-                    上面範例中的骰子是某個特定遊戲使用的骰子。你能製作一般的骰子嗎？
-                    或是製作其他遊戲使用的特殊骰子？
-                example_code_2: |
-                    ```
-                    choices {is} _
-                    ```
-                answer_code: |
                     ```
                     choices {is} 1, 2, 3, 4, 5, 6
                     {print} 你擲出了…… choices {at} {random}
@@ -1888,19 +1838,7 @@ adventures:
                     {print} people {at} {random} 要負責洗碗
                     ```
             5:
-                story_text: |
-                    現在使用 `{if}`，可以讓程式中的選擇更有趣。程式可以針對電腦做出的選擇回應。
-                    ### 練習
-                    你能完成程式碼，輪到你時輸出「真倒楣」，否則輸出「太好了！」嗎？
-                    別忘了加上引號！
                 example_code: |
-                    ```
-                    people {is} 媽媽, 爸爸, Emma, Sophie
-                    dishwasher {is} people {at} {random}
-                    _ dishwasher {is} Sophie {print} _ 真倒楣，我得洗碗 _
-                    _ {print} '幸好不用洗碗，因為 ' _ ' 已經在洗了'
-                    ```
-                answer_code: |
                     ```
                     people {is} 媽媽, 爸爸, Emma, Sophie
                     dishwasher {is} people {at} {random}
@@ -1993,20 +1931,7 @@ adventures:
                     {repeat} 7 {times} {print} '負責倒垃圾的人是 ' people {at} {random}
                     ```
             11:
-                story_text: |
-                    在這一關，你可以輕鬆製作整週的工作表！
-
-                    ### 練習
-                    加入第二項家事，例如吸地或整理環境，並確定它也分配到一週中的每一天。
-                    <br> **額外挑戰** 這個程式不公平，你可能運氣很差，整週都要洗碗。要怎麼讓程式更公平？
                 example_code: |
-                    ```
-                    days = 星期一, 星期二, 星期三, 星期四, 星期五, 星期六, 星期日
-                    names = 媽媽, 爸爸, Emma, Sophie
-                    {for} day {in} days
-                        {print} names {at} {random} ' 要在 ' day ' 洗碗'
-                    ```
-                answer_code: |
                     ```
                     days = 星期一, 星期二, 星期三, 星期四, 星期五, 星期六, 星期日
                     names = 媽媽, 爸爸, Emma, Sophie
@@ -4442,27 +4367,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### 練習
-                    按一下黃色按鈕，把範例程式碼複製到輸入畫面。
-                    讓鸚鵡提出另一個問題。請填入範例中的空格！
-                    **加碼挑戰** 你也可以讓鸚鵡提出多個問題。在自己的程式碼下方多輸入幾行。
-                example_code_2: |
-                    ```
-                    {print} 我是鸚鵡 Hedy
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
-                answer_code: |
-                    ```
-                    {print} 我是鸚鵡 Hedy
-                    {ask} 你最喜歡哪個詞？
-                    {print} {answer}
-                    {print} {answer}
-                    {ask} 這隻鸚鵡還能回答更多問題嗎？
-                    {print} {answer}
-                    {print} {answer}
-                    ```
             2:
                 story_text: |
                     上一關製作了一隻會模仿你的鸚鵡。這一關要使用變數和 `{ask}` 指令，讓鸚鵡可以互動。
@@ -4839,6 +4743,49 @@ adventures:
         name: '{random}'
         default_save_name: 隨機指令
         description: 認識 {at} {random} 指令
+    recreate_program:
+        levels:
+            7:
+                example_code: |
+                    ```
+                    number = 6
+                    number = number - 1
+                    {print} number ' 隻小猴子在床上跳'
+                    {print} '一隻跌下來撞到了頭'
+                    {print} '媽媽打電話給醫師，醫師說'
+                    {print} '不准再有猴子在床上跳！'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' 隻小猴子在床上跳'
+                    {print} '一隻跌下來撞到了頭'
+                    {print} '媽媽打電話給醫師，醫師說'
+                    {print} '不准再有猴子在床上跳！'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' 隻小猴子在床上跳'
+                    {print} '一隻跌下來撞到了頭'
+                    {print} '媽媽打電話給醫師，醫師說'
+                    {print} '不准再有猴子在床上跳！'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' 隻小猴子在床上跳'
+                    {print} '一隻跌下來撞到了頭'
+                    {print} '媽媽打電話給醫師，醫師說'
+                    {print} '不准再有猴子在床上跳！'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' 隻小猴子在床上跳'
+                    {print} '一隻跌下來撞到了頭'
+                    {print} '媽媽打電話給醫師，醫師說'
+                    {print} '不准再有猴子在床上跳！'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' 隻小猴子在床上跳'
+                    {print} '一隻跌下來撞到了頭'
+                    {print} '媽媽打電話給醫師，醫師說'
+                    {print} '不准再有猴子在床上跳！'
+                    {sleep}
+                    ```
     repeat_command:
         levels:
             8:
@@ -5206,26 +5153,7 @@ adventures:
                     {repeat} people {times} drink = {ask} '你想喝什麼？'
                     ```
             9:
-                story_text: |
-                    在這一關，你可以重複多行程式碼，讓虛擬餐廳更豐富，像這樣：
-
-                    ### 練習
-                    你可以在程式碼中加入更多菜單項目，例如飲料、多道餐點或甜點。請至少再加入一項。
-                    **額外挑戰** 加入更多項目，想放多少選項都可以！
                 example_code: |
-                    ```
-                    #歡迎顧客光臨餐廳：
-                    {print} '歡迎光臨 Hedy 餐廳！'
-                    people = {ask} '今天有幾位用餐？'
-                    {print} '太好了！'
-                    #詢問每位顧客想點什麼：
-                    {repeat} people {times}
-                        food = {ask} '你想點什麼？'
-                        {print} food
-                    {print} '謝謝你點餐！'
-                    {print} '祝你用餐愉快！'
-                    ```
-                answer_code: |
                     ```
                     {print} '歡迎光臨 Hedy 餐廳！'
                     people = {ask} '今天有幾位用餐？'
@@ -5417,17 +5345,7 @@ adventures:
                     {print} 你的選擇是：{answer}
                     ```
             2:
-                story_text: |
-                    你已經學會使用 `{ask}` 指令，現在也能讓剪刀石頭布的程式和玩家互動了！
-
-                    ### 練習
-                    在剪刀石頭布程式中加入 `{ask}` 指令和一個問題，讓玩家可以互動。
                 example_code: |
-                    ```
-                    choice {is} _
-                    {print} 我選擇 choice
-                    ```
-                answer_code: |
                     ```
                     choice {is} {ask} 石頭、布，還是剪刀？
                     {print} 我選擇 choice
@@ -5496,24 +5414,6 @@ adventures:
                     ### 練習
                     完成程式碼，讓程式每次都能判定勝負。執行幾次，確認每次都會輸出獲勝者。
                 example_code: |
-                    ```
-                    #電腦和玩家選擇石頭、布或剪刀：
-                    options = 石頭, 布, 剪刀
-                    your_choice = {ask} '你要選什麼？'
-                    computer_choice = options {at} {random}
-                    #輸出雙方的選擇：
-                    {print} '你選擇了 ' your_choice
-                    {print} '電腦選擇了 ' computer_choice
-                    #輸出獲勝者：
-                    {if} computer_choice {is} your_choice
-                        {print} '平手'
-                    {elif} computer_choice {is} 石頭 {and} your_choice {is} 布
-                        {print} '你贏了！'
-                    {elif} computer_choice {is} 石頭 {and} your_choice {is} 剪刀
-                        {print} '電腦贏了！'
-                    _
-                    ```
-                answer_code: |
                     ```
                     options = 石頭, 布, 剪刀
                     your_choice = {ask} '你要選什麼？'
@@ -5702,60 +5602,6 @@ adventures:
                     verse = verse - 1
                     {print} verse ' bottles of beer on the wall'
                     {sleep}
-                    ```
-                story_text_2: |
-                    這首兒歌會從 5 隻小猴子倒數到 1 隻。
-                    只要複製第 2～7 行，貼到程式碼下方，就能唱完整首歌！
-                example_code_2: |
-                    ```
-                    number = 6
-                    number = number - 1
-                    {print} number ' 隻小猴子在床上跳'
-                    {print} '一隻跌下來撞到了頭'
-                    {print} '媽媽打電話給醫師，醫師說'
-                    {print} '不准再有猴子在床上跳！'
-                    {sleep}
-                    ```
-                answer_code: |
-                    ```
-                    number = 6
-                    number = number - 1
-                    {print} number ' 隻小猴子在床上跳'
-                    {print} '一隻跌下來撞到了頭'
-                    {print} '媽媽打電話給醫師，醫師說'
-                    {print} '不准再有猴子在床上跳！'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' 隻小猴子在床上跳'
-                    {print} '一隻跌下來撞到了頭'
-                    {print} '媽媽打電話給醫師，醫師說'
-                    {print} '不准再有猴子在床上跳！'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' 隻小猴子在床上跳'
-                    {print} '一隻跌下來撞到了頭'
-                    {print} '媽媽打電話給醫師，醫師說'
-                    {print} '不准再有猴子在床上跳！'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' 隻小猴子在床上跳'
-                    {print} '一隻跌下來撞到了頭'
-                    {print} '媽媽打電話給醫師，醫師說'
-                    {print} '不准再有猴子在床上跳！'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' 隻小猴子在床上跳'
-                    {print} '一隻跌下來撞到了頭'
-                    {print} '媽媽打電話給醫師，醫師說'
-                    {print} '不准再有猴子在床上跳！'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' 隻小猴子在床上跳'
-                    {print} '一隻跌下來撞到了頭'
-                    {print} '媽媽打電話給醫師，醫師說'
-                    {print} '不准再有猴子在床上跳！'
-                    {sleep}
-
                     ```
             8:
                 story_text: |

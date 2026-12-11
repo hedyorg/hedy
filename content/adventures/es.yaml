@@ -83,27 +83,6 @@ adventures:
                     botar {is} {ask} ¿Qué artículo debería botar él?
                     {remove} botar {from} bolso
                     ```
-            4:
-                story_text: |
-                    ### Ejercicio
-                    Copia el código de ejemplo y complétalo añadiendo comillas en los huecos de las líneas 1 y 2.
-                    Los huecos en blanco en las líneas 3 y 4 no se deben reemplazar por comillas, sino por un comando `{sleep}` y un `{clear}`. ¿Puedes hacerlo funcionar?
-
-                    ### Ejercicio 2
-                    Vuelve al nivel anterior y copia el código de tu historia. Haz funcionar el código en este nivel añadiendo comillas en los lugares correctos.
-                    Recuerda: Las variables en tu propia historia tienen que estar fuera de las comillas. Como en la segunda línea del código de ejemplo. En esa línea el nombre de la variable esta situado fuera de las comillas.
-                example_code: |
-                    ```
-                    nombre {is}{ask} _ ¿Cuál es tu nombre? _
-                    {print}  _ El protagonista de esta historia es _ nombre
-                    _
-                    _
-                    {print} nombre  _ ahora está caminando por el bosque _
-                    {print} nombre _ está un poco asustado _
-                    animales {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Él escucha el ruido de un _ animales {at} {random}
-                    {print} nombre _ teme que éste sea un bosque encantado _
-                    ```
             5:
                 story_text: |
                     En este nivel puedes programar distintos finales, lo que hará que tu historia sea incluso más divertida.
@@ -226,15 +205,9 @@ adventures:
                     {print}('Bienvenido a esta historia!')
                     ```
             8:
-                story_text: |
-                    En una historia, alguien podría hablar varias veces seguidas. Por ejemplo, cuando alguien pide ayuda o canta una canción.
-                    En este nivel puedes hacer ese tipo de repeticiones en tu historia usando `{repeat}`.
-
-                    ### Ejercicio
-                    Añade repeticiones a tu propia historia. ¡Vuelve a tus programas guardados, elige tu programa de una historia de un nivel anterior y encuentra una línea que contenga `{print}` y repítela!.
                 example_code: |
                     ```
-                    {print} 'La princesa siguió pidiendo ayuda'
+                    {print} 'El principito siguió pidiendo ayuda'
                     {repeat} 5 {times} {print} '¡Ayuda!'
                     {print} '¿Por qué nadie me ayuda?'
                     ```
@@ -503,27 +476,6 @@ adventures:
         default_save_name: Dados
         description: Crea tu propio juego de dados
         levels:
-            3:
-                story_text: |
-                    En el nivel 2 puedes elegir elementos de una lista. De esa manera podemos hacer que se tiren los dados.
-                    Dale una mirada a los juegos de mesa que tienes en tu casa.
-                    Hay en tu casa juegos que usen un dado normal (¿o un dado especial)? Puedes crear los mismos dados con el siguiente programa.
-                    Por ejemplo, los dados del juego Gusanitos, que tienen los números del 1 al 5, y en lugar de 6, un gusanito.
-
-                    ![Dado con números del 1 al 5 y un gusanito en lugar del 6](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    opciones {is} 1, 2, 3, 4, 5, lombriz de tierra
-                    {print} ¡Lanzaste _ {at} {random}!
-                    ```
-                story_text_2: |
-                    ### Ejercicio
-                    Los dados en el ejemplo de arriba son dados para un juego en específico. ¿Puedes hacer un dado normal?
-                    ¿U otro dado especial para un juego diferente?
-                example_code_2: |
-                    ```
-                    opciones {is} _
-                    ```
             5:
                 story_text: |
                     Vamos a añadir los comandos `{if}` y `{else}` a nuestros dados!
@@ -601,19 +553,6 @@ adventures:
                     Luego piensa en una tarea que tenga que ser hecha, y deja que la computadora decida quien debe hacer la tarea con el comando `{at} {random}`.
 
                     **Extra** ¿No quieres lavar los platos por ti mismo? Hackea el programa quitando tu nombre de la lista con el comando `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Usando el comando `{if}` ahora puedes hacer tu programa todavía más divertido. Ahora tu programa puede reaccionar de acuerdo a la elección de quien lavará los platos.
-                    ### Ejercicio
-                    ¿Puede hacer que tu programa imprima 'oh no' si es tu turno de lavar los platos, y '¡sí!' en caso contrario?
-                    ¡No olvides las comillas!
-                example_code: |
-                    ```
-                    personas {is} mamá, papá, Emma, Sofía
-                    lavavajillas {is} personas {at} {random}
-                    lavavajillas {is} Sofía {print} _ lástima que tengo que lavar los platos _
-                    {print} 'afortunadamente no hay platos porque' _ 'ya los está lavando'
-                    ```
             7:
                 story_text: |
                     ¿Todo el mundo lava los platos por igual? ¿Te parece justo? Puedes contarlo en este nivel.
@@ -634,20 +573,6 @@ adventures:
                     ```
                     gente = mamá, papá, Emma, Sofía
                     {repeat} _ _ {print} 'el lavaplatos es ' _
-                    ```
-            11:
-                story_text: |
-                    En este nivel puedes hacer un horario de lavado de platos de forma fácil.
-
-                    ### Ejercicio
-                    Agrega una tarea secundaria, como aspirar o planchar, y asegúrate que también esté dividida para toda la semana.
-                    <br>**Extra** El programa no es justo, puedes tener mala suerte y lavar toda la semana. ¿Cómo puedes hacer el programa más justo?
-                example_code: |
-                    ```
-                    días = Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo
-                    nombres = mamá, papá, Emma, Sofía
-                    {for} día {in} días
-                        {print} nombres {at} {random} ' Hará los platos el ' día
                     ```
     for_command:
         default_save_name: para
@@ -1423,17 +1348,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Desafío
-                    Copia el código de ejemplo en tu pantalla de entrada haciendo clic al botón amarillo.
-                    Haz que el pájaro haga una pregunta diferente. ¡Llena los espacios en el ejemplo!
-                    **Extra** También puedes dejar que el pájaro hagas mas de una pregunta . Escribe mas líneas de código debajo de tu propio código.
-                example_code_2: |
-                    ```
-                    {print} Soy Hedy el loro
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
             2:
                 story_text: |
                     En el nivel anterior has hecho un loro que repetirá todo después de ti. En este nivel harás que el loro interactivo usando una variable y el comando `{ask}`.
@@ -1866,24 +1780,6 @@ adventures:
                     {print} '¡Bienvenido al restaurante Hedys!'
                     personas = {ask} '¿Cuántas personas se unen a nosotros hoy?'
                     ```
-            9:
-                story_text: |
-                    En este nivel puedes hacer tu restaurant más complejo repitiendo múltiples líneas de código. Así:
-
-                    ### Ejercicio
-                    Este código puede ampliarse con más cosas en el menú, por ejemplo ofreciendo bebidas, y/o varios platos o postres. Añade al menos una cosa más.
-                    **Extra** Añade incluso más cosas, ¡tantas opciones como quieras!
-                example_code: |
-                    ```
-                    {print} '¡Bienvenido al restaurante Casa Hedy!'
-                    personas = {ask} '¿Cuántas personas serán hoy?'
-                    {print} '¡Genial!'
-                    {repeat} personas {times}
-                        comida = {ask} '¿Que les gustaría pedir?'
-                        {print} comida
-                    {print} '¡Gracias por pedir!'
-                    {print} '¡Disfruten su comida!'
-                    ```
             10:
                 story_text: "¡En este nivel puedes usar anidación para hacer tu restaurant más realista y divertido!\n\n### Ejercicio\nSe ha eliminado la sangría en el código de ejemplo. \n¿Puedes averiguar cuánta sangría necesita cada línea para que el código funcione correctamente?\nSi el cliente pide pizza, Hedy no debería preguntarle al cliente qué salsa quiere.\n\n**Extra** Un restaurante no almacena todas las salsas. Haz una lista de las salsas disponibles y da una respuesta con cada pedido si lo vendes. <br>\n**Extra** Las pizzas tienen ingredientes. Pregunta al cliente cuál quieren.<br>\n**Extra** ¿Los clientes quieren una bebida? ¡Pregúntaselo también! <br>\n"
                 example_code: |
@@ -2011,24 +1907,6 @@ adventures:
                     ```
 
                     Rellena el código correcto en los huecos en blanco para ver si es un empate.
-            10:
-                story_text: "En este nivel puedes programar el juego completo de piedra, papel, tijeras anidando los comandos `{if}`. \n\n### Ejercicio\n¿Puedes completar el código? El programa debe decir quien ha ganado para cada combinación.\n \n**Extra** ¿Quieres jugar más de una partida? Amplia el código para que puedas jugar varias rondas. Incluso puedes usar un `{ask}` para preguntar al usuario cuantas rondas quieren jugar.\n"
-                example_code: |
-                    ```
-                    opciones = piedra, papel, tijera
-                    tu_opción {is} {ask} '¿Que escoges?'
-                    {print} 'Escogiste ' tu_opción
-                    opción_computadora {is} opciones {at} {random}
-                    {print} 'La computadora escogió ' opción_computadora
-                    {if} opción_computadora {is} tu_opción
-                        {print} 'Empate'
-                    {if} opción_computadora {is} piedra
-                        {if} tu_opción {is} papel
-                            {print} '¡Ganaste!'
-                        {if} tu_opción {is} tijera
-                            {print} '¡Perdiste!'
-                    # termina este código
-                    ```
             11:
                 story_text: |
                     ### Ejercicio
@@ -2069,7 +1947,7 @@ adventures:
                     Haz que el código de piedra, papel o tijera sea interactivo añadiendo el comando `{ask}` y una pregunta a tu código de piedra, papel o tijera.
                 example_code: |
                     ```
-                    opción {is} _
+                    opción {is} {ask} piedra, papel o tijera?
                     {print} Yo elijo opción
                     ```
     secret:
@@ -2134,19 +2012,6 @@ adventures:
                     {print} 'Toma uno, pásalo'
                     verso = verso - 1
                     {print} verso 'botellas de cerveza en la pared'
-                    {sleep}
-                    ```
-                story_text_2: |
-                    Esta canción de niños cuenta desde 5 elefantes hasta un elefante.
-                    ¡Si copias las líneas 2 a 7 debajo del código, puedes cantar toda la canción!
-                example_code_2: |
-                    ```
-                    número = 6
-                    número = número - 1
-                    {print} número 'pequeños monos saltando en la cama'
-                    {print} 'Uno se cayó y se golpeó la cabeza'
-                    {print} 'Mamá llamó al doctor y el doctor dijo'
-                    {print} '¡NO MÁS MONOS SALTANDO EN LA CAMA!'
                     {sleep}
                     ```
             8:

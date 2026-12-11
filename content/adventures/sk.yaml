@@ -118,27 +118,7 @@ adventures:
                     {print} Teraz poďme k animals {at} {random}!
                     ```
             4:
-                story_text: |
-                    ### Cvičenie
-                    Skopíruj ukážkový kód a dokonči ho pridaním úvodzoviek na prázdne miesta v riadkoch 1 a 2.
-                    Prázdne miesta v riadkoch 3 a 4 nemajú nahradiť úvodzovky, ale príkaz `{sleep}` a `{clear}`. Vieš to rozbehnúť?
-
-                    ### Cvičenie 2
-                    Choď späť na predchádzajúcu úroveň a skopíruj kód príbehu. Na tejto úrovni ho rozbehni tak, že na správne miesta pridáš úvodzovky.
-                    Pozor: Premenné vo vlastnom príbehu majú byť mimo úvodzoviek. Rovnako ako v druhom riadku ukážkového kódu. V tom riadku je premenná name mimo úvodzoviek.
                 example_code: |
-                    ```
-                    name {is} {ask} _ Ako sa voláš? _
-                    {print} _ Hlavná postava sa volá _ name
-                    _
-                    _
-                    {print} name _ teraz ide kráčať do lesa _
-                    {print} name _ sa trochu bojí _
-                    animals {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Počuje zvuk _ animals {at} {random}
-                    {print} name _ sa bojí, že toto je strašidelný les _
-                    ```
-                answer_code: |
                     ```
                     name {is} {ask} 'Ako sa voláš?'
                     {print}  'Hlavná postava sa volá' name
@@ -202,22 +182,12 @@ adventures:
                 answer_code: |
                     Vlastná odpoveď
             8:
-                story_text: |
-                    V príbehu niekto hovorí slová niekoľkokrát. Napríklad keď volá o pomoc alebo spieva pieseň.
-                    Také opakovania sa dajú dať do príbehu, na tejto úrovni cez `{repeat}`.
-
-                    ### Cvičenie
-                    Pridaj opakovanie do vlastného príbehu. Choď späť k uloženým programom, vyber program príbehu z predchádzajúcej úrovne a
-                    nájdi riadok s `{print}` a zopakuj ho!
                 example_code: |
                     ```
                     {print} 'Princ stále volal o pomoc'
                     {repeat} 5 {times} {print} 'Pomoc!'
                     {print} 'Prečo mi nikto nepomôže?'
                     ```
-                answer_code: |
-                    {print} 'Všetky deti chceli ísť do zoo a stále to kričali!'
-                    {repeat} 3 {times} {print} "Poďme do zoo!"
             9:
                 story_text: |
                     Na tejto úrovni sa dajú v príkazoch `{if}` použiť viaceré riadky, tak sa dá vylepšiť šťastný alebo smutný koniec!
@@ -1743,27 +1713,7 @@ adventures:
         description: Vytvor si vlastné kocky
         levels:
             3:
-                story_text: |
-                    Na tejto úrovni sa dá vyberať zo zoznamu. Tak počítač vyberie jednu stranu kocky.
-                    Pozri sa na hry, ktoré máš doma v skrini.
-                    Sú tam hry s (zvláštnou) kockou? Dá sa ju týmto kódom aj skopírovať.
-                    Napríklad kocky z hry Dážďovky s číslami 1 až 5 a s dážďovkou.
-
-                    ![Kocka z hry Dážďovky s číslami 1 až 5 a s dážďovkou](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    choices {is} 1, 2, 3, 4, 5, dážďovka
-                    {print} Padlo _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Cvičenie
-                    Kocky v ukážke sú kocky do konkrétnej hry. Vieš spraviť obyčajné kocky?
-                    Alebo iné zvláštne kocky z inej hry?
-                example_code_2: |
-                    ```
-                    choices {is} _
-                    ```
-                answer_code: |
                     ```
                     choices {is} 1, 2, 3, 4, 5, 6
                     {print} Padá... choices {at} {random}
@@ -1989,19 +1939,7 @@ adventures:
                     {print} people {at} {random} umýva riad
                     ```
             5:
-                story_text: |
-                    Cez `{if}` sa dá s výberom v programe ešte viac hrať. Program môže reagovať na to, čo vybral počítač.
-                    ### Cvičenie
-                    Vieš kód dokončiť tak, aby vypísal „škoda“, keď je rad na tebe, a inak „áno!“?
-                    Nezabudni na úvodzovky!
                 example_code: |
-                    ```
-                    people {is} mama, otec, Emma, Sophie
-                    dishwasher {is} people {at} {random}
-                    _ dishwasher {is} Sophie {print} _ škoda, riad ostáva tu _
-                    _ {print} 'našťastie bez riadu, lebo ' _ ' už umýva'
-                    ```
-                answer_code: |
                     ```
                     people {is} mama, otec, Emma, Sophie
                     dishwasher {is} people {at} {random}
@@ -2094,20 +2032,7 @@ adventures:
                     {repeat} 7 {times} {print} 'Odpad vynáša' people {at} {random}
                     ```
             11:
-                story_text: |
-                    Na tejto úrovni sa dá ľahko spraviť rozvrh na celý týždeň!
-
-                    ### Cvičenie
-                    Pridaj druhú prácu, napríklad vysávanie alebo upratovanie, a rozdeľ ju tiež na celý týždeň.
-                    <br> **Navyše** Program nie je fér, môže padnúť smola a riad je na celý týždeň. Ako by sa program dal spraviť férovejší?
                 example_code: |
-                    ```
-                    days = pondelok, utorok, streda, štvrtok, piatok, sobota, nedeľa
-                    names = mama, otec, Emma, Sophie
-                    {for} day {in} days
-                        {print} names {at} {random} ' umýva riad v ' day
-                    ```
-                answer_code: |
                     ```
                     days = pondelok, utorok, streda, štvrtok, piatok, sobota, nedeľa
                     names = mama, otec, Emma, Sophie
@@ -4950,27 +4875,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Cvičenie
-                    Ukážkový kód skopíruj do poľa na program kliknutím na žlté tlačidlo.
-                    Nechaj papagája položiť inú otázku. Doplň prázdne miesta v ukážke!
-                    **Navyše** Papagáj sa môže pýtať aj viac otázok. Pod svoj kód napíš ďalšie riadky.
-                example_code_2: |
-                    ```
-                    {print} Ja som papagáj Hedy
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
-                answer_code: |
-                    ```
-                    {print} Ja som papagáj Hedy
-                    {ask} Ktoré slovo máš najradšej?
-                    {print} {answer}
-                    {print} {answer}
-                    {ask} Vie tento papagáj odpovedať na ešte viac otázok?
-                    {print} {answer}
-                    {print} {answer}
-                    ```
             2:
                 story_text: |
                     Na predchádzajúcej úrovni vznikol papagáj, ktorý opakuje. Na tejto úrovni bude papagáj interaktívny vďaka premennej a príkazu `{ask}`.
@@ -5344,6 +5248,50 @@ adventures:
                     names = ['Sarah', 'Jason', 'Meghan']
                     {print}('Výhra:' names[random] )
                     ```
+    recreate_program:
+        levels:
+            7:
+                example_code: |
+                    ```
+                    number = 6
+                    number = number - 1
+                    {print} number ' malých opíc skáče na posteli'
+                    {print} 'Jedna spadla a narazila si hlavu'
+                    {print} 'Mama zavolala lekára a lekár povedal'
+                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' malých opíc skáče na posteli'
+                    {print} 'Jedna spadla a narazila si hlavu'
+                    {print} 'Mama zavolala lekára a lekár povedal'
+                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' malých opíc skáče na posteli'
+                    {print} 'Jedna spadla a narazila si hlavu'
+                    {print} 'Mama zavolala lekára a lekár povedal'
+                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' malých opíc skáče na posteli'
+                    {print} 'Jedna spadla a narazila si hlavu'
+                    {print} 'Mama zavolala lekára a lekár povedal'
+                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' malá opica skáče na posteli'
+                    {print} 'Jedna spadla a narazila si hlavu'
+                    {print} 'Mama zavolala lekára a lekár povedal'
+                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' malých opíc skáče na posteli'
+                    {print} 'Jedna spadla a narazila si hlavu'
+                    {print} 'Mama zavolala lekára a lekár povedal'
+                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
+                    {sleep}
+
+                    ```
     repeat_command:
         name: '{repeat}'
         default_save_name: príkaz opakuj
@@ -5714,26 +5662,7 @@ adventures:
                     {repeat} people {times} drink = {ask} 'Čo chceš piť?'
                     ```
             9:
-                story_text: |
-                    Na tejto úrovni sa dá virtuálna reštaurácia spraviť bohatšia opakovaním viacerých riadkov kódu. Takto:
-
-                    ### Cvičenie
-                    Tento kód sa dá rozšíriť o ďalšie položky na jedálnom lístku, napríklad nápoje a/alebo viac chodov či dezertov. Pridaj aspoň jednu ďalšiu položku.
-                    **Navyše** Pridaj ešte viac položiek, koľko chceš!
                 example_code: |
-                    ```
-                    #Welcoming customers to the restaurant:
-                    {print} 'Vitaj v reštaurácii Chez Hedy!'
-                    people = {ask} 'Koľko ľudí sa dnes pridá?'
-                    {print} 'Výborne!'
-                    #Asking all people what they want to order:
-                    {repeat} people {times}
-                        food = {ask} 'Čo chceš objednať?'
-                        {print} food
-                    {print} 'Ďakujeme za objednávku!'
-                    {print} 'Prajeme dobrú chuť!'
-                    ```
-                answer_code: |
                     ```
                     {print} 'Vitaj v reštaurácii Chez Hedy!'
                     people = {ask} 'Koľko ľudí sa dnes pridá?'
@@ -5933,11 +5862,6 @@ adventures:
                     Sprav kód kameň, papier, nožnice interaktívny: pridaj príkaz `{ask}` a otázku do kódu kameň, papier, nožnice.
                 example_code: |
                     ```
-                    choice {is} _
-                    {print} Ja volím choice
-                    ```
-                answer_code: |
-                    ```
                     choice {is} {ask} Kameň, papier, alebo nožnice?
                     {print} Ja volím choice
                     ```
@@ -5999,30 +5923,7 @@ adventures:
                     {if} computer_choice {is} choice {print} 'remíza!' {else} {print} 'nie je remíza'
                     ```
             10:
-                story_text: |
-                    Príkazom `{and}` sa kód kameň, papier, nožnice dá skrátiť! Pozri si ukážku.
-
-                    ### Cvičenie
-                    Dokonči kód tak, aby sa víťaz vždy určil. Spusti kód niekoľkokrát a over, že sa víťaz vždy vypíše.
                 example_code: |
-                    ```
-                    #Počítač a hráč volia kameň, papier alebo nožnice:
-                    options = kameň, papier, nožnice
-                    your_choice = {ask} 'Čo si vyberáš?'
-                    computer_choice = options {at} {random}
-                    #Výpis zvolených možností:
-                    {print} 'Voľba je ' your_choice
-                    {print} 'Počítač volí ' computer_choice
-                    #Výpis víťaza:
-                    {if} computer_choice {is} your_choice
-                        {print} 'Remíza'
-                    {elif} computer_choice {is} kameň {and} your_choice {is} papier
-                        {print} 'Výhra!'
-                    {elif} computer_choice {is} kameň {and} your_choice {is} nožnice
-                        {print} 'Počítač vyhráva!'
-                    _
-                    ```
-                answer_code: |
                     ```
                     options = kameň, papier, nožnice
                     your_choice = {ask} 'Čo si vyberáš?'
@@ -6211,60 +6112,6 @@ adventures:
                     verse = verse - 1
                     {print} verse ' fliaš piva na stene'
                     {sleep}
-                    ```
-                story_text_2: |
-                    Táto detská pesnička odpočítava od 5 malých opíc po 1 opicu.
-                    Ak skopíruješ riadky 2 – 7 a vložíš ich pod kód, zaspieva sa celá pesnička!
-                example_code_2: |
-                    ```
-                    number = 6
-                    number = number - 1
-                    {print} number ' malých opíc skáče na posteli'
-                    {print} 'Jedna spadla a narazila si hlavu'
-                    {print} 'Mama zavolala lekára a lekár povedal'
-                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
-                    {sleep}
-                    ```
-                answer_code: |
-                    ```
-                    number = 6
-                    number = number - 1
-                    {print} number ' malých opíc skáče na posteli'
-                    {print} 'Jedna spadla a narazila si hlavu'
-                    {print} 'Mama zavolala lekára a lekár povedal'
-                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' malých opíc skáče na posteli'
-                    {print} 'Jedna spadla a narazila si hlavu'
-                    {print} 'Mama zavolala lekára a lekár povedal'
-                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' malých opíc skáče na posteli'
-                    {print} 'Jedna spadla a narazila si hlavu'
-                    {print} 'Mama zavolala lekára a lekár povedal'
-                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' malých opíc skáče na posteli'
-                    {print} 'Jedna spadla a narazila si hlavu'
-                    {print} 'Mama zavolala lekára a lekár povedal'
-                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' malá opica skáče na posteli'
-                    {print} 'Jedna spadla a narazila si hlavu'
-                    {print} 'Mama zavolala lekára a lekár povedal'
-                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' malých opíc skáče na posteli'
-                    {print} 'Jedna spadla a narazila si hlavu'
-                    {print} 'Mama zavolala lekára a lekár povedal'
-                    {print} 'UŽ ŽIADNE OPICE NESKÁČU NA POSTELI!'
-                    {sleep}
-
                     ```
             8:
                 story_text: |

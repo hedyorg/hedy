@@ -107,25 +107,9 @@ adventures:
             4:
                 story_text: |
                     ### Opdracht
-                    Kopieer de voorbeeldcode en maak hem kloppend door aanhalingstekens in te vullen op de lijntjes.
-                    Op de lijntjes van regel 3 en 4 moeten geen aanhalingstekens komen, maar een `{sleep}` en een `{clear}` commando. Lukt het jou om het programma te laten werken?
-
-                    ### Opdracht 2
-                    Ga terug naar het vorige level en kopieer je eigen verhaalcode. Maak de code nu kloppend voor dit level door er aanhalingstekens aan toe te voegen op de goede plekken.
-                    Let op: De variabelen die je in jouw eigen verhaal gebruikt moeten buiten de aanhalingstekens. Net als bij de tweede regel van de voorbeeldcode. Daar staat de variabele naam ook buiten de aanhalingstekens.
+                    Maak dit interactieve verhaal na!
+                    Let goed op het gebruik van aanhalingstekens en run de code altijd meerdere keren om te zien wat er gebeurt.
                 example_code: |
-                    ```
-                    naam {is} {ask} _ Hoe heet de hoofdpersoon _
-                    {print} _ De hoofdpersoon heet _ naam
-                    _
-                    _
-                    {print} naam _ gaat nu in het bos lopen _
-                    {print} naam _ is wel een beetje bang _
-                    dieren {is} 🦔, 🦉, 🐿, 🦇
-                    {print} _ Hij hoort het geluid van een _ dieren {at} {random}
-                    {print} naam _ is bang dat dit een spookbos is _
-                    ```
-                answer_code: |
                     ```
                     naam {is} {ask} 'Hoe heet je?'
                     {print}  'De hoofdpersoon heet' naam
@@ -171,21 +155,14 @@ adventures:
                     ```
             8:
                 story_text: |
-                    Soms zegt iemand in een verhaal iets meerdere keren. Bijvoorbeeld als iemand om hulp roept, of een liedje zingt.
-                    Dat kun je nu in je verhaal zetten met `{repeat}`.
-
                     ### Opdracht
-                    Kun jij ook herhaling in jouw verhaal gebruiken? Zoek een van jouw verhaalprogramma's uit een vorig level op en kies minstens
-                    één `{print}` regel om te herhalen.
+                    Maak dit programma na en gebruik daarbij **maximaal 3 regels!**
                 example_code: |
                     ```
                     {print} 'De prins riep steeds om hulp'
                     {repeat} 5 {times} {print} 'Help!'
                     {print} 'Waarom helpt niemand me nou toch?'
                     ```
-                answer_code: |
-                    {print} 'Alle kinderen wilden naar de dierentuin en bleven dat maar roepen!'
-                    {repeat} 3 {times} {print} "Laten we naar de dierentuin gaan!"
             9:
                 story_text: "In dit level kun jij jouw verhaal écht interactief maken! In dit level is het `{if}` commando namelijk veranderd, waardoor je er meerdere regels mee kunt printen. Zo kun je de lezer van je verhaal een keuze laten maken. Na de keuze gaat het verhaal verder op basis van die keuze. Kijk maar naar het voorbeeld.\n\n### Opdracht 1\nIn de voorbeeldcode zie je hoe je twee verschillende verhalen kunt maken; eentje waarbij je op het geluid afgaat en eentje waarbij jij je verstopt. \nVul zelf lege plekken in! \n**Extra** Maak het verhaal nog langer. Wat gebeurt er verder? Je kan ook een tweede `{ask}` toevoegen met een tweede keuze.\n\n### Opdracht 2\nOefen met het inspringen. Ga terug naar level 5, zoek je verhaalprogramma op. Maak dan je goede én slechte einde ieder minstens drie regels.\n"
                 example_code: |
@@ -1477,24 +1454,10 @@ adventures:
         levels:
             3:
                 story_text: |
-                    In dit level kunnen we kiezen uit een lijst. Daarmee kunnen we de computer een kant van de dobbelsteen laten kiezen.
-                    Kijk eens bij de spelletjes die je thuis in de kast hebt staan.
-                    Zitten daar spelletjes tussen met een (speciale) dobbelsteen? Die kun je ook namaken met deze code.
-                    Bijvoorbeeld de dobbelsteen van het spelletje Regenwormen met daarop de getallen 1 tot en met 5 en een regenworm.
-                    ![Dobbelsteen van regenwormen met 1 tot en met 5 en een regenworm erop](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
+                    Maak deze digitale dobeblsteen na!
+
+                    Tip: Run het programma eerst 10 keer om te zien wat er gebeurt.
                 example_code: |
-                    ```
-                    keuzes {is} 1, 2, 3, 4, 5, regenworm
-                    {print} Jij gooit _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Opdracht
-                    De dobbelsteen in het voorbeeld hierboven zijn voor het spelletje regenwormen. Kun jij ook normale dobbelstenen maken? Of andere speciale dobbelstenen van een ander spel?
-                example_code_2: |
-                    ```
-                    keuze {is} _
-                    ```
-                answer_code: |
                     ```
                     keuzes {is} 1, 2, 3, 4, 5, 6
                     {print} Je gooit... keuzes {at} {random}
@@ -1635,20 +1598,11 @@ adventures:
                     ```
             5:
                 story_text: |
-                    Met de `{if}` kun je jouw programma nu nog leuker maken. Je kan je programma laten reageren op de keuze.
                     ### Opdracht
-                    Maak jij de code af zodat het 'chips' {print} als jij aan de beurt bent, en anders 'yes!'?
-                    Vergeet de aanhalingstekens niet!
+                    Maak dit programma na dat beslist wie de afwas doet. Wordt het vandaag mama, papa, Emma of Sophie?
                 example_code: |
                     ```
-                    mensen {is} mama, papa, Emma, Sophie
-                    afwasser {is} mensen {at} {random}
-                    _ afwasser {is} Sophie {print} _ chips ik moet de afwas doen _
-                    _ {print} ' gelukkig geen afwas want ' _ ' wast al af'
-                    ```
-                answer_code: |
-                    ```
-                    personen {is} moeder, vader, Emma, Sophie
+                    personen {is} mama, papa, Emma, Sophie
                     afwasser {is} personen {at} {random}
                     {if} afwasser {is} Sophie {print} 'Wat jammer, ik moet de afwas doen'
                     {else} {print} 'Gelukkig hoef ik niet af te wassen, want ' afwasser ' is al aan het afwassen'
@@ -1696,29 +1650,18 @@ adventures:
                     ```
             11:
                 story_text: |
-                    In dit level kun je je afwasrooster nog makkelijker programmeren en het rooster netjes voor de hele week uitprinten.
-
                     ### Opdracht
-                    Voeg nog een tweede klusje toe, bijvoorbeeld afdrogen, opruimen of stofzuigen, en zorg dat dat ook voor iedere dag toegewezen wordt.
-                    <br> **Extra** Het programma is nu niet zo eerlijk, je kan zomaar pech hebben en heel vaak moeten afwassen. Hoe zou je het eerlijk kunnen maken zodat niemand meer dan twee keer afwast?
+                    Maak dit programma na dat beslist wie welke dag de afwas doet en wie het vuilnis buiten moet zetten.
                 example_code: |
                     ```
                     dagen = maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag
                     namen = mama, papa, Emma, Sophie
-                    {for} dag {in} dagen
-                        {print} 'Op ' dag ' doet ' namen {at} {random} ' de afwas.'
-                    ```
-                answer_code: |
-                    ```
-                    dagen = maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag
-                    namen = moeder, vader, Emma, Sophie
 
                     {for} dag {in} dagen
                         {print} namen {at} random ' doet de afwas op ' dag
 
                     {for} dag {in} dagen
                         {print} namen {at} random ' zet het vuilnis buiten op ' dag
-
                     ```
     elif_command:
         default_save_name: alsanders
@@ -3555,23 +3498,11 @@ adventures:
         levels:
             1:
                 story_text: |
-                    Maak je eigen online papegaai die je napraat!
+                    Maak je eigen online papegaai na die je napraat!
                 example_code: |
                     ```
                     {print} Ik ben papegaai Hedy
                     {ask} Wie ben jij?
-                    {print} {answer}
-                    {print} {answer}
-                    ```
-                story_text_2: |
-                    ### Opdracht
-                    Kopieer de voorbeeldcode naar jouw invoerscherm door op de gele knop te klikken.
-                    Laat de papegaai nu een andere vraag stellen dan in het voorbeeld. Vul de vraag in op het lijntje.
-                    **Extra** Je kunt de papegaai ook meerdere vragen laten stellen. Typ onder jouw code nog meer regels code.
-                example_code_2: |
-                    ```
-                    {print} Ik ben Hedy de papegaai
-                    {ask} _
                     {print} {answer}
                     {print} {answer}
                     ```
@@ -4146,21 +4077,23 @@ adventures:
                     ```
             9:
                 story_text: |
-                    In dit level kun je meerdere regels code herhalen, wat betekent dat je meerdere mensen kunt vragen wat ze willen eten en drinken en dat ook nog kunt printen.
-                    Kijk maar naar het voorbeeld!
-
                     ### Opdracht
-                    Breid je code uit met meer dingen op het menu. Bijvoorbeeld: vragen of ze drinken willen, of toetjes. Voeg minstens nog een extra vraag toe. **Extra** Voeg alles toe aan het menu dat je kan verzinnen, zoveel dingen als je wil!
+                    Maak dit restaurantprogramma na!
                 example_code: |
                     ```
                     #De klanten welkom heten bij het restaurant:
                     {print} 'Welkom bij McHedy!'
                     {print} 'U kunt hier uw bestelling doorgeven'
                     mensen = {ask} 'Voor hoeveel personen wilt u bestellen?'
+
                     #Alle mensen vragen wat ze willen bestellen:
                     {repeat} mensen {times}
-                        eten = {ask} 'Wat wilt u eten?'
-                        {print} eten
+                        voorgerecht = {ask} 'Wat wilt u voor voorgerecht?'
+                        {print} starter
+                        hoofdgerecht = {ask} 'Wat wilt u voor hoofdgerecht?'
+                        {print} main
+                        dessert = {ask} 'Wat wilt u voor dessert?'
+                        {print} dessert
                     {print} 'Bedankt voor uw bestelling.'
                     {print} 'Eet smakelijk!'
                     ```
@@ -4303,7 +4236,7 @@ adventures:
                     Maak de steen, papier, schaarcode interactief met het `{ask}` commando.
                 example_code: |
                     ```
-                    keuze {is} _
+                    keuze {is} {ask} steen, papier of schaar?
                     {print} Ik kies keuze
                     ```
             3:

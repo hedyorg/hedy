@@ -91,27 +91,7 @@ adventures:
                     {print} Ora andiamo a vedere: animali {at} {random}!
                     ```
             4:
-                story_text: |
-                    ### Esercizio
-                    Copia il codice di esempio e completalo aggiungendo virgolette sugli spazi vuoti nelle righe 1 e 2.
-                    Gli spazi nelle righe 3 e 4 non devono essere sostituiti da virgolette, ma da un comando `{sleep}` e un comando `{clear}`. Puoi farlo funzionare?
-
-                    ### Esercizio 2
-                    Torna al livello precedente e copia il codice della storia. Fai funzionare il codice in questo livello aggiungendo virgolette nei punti giusti.
-                    Attenzione: le variabili nella tua storia dovrebbero essere fuori dalle virgolette. Proprio come la seconda riga del codice di esempio. In quella riga il nome della variabile viene inserito fuori dalle virgolette.
                 example_code: |
-                    ```
-                    nome {is}{ask} _ Come ti chiami? _
-                    {print} _ Il personaggio principale si chiama _ nome
-                    _
-                    _
-                    {print} nome _ ora camminerà nel bosco _
-                    {print} nome _ è un po' spaventato _
-                    animali {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Sente il suono di _ animali {at} {random}
-                    {print} nome _ ha paura che questa sia una foresta infestata _
-                    ```
-                answer_code: |
                     ```
                     nome {is} {ask} 'Come ti chiami?'
                     {print} 'Il personaggio principale si chiama ' nome
@@ -156,17 +136,8 @@ adventures:
                     {else} {print} "Oh no! " nome " sta distruggendo l'aereo, aiuto!"
                     ```
             8:
-                story_text: |
-                    In una storia, qualcuno dice le parole più volte. Ad esempio, quando qualcuno chiede aiuto o canta una canzone.
-                    Puoi inserire tali ripetizioni nella tua storia, in questo livello con `{repeat}`.
-
-                    ### Esercizio
-                    Aggiungi ripetizione alla tua storia. Torna ai programmi salvati, scegli il programma della storia dal livello precedente e
-                    trova una riga contenente `{print}` e ripetila!
                 example_code: "```\n{print} 'Il principe continuava a chiedere aiuto'\n{repeat} 5 {times} {print} 'Aiuto!'\n{print} 'perché nessuno mi aiuta?'\n```\n"
-                answer_code: |
-                    {print} 'Tutti i bambini volevano andare allo zoo e continuavano a gridarlo!'
-                    {repeat} 3 {times} {print} 'Andiamo allo zoo!'
+
             9:
                 story_text: |
                     In questo livello puoi utilizzare più righe nei comandi `{if}`, in questo modo puoi migliorare il tuo lieto fine o il tuo triste finale!
@@ -975,27 +946,7 @@ adventures:
                     {print} 'fanno ' punti ' punti'
                     ```
             3:
-                story_text: |
-                    In questo livello possiamo scegliere da una lista. Così possiamo far scegliere al computer una faccia del dado.
-                    Dai un'occhiata ai giochi che hai nell'armadio di casa.
-                    Ci sono giochi con un dado (speciale)? Puoi copiarlo con questo codice.
-                    Per esempio il dado del gioco Lombrichi (Heckmeck), con i numeri da 1 a 5 e un lombrico.
-
-                    ![Dado di Lombrichi con i numeri da 1 a 5 e un lombrico](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    scelte {is} 1, 2, 3, 4, 5, lombrico
-                    {print} Hai lanciato _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Esercizio
-                    Il dado dell'esempio qui sopra è il dado di un gioco specifico. Riesci a creare un dado normale?
-                    Oppure un altro dado speciale di un gioco diverso?
-                example_code_2: |
-                    ```
-                    scelte {is} _
-                    ```
-                answer_code: |
                     ```
                     scelte {is} 1, 2, 3, 4, 5, 6
                     {print} Hai lanciato... scelte {at} {random}
@@ -1110,19 +1061,7 @@ adventures:
                     {print} persone {at} {random} deve lavare i piatti
                     ```
             5:
-                story_text: |
-                    Con `{if}` ora puoi divertirti di più con la scelta nel programma. Puoi fare in modo che il tuo programma risponda alla scelta fatta dal computer.
-                    ### Esercizio
-                    Puoi completare il codice in modo che venga stampato "peccato" quando tocca a te e altrimenti "sì!"?
-                    Non dimenticare le virgolette!
                 example_code: |
-                    ```
-                    persone {is} mamma, papà, Emma, Sophie
-                    lavapiatti {is} persone {at} {random}
-                    _ lavapiatti {is} Sophie {print} _ peccato, tocca a me lavare i piatti _
-                    _ {print} 'per fortuna niente piatti, perché ' _ ' sta già lavando'
-                    ```
-                answer_code: |
                     ```
                     persone {is} mamma, papà, Emma, Sophie
                     lavapiatti {is} persone {at} {random}
@@ -1215,20 +1154,7 @@ adventures:
                     {repeat} 7 {times} {print} 'La spazzatura la porta fuori ' persone {at} {random}
                     ```
             11:
-                story_text: |
-                    In questo livello puoi creare facilmente un calendario per tutta la settimana!
-
-                    ### Esercizio
-                    Aggiungi un secondo lavoro di casa, come passare l'aspirapolvere o mettere in ordine, e fai in modo che anche questo venga diviso per tutta la settimana.
-                    <br> **Extra** Il programma non è giusto: potresti essere sfortunato e lavare i piatti tutta la settimana. Come potresti rendere il programma più giusto?
                 example_code: |
-                    ```
-                    giorni = lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica
-                    nomi = mamma, papà, Emma, Sophie
-                    {for} giorno {in} giorni
-                        {print} nomi {at} {random} ' lava i piatti di ' giorno
-                    ```
-                answer_code: |
                     ```
                     giorni = lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica
                     nomi = mamma, papà, Emma, Sophie
@@ -1882,27 +1808,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Esercizio
-                    Copia il codice di esempio nel tuo schermo di input clickando sul pulsante giallo.
-                    Fai in modo che il pappagallo faccia un'altra domanda. Riempi gli spazi bianchi nell'esempio!
-                    **Extra** Puoi anche fare in modo che il pappagallo faccia molte domande. Scrivi qualche riga in più sotto al tuo codice.
-                example_code_2: |
-                    ```
-                    {print} Sono Hedy il pappagallo
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
-                answer_code: |
-                    ```
-                    {print} Sono Hedy il pappagallo
-                    {ask} Qual è la tua parola preferita?
-                    {print} {answer}
-                    {print} {answer}
-                    {ask} Questo pappagallo sa rispondere anche ad altre domande?
-                    {print} {answer}
-                    {print} {answer}
-                    ```
             2:
                 story_text: |
                     Nel livello precedente hai creato un pappagallo che ripete quello che dici. In questo livello renderemo il pappagallo interattivo usando una variabile e il comando `{ask}`.
@@ -2442,26 +2347,7 @@ adventures:
                     {repeat} persone {times} bevanda = {ask} 'Cosa vorresti bere?'
                     ```
             9:
-                story_text: |
-                    In questo livello puoi rendere più elaborato il tuo ristorante virtuale ripetendo più righe di codice. Così:
-
-                    ### Esercizio
-                    Questo codice si può ampliare con altri elementi del menu, per esempio offrendo bevande e/o più portate o dolci. Aggiungi almeno un elemento.
-                    **Extra** Aggiungi ancora più elementi, tutte le opzioni che vuoi!
                 example_code: |
-                    ```
-                    #Accogliamo i clienti nel ristorante:
-                    {print} 'Benvenuti al Ristorante Chez Hedy!'
-                    persone = {ask} 'Quante persone saranno con noi oggi?'
-                    {print} 'Fantastico!'
-                    #Chiediamo a tutti cosa vogliono ordinare:
-                    {repeat} persone {times}
-                        cibo = {ask} 'Cosa vorresti ordinare?'
-                        {print} cibo
-                    {print} 'Grazie per aver ordinato!'
-                    {print} 'Buon appetito!'
-                    ```
-                answer_code: |
                     ```
                     {print} 'Benvenuti al Ristorante Chez Hedy!'
                     persone = {ask} 'Quante persone saranno con noi oggi?'
@@ -2581,11 +2467,6 @@ adventures:
                     Rendi interattivo il codice di sasso, carta, forbici aggiungendo il comando `{ask}` e una domanda.
                 example_code: |
                     ```
-                    scelta {is} _
-                    {print} Io scelgo scelta
-                    ```
-                answer_code: |
-                    ```
                     scelta {is} {ask} Sasso, carta o forbici?
                     {print} Io scelgo scelta
                     ```
@@ -2647,30 +2528,7 @@ adventures:
                     {if} scelta_computer {is} scelta {print} 'pareggio!' {else} {print} 'nessun pareggio'
                     ```
             10:
-                story_text: |
-                    Con il comando `{and}` puoi accorciare il tuo codice di sasso, carta, forbici! Guarda il codice di esempio.
-
-                    ### Esercizio
-                    Completa il codice in modo che ci sia sempre un vincitore. Esegui il codice alcune volte per verificare che venga sempre stampato chi ha vinto.
                 example_code: |
-                    ```
-                    #Il computer e il giocatore scelgono sasso, carta o forbici:
-                    opzioni = sasso, carta, forbici
-                    la_tua_scelta = {ask} 'Cosa scegli?'
-                    scelta_computer = opzioni {at} {random}
-                    #Stampiamo le opzioni scelte:
-                    {print} 'Hai scelto ' la_tua_scelta
-                    {print} 'Il computer sceglie ' scelta_computer
-                    #Stampiamo chi ha vinto:
-                    {if} scelta_computer {is} la_tua_scelta
-                        {print} 'Pareggio'
-                    {elif} scelta_computer {is} sasso {and} la_tua_scelta {is} carta
-                        {print} 'Hai vinto!'
-                    {elif} scelta_computer {is} sasso {and} la_tua_scelta {is} forbici
-                        {print} 'Vince il computer!'
-                    _
-                    ```
-                answer_code: |
                     ```
                     opzioni = sasso, carta, forbici
                     la_tua_scelta = {ask} 'Cosa scegli?'
@@ -2778,16 +2636,6 @@ adventures:
 
                     ### Esercizio
                     Inserisci il comando giusto negli spazi vuoti e indenta correttamente il codice.
-                answer_code: |
-                    ```
-                    verso = 99
-                    {repeat} 99 {times}
-                        {print} verso ' bottiglie di birra sul muro'
-                        {print} verso ' bottiglie di birra'
-                        {print} 'Prendine una e passala in giro'
-                        verso = verso - 1
-                        {print} verso ' bottiglie di birra sul muro'
-                    ```
             7:
                 story_text: |
                     Le canzoni contengono spesso molte ripetizioni. A volte le ripetizioni si basano anche sul contare.
@@ -2808,60 +2656,6 @@ adventures:
                     strofa = strofa - 1
                     {print} strofa ' bottiglie di birra sul muro'
                     {sleep}
-                    ```
-                story_text_2: |
-                    Questa canzone per bambini conta all'indietro da 5 scimmiette a 1 scimmietta.
-                    Se copi le righe da 2 a 7 e le incolli sotto il codice, puoi cantare tutta la canzone!
-                example_code_2: |
-                    ```
-                    numero = 6
-                    numero = numero - 1
-                    {print} numero ' scimmiette saltavano sul letto'
-                    {print} 'Una cadde giù e batté la testa'
-                    {print} 'La mamma chiamò il dottore e il dottore disse'
-                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
-                    {sleep}
-                    ```
-                answer_code: |
-                    ```
-                    numero = 6
-                    numero = numero - 1
-                    {print} numero ' scimmiette saltavano sul letto'
-                    {print} 'Una cadde giù e batté la testa'
-                    {print} 'La mamma chiamò il dottore e il dottore disse'
-                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
-                    {sleep}
-                    numero = numero - 1
-                    {print} numero ' scimmiette saltavano sul letto'
-                    {print} 'Una cadde giù e batté la testa'
-                    {print} 'La mamma chiamò il dottore e il dottore disse'
-                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
-                    {sleep}
-                    numero = numero - 1
-                    {print} numero ' scimmiette saltavano sul letto'
-                    {print} 'Una cadde giù e batté la testa'
-                    {print} 'La mamma chiamò il dottore e il dottore disse'
-                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
-                    {sleep}
-                    numero = numero - 1
-                    {print} numero ' scimmiette saltavano sul letto'
-                    {print} 'Una cadde giù e batté la testa'
-                    {print} 'La mamma chiamò il dottore e il dottore disse'
-                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
-                    {sleep}
-                    numero = numero - 1
-                    {print} numero ' scimmietta saltava sul letto'
-                    {print} 'Cadde giù e batté la testa'
-                    {print} 'La mamma chiamò il dottore e il dottore disse'
-                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
-                    {sleep}
-                    numero = numero - 1
-                    {print} numero ' scimmiette saltavano sul letto'
-                    {print} 'Una cadde giù e batté la testa'
-                    {print} 'La mamma chiamò il dottore e il dottore disse'
-                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
-                    {sleep}
-
                     ```
             8:
                 story_text: |
@@ -7078,6 +6872,49 @@ adventures:
                     ```
                     nomi = ['Sarah', 'Jason', 'Meghan']
                     {print}('Ha vinto:' nomi[random] )
+                    ```
+    recreate_program:
+        levels:
+            7:
+                example_code: |
+                    ```
+                    numero = 6
+                    numero = numero - 1
+                    {print} numero ' scimmiette saltavano sul letto'
+                    {print} 'Una cadde giù e batté la testa'
+                    {print} 'La mamma chiamò il dottore e il dottore disse'
+                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
+                    {sleep}
+                    numero = numero - 1
+                    {print} numero ' scimmiette saltavano sul letto'
+                    {print} 'Una cadde giù e batté la testa'
+                    {print} 'La mamma chiamò il dottore e il dottore disse'
+                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
+                    {sleep}
+                    numero = numero - 1
+                    {print} numero ' scimmiette saltavano sul letto'
+                    {print} 'Una cadde giù e batté la testa'
+                    {print} 'La mamma chiamò il dottore e il dottore disse'
+                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
+                    {sleep}
+                    numero = numero - 1
+                    {print} numero ' scimmiette saltavano sul letto'
+                    {print} 'Una cadde giù e batté la testa'
+                    {print} 'La mamma chiamò il dottore e il dottore disse'
+                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
+                    {sleep}
+                    numero = numero - 1
+                    {print} numero ' scimmietta saltava sul letto'
+                    {print} 'Cadde giù e batté la testa'
+                    {print} 'La mamma chiamò il dottore e il dottore disse'
+                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
+                    {sleep}
+                    numero = numero - 1
+                    {print} numero ' scimmiette saltavano sul letto'
+                    {print} 'Una cadde giù e batté la testa'
+                    {print} 'La mamma chiamò il dottore e il dottore disse'
+                    {print} 'BASTA SCIMMIETTE CHE SALTANO SUL LETTO!'
+                    {sleep}
                     ```
     repeat_command:
         name: '{repeat}'

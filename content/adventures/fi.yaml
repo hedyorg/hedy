@@ -73,27 +73,6 @@ adventures:
                     poista {is} {ask} Mikä esine hänen kannattaisi poistaa?
                     {remove} poista {from} laukku
                     ```
-            4:
-                story_text: |
-                    ### Harjoitus
-                    Kopioi esimerkkikoodi ja viimeistele se lisäämällä lainausmerkit rivien 1 ja 2 tyhjiin kohtiin.
-                    Rivin 3 ja 4 tyhjiä kohtia ei tule korvata lainausmerkeillä, vaan `{sleep}` ja `{clear}` komennoilla. Saatko sen toimimaan?
-
-                    ### Harjoitus 2
-                    Palaa edelliselle tasolle ja kopioi tarinakoodisi. Tee koodi toimivaksi tässä tasossa lisäämällä lainausmerkit oikeisiin kohtiin.
-                    Huom: Oman tarinasi muuttujien tulee olla lainausmerkkien ulkopuolella. Aivan kuten esimerkkikoodin toisella rivillä. Sillä rivillä muuttuja nimi on lainausmerkkien ulkopuolella.
-                example_code: |
-                    ```
-                    nimi {is} {ask} _ Mikä sinun nimi on? _
-                    {print}  _ Päähahmo on nimeltään _ nimi
-                    _
-                    _
-                    {print} nimi _ on nyt lähdössä metsään kävelylle _
-                    {print} nimi _ on vähän peloissaan _
-                    eläimet {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Hän kuulee _ eläimet {at} {random} _ äänen _
-                    {print} nimi _ pelkää, että metsässä kummittelee _
-                    ```
             5:
                 story_text: |
                     Tällä tasolla voit ohjelmoita erilaisia loppuja, jotka tekevät tarinastasi vieläkin hauskemman.
@@ -122,12 +101,6 @@ adventures:
             6:
                 story_text: "Nyt kun voit käyttää `{elif}`, voit luoda entistä interaktiivisemman tarinan! Voisit esimerkiksi luoda useita hahmoja, joilla kaikilla on erilaisia ominaisuuksia.\nTai voit antaa pelaajan valita, minkä tien hän ottaa, minkä oven hän avaa tai minkä taikajuoman hän juo...\n\n### Harjoitus\nLuo oma tarinasi, jossa on 3 tai useampia vaihtoehtoja käyttäen {elif}."
             8:
-                story_text: |
-                    Tarinassa joku sanoo sanan monta kertaa. Esimerkiksi, kun joku huutaa apua tai laulaa laulun.
-                    Voit laittaa sellaisia toistoja tarinaasi tällä tasolla käyttämällä `{repeat}` komentoa.
-
-                    ### Harjoitus
-                    Lisää toistoja tarinaasi. Mene takaisin tallennettuihin ohjelmiisi, valitse tarinaohjelmasi tasolta 6 ja etsi rivi, joka sisältää `{print}` ja toista se!
                 example_code: |
                     ```
                     {print} 'Prinssi huusi apua pitkään'

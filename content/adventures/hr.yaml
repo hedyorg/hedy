@@ -63,9 +63,7 @@ adventures:
                     {print} Sada idemo do — zivotinje {at} {random}
                     ```
             4:
-                story_text: "### Zadatak\nKopiraj primjer koda i dovrši ga dodavanjem navodnika na prazna mjesta u recima 1 i 2.\nPrazna mjesta u recima 3 i 4 ne popunjavaju se navodnicima, nego naredbama `{sleep}` i `{clear}`. Možeš li učiniti da radi?\n\n### Zadatak 2\nVrati se na prethodnu razinu i kopiraj kod svoje priče. Učini da kod radi u ovoj razini dodavanjem navodnika na prava mjesta.\nPazi: varijable u tvojoj priči trebaju biti izvan navodnika. Baš kao u drugom retku primjera koda — u tom je retku varijabla ime smještena izvan navodnika.\n"
-                example_code: "```\nime {is} {ask} _ Kako se zoveš? _\n{print} _ Glavni lik zove se _ ime\n_\n_\n{print} ime _ sada ide u šetnju šumom _\n{print} ime _ se pomalo boji _\nzivotinje {is} 🦔, 🐿, 🦉, 🦇\n{print} _ Čuje zvuk — _ zivotinje {at} {random}\n{print} ime _ se boji da je ovo ukleta šuma _\n```\n"
-                answer_code: |
+               example_code: |
                     ```
                     ime {is} {ask} 'Kako se zoveš?'
                     {print} 'Glavni lik zove se' ime
@@ -115,22 +113,12 @@ adventures:
                 answer_code: |
                     Vlastiti odgovor
             8:
-                story_text: |
-                    U priči netko kaže riječi nekoliko puta. Na primjer, kad netko zove upomoć ili pjeva pjesmu.
-                    Takva ponavljanja možeš staviti u svoju priču, u ovoj razini s `{repeat}`.
-
-                    ### Vježba
-                    Dodaj ponavljanje u vlastitu priču. Vrati se na svoje spremljene programe, odaberi svoj program priče iz prethodne razine i
-                    pronađi redak s `{print}` i ponovi ga!
                 example_code: |
                     ```
                     {print} 'Princ je stalno zvao upomoć'
                     {repeat} 5 {times} {print} 'Upomoć!'
                     {print} 'Zašto mi nitko ne pomaže?'
                     ```
-                answer_code: |
-                    {print} 'Sva djeca htjela su ići u zoološki vrt i stalno su to vikala!'
-                    {repeat} 3 {times} {print} "Idemo u zoološki vrt!"
             9:
                 story_text: |
                     U ovoj razini možeš koristiti više redaka u svojim naredbama `{if}`, ovako možeš nadograditi svoj sretan ili tužan kraj!
@@ -1565,27 +1553,7 @@ adventures:
     dice:
         levels:
             3:
-                story_text: |
-                    U ovoj razini možemo birati s popisa. Time možemo pustiti računalo da odabere jednu stranu kocke.
-                    Pogledaj igre koje imaš u ormaru kod kuće.
-                    Ima li igara s (posebnom) kockom? I nju možeš kopirati ovim kodom.
-                    Na primjer, kocka igre Gliste s brojevima 1 do 5 i glistom na njoj.
-
-                    ![Kocka igre Gliste s brojevima 1 do 5 i glistom](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    izbori {is} 1, 2, 3, 4, 5, glista
-                    {print} Bacio si _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Vježba
-                    Kocka u gornjem primjeru kocka je za određenu igru. Možeš li napraviti običnu kocku?
-                    Ili neku drugu posebnu kocku iz neke druge igre?
-                example_code_2: |
-                    ```
-                    izbori {is} _
-                    ```
-                answer_code: |
                     ```
                     izbori {is} 1, 2, 3, 4, 5, 6
                     {print} Bacaš... izbori {at} {random}
@@ -1811,19 +1779,7 @@ adventures:
                     {print} osobe {at} {random} mora prati suđe
                     ```
             5:
-                story_text: |
-                    Naredbom `{if}` sad se možeš još više zabaviti s izborom u programu. Program može reagirati na izbor koji je računalo napravilo.
-                    ### Vježba
-                    Možeš li dovršiti kod tako da ispiše 'šteta' kad je na tebe red, a inače 'to!'?
-                    Ne zaboravi navodnike!
                 example_code: |
-                    ```
-                    osobe {is} mama, tata, Ema, Sofija
-                    peracica {is} osobe {at} {random}
-                    _ peracica {is} Sofija {print} _ šteta ja moram prati suđe _
-                    _ {print} 'srećom nema suđa jer ' _ ' već pere'
-                    ```
-                answer_code: |
                     ```
                     osobe {is} mama, tata, Ema, Sofija
                     peracica {is} osobe {at} {random}
@@ -1916,20 +1872,7 @@ adventures:
                     {repeat} 7 {times} {print} 'Smeće će iznositi ' osobe {at} {random}
                     ```
             11:
-                story_text: |
-                    U ovoj razini možeš na jednostavan način napraviti raspored za cijeli tjedan!
-
-                    ### Vježba
-                    Dodaj drugi kućanski posao, poput usisavanja ili pospremanja, i pobrini se da je i on podijeljen za cijeli tjedan.
-                    <br> **Dodatno** Program nije pošten, možeš imati baksuz i prati suđe cijeli tjedan. Kako bi program mogao učiniti poštenijim?
                 example_code: |
-                    ```
-                    dani = ponedjeljak, utorak, srijeda, četvrtak, petak, subota, nedjelja
-                    imena = mama, tata, Ema, Sofija
-                    {for} dan {in} dani
-                        {print} imena {at} {random} ' pere suđe u ' dan
-                    ```
-                answer_code: |
                     ```
                     dani = ponedjeljak, utorak, srijeda, četvrtak, petak, subota, nedjelja
                     imena = mama, tata, Ema, Sofija
@@ -4365,27 +4308,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Zadatak
-                    Kopiraj primjer koda na svoj ekran za unos klikom na žuti gumb.
-                    Neka papiga postavi drugačije pitanje. Popuni praznine u primjeru!
-                    **Dodatno** Papiga može postavljati i više pitanja. Upiši još nekoliko redaka koda ispod svog koda.
-                example_code_2: |
-                    ```
-                    {print} Ja sam papiga Hedy
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
-                answer_code: |
-                    ```
-                    {print} Ja sam papiga Hedy
-                    {ask} Koja ti je najdraža riječ?
-                    {print} {answer}
-                    {print} {answer}
-                    {ask} Može li ova papiga odgovoriti na još pitanja?
-                    {print} {answer}
-                    {print} {answer}
-                    ```
             2:
                 story_text: |
                     U prethodnoj razini napravio/la si papigu koja ponavlja za tobom. U ovoj razini papigu ćemo učiniti interaktivnom pomoću varijable i naredbe `{ask}`.
@@ -4762,6 +4684,50 @@ adventures:
         name: '{random}'
         description: Upoznavanje s naredbom {at} {random}
         default_save_name: Nasumično
+    recreate_program:
+        levels:
+            7:
+                example_code: |
+                    ```
+                    broj = 6
+                    broj = broj - 1
+                    {print} broj ' malih majmuna skače na krevetu'
+                    {print} 'Jedan je pao i udario glavu'
+                    {print} 'Mama je nazvala doktora i doktor je rekao'
+                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
+                    {sleep}
+                    broj = broj - 1
+                    {print} broj ' malih majmuna skače na krevetu'
+                    {print} 'Jedan je pao i udario glavu'
+                    {print} 'Mama je nazvala doktora i doktor je rekao'
+                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
+                    {sleep}
+                    broj = broj - 1
+                    {print} broj ' malih majmuna skače na krevetu'
+                    {print} 'Jedan je pao i udario glavu'
+                    {print} 'Mama je nazvala doktora i doktor je rekao'
+                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
+                    {sleep}
+                    broj = broj - 1
+                    {print} broj ' malih majmuna skače na krevetu'
+                    {print} 'Jedan je pao i udario glavu'
+                    {print} 'Mama je nazvala doktora i doktor je rekao'
+                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
+                    {sleep}
+                    broj = broj - 1
+                    {print} broj ' malih majmuna skače na krevetu'
+                    {print} 'Jedan je pao i udario glavu'
+                    {print} 'Mama je nazvala doktora i doktor je rekao'
+                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
+                    {sleep}
+                    broj = broj - 1
+                    {print} broj ' malih majmuna skače na krevetu'
+                    {print} 'Jedan je pao i udario glavu'
+                    {print} 'Mama je nazvala doktora i doktor je rekao'
+                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
+                    {sleep}
+
+                    ```
     repeat_command:
         levels:
             8:
@@ -5129,26 +5095,7 @@ adventures:
                     {repeat} osobe {times} pice = {ask} 'Što biste željeli popiti?'
                     ```
             9:
-                story_text: |
-                    U ovoj razini svoj virtualni restoran možeš učiniti složenijim ponavljanjem više redaka koda. Ovako:
-
-                    ### Vježba
-                    Ovaj kod može se proširiti s više stavki na jelovniku, na primjer nudeći pića i/ili više jela ili deserata. Dodaj barem još jednu stavku.
-                    **Dodatno** Dodaj još stavki, koliko god opcija želiš!
                 example_code: |
-                    ```
-                    #Dobrodošlica gostima u restoran:
-                    {print} 'Dobrodošli u restoran Chez Hedy!'
-                    osobe = {ask} 'Koliko nam se ljudi danas pridružuje?'
-                    {print} 'Odlično!'
-                    #Pitanje svih ljudi što žele naručiti:
-                    {repeat} osobe {times}
-                        hrana = {ask} 'Što biste željeli naručiti?'
-                        {print} hrana
-                    {print} 'Hvala na narudžbi!'
-                    {print} 'Dobar tek!'
-                    ```
-                answer_code: |
                     ```
                     {print} 'Dobrodošli u restoran Chez Hedy!'
                     osobe = {ask} 'Koliko nam se ljudi danas pridružuje?'
@@ -5341,17 +5288,7 @@ adventures:
                     {print} dakle, tvoj odabir je: {answer}
                     ```
             2:
-                story_text: |
-                    Sad kad si naučio/la koristiti naredbu `{ask}`, možeš i svoj kod za kamen, papir, škare učiniti interaktivnim!
-
-                    ### Vježba
-                    Učini kod za kamen, papir, škare interaktivnim dodavanjem naredbe `{ask}` i pitanja u svoj kod.
                 example_code: |
-                    ```
-                    izbor {is} _
-                    {print} Biram izbor
-                    ```
-                answer_code: |
                     ```
                     izbor {is} {ask} Kamen, papir ili škare?
                     {print} Biram izbor
@@ -5414,30 +5351,7 @@ adventures:
                     {if} izbor_racunala {is} izbor {print} 'neriješeno!' {else} {print} 'nije neriješeno'
                     ```
             10:
-                story_text: |
-                    Naredbom `{and}` možeš skratiti svoj kod za kamen, papir, škare! Pogledaj primjer koda.
-
-                    ### Vježba
-                    Dovrši kod tako da se uvijek odredi pobjednik. Pokreni kod nekoliko puta da provjeriš da se uvijek ispiše pobjednik.
                 example_code: |
-                    ```
-                    #Računalo i igrač biraju kamen, papir ili škare:
-                    opcije = kamen, papir, škare
-                    tvoj_izbor = {ask} 'Što biraš?'
-                    izbor_racunala = opcije {at} {random}
-                    #Ispis odabranih opcija:
-                    {print} 'Ti biraš ' tvoj_izbor
-                    {print} 'Računalo bira ' izbor_racunala
-                    #Ispis tko je pobjednik:
-                    {if} izbor_racunala {is} tvoj_izbor
-                        {print} 'Neriješeno'
-                    {elif} izbor_racunala {is} kamen {and} tvoj_izbor {is} papir
-                        {print} 'Pobjeđuješ!'
-                    {elif} izbor_racunala {is} kamen {and} tvoj_izbor {is} škare
-                        {print} 'Računalo pobjeđuje!'
-                    _
-                    ```
-                answer_code: |
                     ```
                     opcije = kamen, papir, škare
                     tvoj_izbor = {ask} 'Što biraš?'
@@ -5626,60 +5540,6 @@ adventures:
                     kitica = kitica - 1
                     {print} kitica ' boca piva na zidu'
                     {sleep}
-                    ```
-                story_text_2: |
-                    Ova dječja pjesma broji unatrag od 5 malih majmuna do 1 majmuna.
-                    Ako kopiraš retke 2 - 7 i zalijepiš ih ispod koda, možeš otpjevati cijelu pjesmu!
-                example_code_2: |
-                    ```
-                    broj = 6
-                    broj = broj - 1
-                    {print} broj ' malih majmuna skače na krevetu'
-                    {print} 'Jedan je pao i udario glavu'
-                    {print} 'Mama je nazvala doktora i doktor je rekao'
-                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
-                    {sleep}
-                    ```
-                answer_code: |
-                    ```
-                    broj = 6
-                    broj = broj - 1
-                    {print} broj ' malih majmuna skače na krevetu'
-                    {print} 'Jedan je pao i udario glavu'
-                    {print} 'Mama je nazvala doktora i doktor je rekao'
-                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
-                    {sleep}
-                    broj = broj - 1
-                    {print} broj ' malih majmuna skače na krevetu'
-                    {print} 'Jedan je pao i udario glavu'
-                    {print} 'Mama je nazvala doktora i doktor je rekao'
-                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
-                    {sleep}
-                    broj = broj - 1
-                    {print} broj ' malih majmuna skače na krevetu'
-                    {print} 'Jedan je pao i udario glavu'
-                    {print} 'Mama je nazvala doktora i doktor je rekao'
-                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
-                    {sleep}
-                    broj = broj - 1
-                    {print} broj ' malih majmuna skače na krevetu'
-                    {print} 'Jedan je pao i udario glavu'
-                    {print} 'Mama je nazvala doktora i doktor je rekao'
-                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
-                    {sleep}
-                    broj = broj - 1
-                    {print} broj ' malih majmuna skače na krevetu'
-                    {print} 'Jedan je pao i udario glavu'
-                    {print} 'Mama je nazvala doktora i doktor je rekao'
-                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
-                    {sleep}
-                    broj = broj - 1
-                    {print} broj ' malih majmuna skače na krevetu'
-                    {print} 'Jedan je pao i udario glavu'
-                    {print} 'Mama je nazvala doktora i doktor je rekao'
-                    {print} 'NEMA VIŠE MAJMUNA KOJI SKAČU NA KREVETU!'
-                    {sleep}
-
                     ```
             8:
                 story_text: |

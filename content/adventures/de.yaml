@@ -83,27 +83,6 @@ adventures:
                     rauswerfen {is} {ask} Welchen Gegenstand soll er rauswerfen?
                     {remove} rauswerfen {from} Rucksack
                     ```
-            4:
-                story_text: |
-                    ### Übung 1
-                    Kopiere den Beispielcode und vervollständige ihn, indem du Anführungszeichen in die Lücken in Zeile 1 und 2 einsetzt.
-                    Die Lücken in Zeile 3 und 4 sollen nicht durch Anführungszeichen ersetzt werden, sondern mit einem `{sleep}` und mit einem `{clear}` Befehl. Kannst du es zum Laufen bekommen?
-
-                    ### Übung 2
-                    Gehe zurück zum vorherigen Level und kopiere deinen Geschichte-Code. Bringe den Code in diesem Level zum Laufen, indem du Anführungszeichen an den richtigen Stellen einfügst.
-                    Beachte: Die Variablen in deiner eigenen Geschichte sollten außerhalb der Anführungszeichen stehen. So wie in der zweiten Zeile des Beispielcodes. In dieser Zeile wird der Variablenname außerhalb der Anführungszeichen gesetzt.
-                example_code: |
-                    ```
-                    Name {is} {ask} _ Was ist dein Name? _
-                    {print} _ Der Name der Hauptfigur lautet _ Name
-                    _
-                    _
-                    {print} Name _ läuft nun in den Wald hinein _
-                    {print} Name _ fürchtet sich ein wenig _
-                    Tiere {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Da hört er plötzlich ein _ Tiere {at} {random}
-                    {print} Name _ erschrickt. Es spukt in diesem Wald _
-                    ```
             5:
                 story_text: |
                     In diesem Level programmierst Du unterschiedliche Enden, was Deine Geschichte noch spannender werden lässt.
@@ -130,13 +109,6 @@ adventures:
                     {else} {print} 'Das Monster frisst ' name '.'
                     ```
             8:
-                story_text: |
-                    In einer Geschichte kommt es manchmal vor, dass jemand ein Wort mehrmals hintereinander sagt. So zum Beispiel, wenn jemand um Hilfe ruft, oder etwas singt.
-                    Solche Wiederholungen kannst du mit dem Befehl `{repeat}` in diesem Level in deine Geschichte einfügen.
-
-                    ### Übung
-                    Füge Wiederholungen zu deiner eigenen Geschichte hinzu. Gehe zurück zu deinen gespeicherten Programmen, wähle dein Geschichte-Programm aus einem vorherigen Level aus und
-                    finde eine Zeile die `{print}` enthält und wiederhole sie.
                 example_code: |
                     ```
                     {print} 'Der Prinz rief immer wieder um Hilfe.'
@@ -801,27 +773,6 @@ adventures:
         default_save_name: Würfel
         description: Erstelle deinen eigenen Würfel
         levels:
-            3:
-                story_text: |
-                    In diesem Level können wir von einer Liste wählen. Damit können wir den Computer eine Seite des Würfels wählen lassen.
-                    Schaut mal in die Brettspiele in eurem Schrank zu Hause.
-                    Haben einige davon (besondere) Würfel? Die kannst du auch mit diesem Code nachbauen.
-                    Zum Beispiel den Würfel aus "Heckmeck am Bratwurmeck" mit den Zahlen 1 bis 5 und einem Regenwurm darauf.
-
-                    ![Würfel aus "Heckmeck am Bratwurmeck" mit den Zahlen 1 bis 5 und einem Regenwurm darauf](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    Würfelseiten {is} 1, 2, 3, 4, 5, Regenwurm
-                    {print} Du warfst _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Übung
-                    Die Würfel im Beispiel oben sind die Würfel für ein bestimmtes Spiel. Kannst du normale Würfel machen?
-                    Oder andere Spezialwürfel von einem anderen Spiel?
-                example_code_2: |
-                    ```
-                    Auswahlmöglichkeiten {is} _
-                    ```
             5:
                 story_text: |
                     Wir werden die `{if}` und `{else}` Befehle zu unseren Würfeln hinzufügen!
@@ -906,19 +857,6 @@ adventures:
                     Denke dann an eine Aufgabe, die erledigt werden soll, und lasse den Computer entscheiden, wer die Aufgabe erledigen muss, indem du `{at} {random}` benutzt.
 
                     **Extra** Keine Lust auf selbst abwaschen? Hacke das Spülmaschinenprogramm und entferne deinen Namen von der Liste mit dem `{remove}` `{from}` Befehl.
-            5:
-                story_text: |
-                    Mit dem Befehl `{if}` kannst Du noch etwas mehr Spaß haben, wenn Du die Auswahl auswertest. Du kannst Dein Programm auf die Auswahl, die der Computer trifft, reagieren lassen.
-                    ### Übung
-                    Kannst Du den Code so vervollständigen, dass er "So ein Pech" ausgibt, wenn Du dran bist und ansonsten "Zum Glück!"?
-                    Vergiss die Anführungszeichen nicht!
-                example_code: |
-                    ```
-                    leute {is} Mama, Papa, Emma, Sophie
-                    tellerwäscher {is} leute {at} {random}
-                    _ tellerwäscher {is} Sophie {print} _ So ein Pech. Ich muss abwaschen. _
-                    _ {print} 'Zum Glück kein Abwasch, weil ' _ ' dran ist.'
-                    ```
             7:
                 story_text: |
                     Wer ist wie oft mit dem Abwasch dran? Ist es gerecht verteilt? In diesem Level kannst Du mitzählen.
@@ -948,20 +886,6 @@ adventures:
                     ```
                     Familienmitglieder = Mama, Papa, Emma, Sophie
                     {repeat} _ _ {print} 'Abgewaschen wird von' _ _ _
-                    ```
-            11:
-                story_text: |
-                    In diesem Level kannst du einen Ablauf für die ganze Woche auf eine einfache Art und Weise erstellen!
-
-                    ### Übung
-                    Füge eine zweite Hauspflicht hinzu, wie z.B. Staubsaugen oder Aufräumen, und stelle sicher, dass sie ebenfalls für die ganze Woche aufgeteilt ist.
-                    <br> **(Extra)** Das Programm ist nicht fair, du kannst Pech haben und die ganze Woche abwaschen. Wie könntest du das Programm fairer machen?
-                example_code: |
-                    ```
-                    tage = Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag
-                    namen = Mama, Papa, Emma, Sophie
-                    {for} tag {in} tage
-                        {print} namen {at} {random} ' ist mit dem Abwasch dran am ' tag
                     ```
     for_command:
         default_save_name: für
@@ -1735,17 +1659,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Übung
-                    Kopiere den Beispiel-Code in deinen Eingabebereich, indem du den gelben Knopf drückst.
-                    Bringe den Papagei dazu, eine andere Frage zu stellen? Fülle die Lücken im Beispiel aus!
-                    **Extra** Du kannst den Papagei auch mehrere Fragen stellen lassen. Tippe noch ein paar Zeilen Code unter deinen eigenen Code.
-                example_code_2: |
-                    ```
-                    {print} Ich bin Hedy der Papagei
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
             2:
                 story_text: |
                     Lass Deinen zahmen Papageien noch etwas echter klingen!
@@ -2161,24 +2074,6 @@ adventures:
                     {print} 'Willkommen im Restaurant Chez Hedy'
                     Gäste = {ask} 'Wie viele Leute kommen heute zu uns?'
                     ```
-            9:
-                story_text: |
-                    In diesem Level kannst du dein virtuelles Restaurant ausbauen, indem du mehrere Zeilen Code wiederholst. Das geht so:
-
-                    ### Übung
-                    Dieser Code kann mit mehr Gerichten auf der Karte erweitert werden, zum Beispiel einem Getränkeangebot, und/oder mehreren Gängen oder Nachtisch. Füge mindestens ein Gericht hinzu.
-                    **(extra)** Füge so viele Gerichte hinzu wie du magst!
-                example_code: |
-                    ```
-                    {print} 'Willkommen im Restaurant Chez Hedy!'
-                    Gäste = {ask} 'Zu wie vielen kommen Sie heute zu uns?'
-                    {print} 'Großartig!'
-                    {repeat} Gäste {times}
-                        Essen = {ask} 'Was würden Sie gerne bestellen?'
-                        {print} Essen
-                    {print} 'Danke für Ihre Bestellung!'
-                    {print} 'Guten Appetit!'
-                    ```
             10:
                 story_text: "In diesem Level kannst du Verschachtelung benutzen, um dein Restaurant realistischer und spaßiger zu machen!\n\n### Übung\nDie Einrückung im Beispiel-Code wurde entfernt.\nKannst du herausfinden wie viel Einrückung jede Zeile benötigt, damit der Code ordentlich funktioniert?\nFalls der Kunde Pizza bestellt, sollte Hedy nicht fragen, welche Soße der Kunde möchte.\n\n**(extra)** Ein Restaurant lagert nicht alle möglichen Soßen. Erstelle eine Liste mit verfügbaren Soßen und gib eine Antwort bei jeder Bestellung, ob du sie auf Lager hast. <br>\n**(extra)** Pizzen haben Beläge. Frag die Kunden, was sie möchten.<br>\n**(extra)** Möchten die Kunden etwas trinken? Frag sie! <br>\n"
                 example_code: |
@@ -2304,30 +2199,6 @@ adventures:
                     ```
 
                     Ersetze die Unterstriche (_) mit dem richtigen Code, um zu sehen, ob das Spiel unentschieden ausgeht.
-            10:
-                story_text: |
-                    In diesem Level kannst du das ganze Stein-Schere-Papier-Programm programmieren, indem du `{if}` Befehle verschachtelst.
-
-                    ### Übung
-                    Kannst du den Code vervollständigen? Das Programm muss für jede Kombination sagen, wer gewonnen hat.
-
-                    **Extra** Möchtest du mehr als eine Runde spielen? Erweitere den Code, sodass du mehrere Runden spielen kannst. Du kannst sogar ein `{ask}` verwenden, um die Nutzer zu fragen, wie viele Runden sie spielen möchten.
-                example_code: |
-                    ```
-                    Auswahl = Schere, Stein, Papier
-                    deine_Wahl {is} {ask} 'Was wählst du?'
-                    {print} 'Du wählst ' deine_Wahl
-                    Computer_Wahl {is} Auswahl {at} {random}
-                    {print} 'Der Computer wählt ' Computer_Wahl
-                    {if} Computer_Wahl {is} deine_Wahl
-                        {print} 'Unentschieden'
-                    {if} Computer_Wahl {is} Stein
-                        {if} deine_Wahl {is} Papier
-                            {print} 'Du gewinnst!'
-                        {if} deine_Wahl {is} Schere
-                            {print} 'Du verlierst!'
-                    # mach den Beispiel-Code fertig
-                    ```
             11:
                 story_text: |
                     ### Übung
@@ -2368,7 +2239,7 @@ adventures:
                     Mache den Stein, Schere, Papier Code interaktiv, in dem du den `{ask}` Befehl und eine Frage zu deinem Stein, Schere, Papier Code hinzufügst.
                 example_code: |
                     ```
-                    wahl {is} _
+                    wahl {is} {ask} Stein, Schere, oder Papier?
                     {print} Ich wähle wahl
                     ```
     secret:

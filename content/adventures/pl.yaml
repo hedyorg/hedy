@@ -73,27 +73,6 @@ adventures:
                     wyrzuc {is} {ask} Który przedmiot powinien wyrzucić?
                     {remove} wyrzuc {from} plecak
                     ```
-            4:
-                story_text: |
-                    ### Ćwiczenie
-                    Skopiuj przykładowy kod i dokończ go dodając cudzysłowie w puste miejsca w liniach 1 i 2.
-                    Puste miejsca w linii 3 i 4 nie powinny być zastępowane przez cudzysłowie , tylko komendą `{sleep}` i `{clear}`. Czy dasz radę to zrobić?
-
-                    ### Ćwiczenie 2
-                    Wróć do poprzedniego poziomu i skopiuj kod z opowieści. Spraw by kod działał w tym poziomie dodając cudzysłowy w odpowiednie miejsca.
-                    Zwróć uwagę, że zmienne w twojej opowieści powinny być poza cudzysłowami. Podobnie jak w drugiej linii kodu przykładowego. W tej linii nazwa zmiennej wstawiona poza cudzysłowami.
-                example_code: |
-                    ```
-                    imię {is} {ask}_ Jakie jest twoje imię? _
-                    {print}  _ Głównym bohaterem jest _ imię
-                    _
-                    _
-                    {print} imię _ idzie na spacer do lasu _
-                    {print} imię _ nieco się boi _
-                    zwierzęta {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Słyszy dźwięk _ zwierzęcia {at} {random}
-                    {print} imię _ obawia się, że jest w nawiedzonym lesie _
-                    ```
             5:
                 story_text: |
                     W tym poziomie możesz zaprogramować różne zakończenia, które sprawią, że Twoja opowieść będzie jeszcze ciekawsza.
@@ -120,7 +99,6 @@ adventures:
                     {else} {print} 'Potwór zjada ' imię
                     ```
             8:
-                story_text: "W opowieściach, bohaterowie czasem powtarzają wybrany zwrot kilka razy. Przykładem tego jest bohater wołający o pomoc lub śpiewający piosenkę.\nMożesz stworzyć takie powtórzenia w swojej opowieści przy użyciu polecenia `{repeat}`.\n\n### Ćwiczenie\nDodaj powtórzenia do Twojej opowieści. Wróć do swoich zapisanych programów i wybierz Twój program z opowieścią z poziomu 6 i \nznajdź linię zawierającą polecenie `{print}` i powtórz ją!\n"
                 example_code: |
                     ```
                     {print} 'Książę wciąż wołał o pomoc'
@@ -425,27 +403,6 @@ adventures:
         default_save_name: Kostka do gry
         description: Stwórz własną kostkę do gry
         levels:
-            3:
-                story_text: |
-                    Na tym poziomie posiadamy możliwość wyboru z listy. Dzięki temu możemy pozwolić komputerowi wybrać jedną ze stron kostki.
-                    Zerknij na gry, które masz w swojej szafie w domu.
-                    Czy są tam gry z (specjalną) kostką? Możesz ją również skopiować przy pomocy tego kodu.
-                    Na przykład kostka do gry Gąsienice z liczbami od 1 do 5 i wężem na niej.
-
-                    ![Kostka do gry Gąsienice z liczbami od 1 do 5 i gąsienicą na niej](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    wybory {is} 1, 2, 3, 4, 5, dżdżownica
-                    {print} Wyrzucono _ {at} {random}!
-                    ```
-                story_text_2: |
-                    ### Ćwiczenie
-                    Kości w przykładzie powyżej są kośćmi do specjalnej gry. Czy możesz zrobić normalną kość do gry?
-                    Lub inne specjalne kości z innej gry?
-                example_code_2: |
-                    ```
-                    wybór {is} _
-                    ```
             5:
                 story_text: |
                     Teraz dodamy polecenia `{if}` oraz `{else}` do naszych kości!
@@ -551,19 +508,6 @@ adventures:
                     Następnie pomyśl o zadaniu do wykonania i pozwól komputerowi zdecydować, kto ma wykonać zadanie za pomocą polecenia `{at} {random}`.
 
                     **Dodatkowo** Nie masz ochoty samodzielnie zmywać naczyń? Zhakuj program, usuwając swoje imię z listy za pomocą polecenia `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Dzięki poleceniu `{if}` możesz mieć teraz trochę więcej zabawy z wyborami w twoich programach. Możesz teraz sprawić, by twój program reagował na wybory podjęte przez komputer.
-                    ### Ćwiczenie
-                    Czy potrafisz dokończyć program, tak by wyświetlał "o, nie..." gdy jest Twoja kolej, a w przeciwnym przypadku wyświetlał „tak!”?
-                    Nie zapomnij cudzysłowów!
-                example_code: |
-                    ```
-                    ludzie {is} mama, tata, Agnieszka, Zosia
-                    zmywarka {is} ludzie {at} {random}
-                    _ kto_zmywa {is} Zosia {print} _ o, nie... Moja kolej zmywania naczyń _
-                    _ {print} 'całe szczęście, że nie ma naczyń, ponieważ' _ ' już je myje '
-                    ````
             7:
                 story_text: |
                     Jak często wszyscy będą zmywać naczynia? Czy to jest sprawiedliwe? Możesz to policzyć na tym poziomie.
@@ -606,20 +550,6 @@ adventures:
                     ```
                     ludzie = mamy, taty, Emmy, Sophie
                     {repeat} _ _ {print} 'Zmywanie naczyń jest zadaniem ' _ _ _
-                    ```
-            11:
-                story_text: |
-                    Na tym poziomie w prosty sposób ułożysz plan na cały tydzień!
-
-                    ### Ćwiczenie
-                    Dodaj drugie zadanie, takie jak odkurzanie lub sprzątanie, i upewnij się, że jest ono również podzielone na cały tydzień.
-                    <br> **Dodatkowo** Program nie jest sprawiedliwy, można mieć pecha i zmywać cały tydzień. Jak uczynić program bardziej sprawiedliwym?
-                example_code: |
-                    ```
-                    dni = Poniedziałek, Wtorek, Środa, Czwartek, Piątek, Sobota, Niedziela
-                    imiona = mama, tata, Agnieszka, Zosia
-                    {for} dzień {in} dni
-                        {print} imiona {at} {random} ' myje naczynia w ' dzień
                     ```
     elif_command:
         levels:
@@ -1462,17 +1392,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Ćwiczenie
-                    Skopiuj przykładowy kod na ekran wprowadzania, klikając żółty przycisk.
-                    Spraw, aby papuga zadała inne pytanie. Uzupełnij puste miejsca w przykładzie!
-                    **Dodatkowo** Możesz także pozwolić papudze zadawać wiele pytań. Wpisz więcej wierszy kodu pod własnym kodem.
-                example_code_2: |
-                    ```
-                    {print} Jestem papuga Hedy
-                    {ask} _
-                    {echo}
-                    {echo}
             2:
                 story_text: |
                     Na poprzednim poziomie stworzyłeś papugę, która wszystko po tobie powtórzy. Na tym poziomie sprawimy, że papuga będzie interaktywna za pomocą zmiennej i polecenia `{ask}`.
@@ -1917,24 +1836,6 @@ adventures:
                     {print} 'Witamy w restauracji Chez Hedy'
                     osoby = {ask} 'Ile osób dzisiaj do nas dołącza?'
                     ```
-            9:
-                story_text: |
-                    Na tym poziomie możesz rozbudować swoją wirtualną restaurację, powtarzając wiele linii kodu. W ten sposób:
-
-                    ### Ćwiczenie
-                    Ten kod można rozszerzyć o więcej pozycji w menu, na przykład oferując napoje i/lub wiele dań, lub deserów. Dodaj jeszcze co najmniej jeden element.
-                    **Dodatkowo** Dodaj jeszcze więcej elementów, tyle opcji, ile chcesz!
-                example_code: |
-                    ```
-                    {print} 'Witamy w Restauracji Chez Hedy!'
-                    osoby = {ask} 'Ile osób dzisiaj do nas dołączy?'
-                    {print} 'Świetnie!'
-                    {repeat} osoby {times}
-                        jedzenie = {ask} 'Co chcieliby Państwo zamówić?'
-                        {print} jedzenie
-                    {print} 'Dziękuję za zamówienie!'
-                    {print} 'Smacznego!'
-                    ```
             10:
                 story_text: "Na tym poziomie możesz użyć wcięć, aby Twoja restauracja była bardziej realistyczna i zabawniejsza!\n\n### Ćwiczenie\nWcięcie zostało usunięte z przykładowego kodu.\nCzy potrafisz określić, ile wcięć potrzebuje każda linia, aby kod działał poprawnie?\nJeśli klient zamawia pizzę, Hedy nie powinna pytać, jakiego sosu chce klient.\n\n**Dodatkowo** Restauracja nie posiada wszystkich sosów. Sporządź listę dostępnych sosów i przy każdym zamówieniu napisz, czy je sprzedajesz. <br>\n**Dodatkowo** Pizze mają dodatki. Zapytaj klientów, czego chcą.<br>\n**Dodatkowo** Czy klienci chcą drinka? Zapytaj ich też! <br>\n"
                 example_code: "```\n{print} 'Witamy w Restauracji Chez Hedy!'\nosoby = {ask} 'Ile osób dzisiaj do nas dołączy?'\n{print} 'Świetnie!'\ncena = 0\n{repeat} osoby {times}\n_ jedzenie = {ask} 'Co chciałbyś zamówić?'\n_ {print} jedzenie \n_ {if} jedzenie {is} frytki\n_ cena = cena + 3\n_ sos = {ask} 'Jaki sos chciałbyś mieć do swoich frytek?'\n_ {if} sos {is} nie\n_ {print} 'bez sosu'\n _ {else}\n_ cena = cena + 1\n_ {print} 'z ' sos\n_ {if} jedzenie {is} pizza\n _ cena = cena + 4\n{print} 'To będzie ' cena ' złotych.'\n{print} 'Smacznego!'\n```\n"
@@ -2033,9 +1934,6 @@ adventures:
                     ```
 
                     Wpisz poprawny kod w pustych polach, aby sprawdzić, czy jest remis.
-            10:
-                story_text: "Z poleceniem `{and}` możesz skrócić kod gry w papier, kamień, nożyce! Sprawdź przykładowy kod.\n\n### Ćwiczenie\nDokończ kod w taki sposób aby zwycięzca został zawsze wybrany. Uruchom kod kilka razy, żeby zweryfikować czy zawsze zostanie wybrany zwycięzca.\n"
-                example_code: "```\nwybory = 'kamień', 'papier', 'nożyce'\ntwój_wybór = {ask} 'Co wybierasz?'\nwybór_komputera = wybory {at} {random}\n{print} 'Wybrałeś ' twój_wybór\n{print} 'Komputer wybrał ' wybór_komputera\n{if} wybór_komputera {is} twój_wybór\n    {print} 'Remis'\n{elif} wybór_komputera {is} 'kamień' {and} twój_wybór {is} 'papier'\n    {print} 'Wybrałeś!'\n{elif} wybór_komputera {is} 'kamień' {and} twój_wybór {is} 'nożyce'\n    {print} 'Komputer wygrał!'\n_\n```\n"
             11:
                 story_text: |
                     ### Ćwiczenia
@@ -2059,7 +1957,7 @@ adventures:
                     Uczyń grę w papier, kamień, nożyce interaktywną dodając komendę `{ask}` wraz z pytaniem.
                 example_code: |
                     ```
-                    wybór {is} _
+                    wybór {is} {ask} papier, kamień, nożyce?
                     {print} Wybieram wybór
                     ```
     secret:
@@ -2159,9 +2057,7 @@ adventures:
                     małpki = 5, 4, 3, 2, 1
                     ```
             7:
-                story_text_2: "Piosenka tego dziecka odlicza w dół od 5 małych małpek do 1 małpki.\nJeśli skopiujesz linie 2 - 7 i wkleisz je pod spodem, możesz zaśpiewać całą piosenkę!\n"
                 example_code: "```\nwiersz = 99\n{print} wiersz ' butelek piwa na ścianie'\n{print} wiersz ' butelek piwa'\n{print} 'Zdejmij jedną i podaj ją dalej'\nwiersz = wiersz - 1\n{print} wiersz ' butelek piwa na ścianie'\n{sleep}\n```\n"
-                example_code_2: "```\nliczba = 6\nliczba = liczba - 1\n{print} liczba ' małych małpek po łóżku skakało'\n{print} 'jedna spadła i mniej zostało'\n{print} 'Dzwoni mama do doktora, a pan doktor na to'\n{print} 'Żadnych więcej małpek co po łóżku skaczą!'\n{sleep}\n```\n"
             15:
                 example_code: |
                     ```

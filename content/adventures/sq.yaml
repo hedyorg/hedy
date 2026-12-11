@@ -152,12 +152,6 @@ adventures:
                     {else} {print} "Oh jo!" emri " do ta shkatërroke aeroplanin, ndihmë!"
                     ```
             8:
-                story_text: |
-                    Në tregim, dikush përmend një fjalë disa herë. Si për shembull, kur dikush thirrën për ndihmë apo këndon një këngë.
-                    Ju mund ti vendosni këto përsëritje në tregimin tuaj, në këtë nivel me komandën `{repeat}`.
-
-                    ### Sfidë
-                    A mund të bëni tregimin tuaj me përsëritje?
                 example_code: |
                     ```
                     {print} 'Princi vazhdonte të thërriste për ndihmë'
@@ -226,27 +220,7 @@ adventures:
                     ### Exercise
                     The example code shows you how to use the `{while}` loop in a story. Now **think of your own scenario** in which the player has to find something before they can continue.
             4:
-                story_text: |
-                    ### Ushtrim
-                    Kopjo kodin shembull dhe përfundoje duke shtuar thonjëza tek vendet bosh në rreshtat 1 dhe 2.
-                    Vendet bosh në rreshtat 3 dhe 4 nuk duhet te zëvendësohen me thonjëza, por nje komandë `{sleep}` dhe një komandë `{clear}`. A mund ta bësh të funksionoje?
-
-                    ### Ushtrimi 2
-                    Kthehu tek niveli i kaluar dhe kopjo kodin e tregimit tënd. Bëje kodin të funksionojë në këtë nivel duke shtuar thonjëza tek vendet e duhura.
-                    Mos harro: Ndryshoret në tregimin tend duhet të jenë jashtë thonjëzave. Njësoj si tek rreshti i dytë i kodit shembull. Në atë rresht emri i ndryshores është vendosur jashtë thonjezave.
                 example_code: |
-                    ```
-                    emri {is} {ask}_ Si e ke emrin?_
-                    {print}_ Personazhi kryesor quhet _name
-                    _
-                    _
-                    {print} name_ tani do të dalë për një shëtitje në pyll _
-                    {print} name _ ka pak frikë _
-                    kafshët {is} 🦔, 🐿, 🦉, 🦇
-                    {print}_ Ai/Ajo dëgjon zhurmën e një _ kafshët {at} {random}
-                    {print} name _ ka frikë se ky është një pyll me fantazma _
-                    ```
-                answer_code: |
                     ```
                     emri {is} {ask} 'Si quhesh ti?'
                     {print}  'Personazhi kryesor quhet' emri
@@ -330,26 +304,6 @@ adventures:
         default_save_name: Zare
         description: Bëjeni zarin tuaj
         levels:
-            3:
-                story_text: |
-                    Në këtë nivel mund të zgjedhim nga një listë. Me këtë mund ta lëmë që kompjuteri të zgjedhë një anë nga zari.
-                    Shikoni tek lojërat që keni në dollap në shtëpinë tuaj.
-                    A janë këto loja me një zar (special)? Gjithashtu mund ta kopjoni me këtë kod.
-                    Si për shembull, the dice of the game Earthworms with the numbers 1 to 5 and an earthworm on it.
-
-                    ![Kërmilli i tokës me 1 deri 5 dhe me një kërmill mbi të](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    zgjedhjet {is} 1, 2, 3, 4, 5, kërmilli
-                    {print} zgjedhjet {at} {random}
-                    ```
-                story_text_2: |
-                    Zarat në shembullin e mësipërm janë zare për një lojë specifike. Mund të bëni zare normale?
-                    Apo zare të tjerë të veçantë nga një lojë tjetër?
-                example_code_2: |
-                    ```
-                    zgjedhjet {is} _
-                    ```
             5:
                 story_text: |
                     Mund ta bëni prapë zarin në këtë nivel me komandën `{if}`.
@@ -425,13 +379,6 @@ adventures:
                     ```
                 story_text_2: |
                     A nuk doni që ti lani enët? Ndryshoni programin që të hiqni emrin tuaj nga lista me komandën `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Me komandën `{if}` ju tani mund të argëtoheni më shumë me zgjedhje në program. Ju tani mund ta keni programim që i përgjigjet zgjedhjes së bërë nga kompjuteri.
-
-                    A mund ta përfundoni kodin i cili printon 'shumë keq' kur është radha e juaj ndërsa në të kundërt 'po!'?
-                    Mos harroni thonjëzat!
-                example_code: "```\nnjerëzit {is} nëna, babi, Erza, Sara\nlarësiEnëve {is} njerëzit {at} {random}\n{if} larësiEnëve {is} Sara {print} _ shumë keq un e kam ti lajë enët _ \n{else} {print} 'fatmirësisht nuk ka enë sepse ' _ ' është veçse duke i larë'\n```\n"
             7:
                 story_text: |
                     Sa shpesh duhet që secili ti lajë enët? A është e drejtë? Mund të numëroni në këtë nivel.
@@ -459,16 +406,6 @@ adventures:
                     ```
                     njerëzit = nëna, babi, Erza, Sara
                     {repeat} _ _ {print} 'larësi i enëve është' _
-                    ```
-            11:
-                story_text: |
-                    Në këtë nivel, ju mund të bëni një orar më të mirë të larjes së enëve.
-                example_code: |
-                    ```
-                    ditët = E hënë, E martë, E mërkurë, E enjte, E premte, E shtunë, E diel
-                    emrat = nëna, babi, Erza, Sara
-                    _ dita _ ditët
-                        {print} emrat {at} {random} ' i lanë enët në ditën e ' dita
                     ```
     elif_command:
         levels: {}
@@ -815,8 +752,6 @@ adventures:
         description: Krijo papagallin tënd online që do të ju kopjojë!
         levels:
             1:
-                story_text: |
-                    Krijo papagallin tuaj online që do të ju kopjojë!
                 example_code: |
                     ```
                     {print} Jam Hedy papagalli
@@ -824,14 +759,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    A mund ta bëni papagallin të bëjë një pyetje tjetër? Plotësoni vendet bosh në shembull!
-                example_code_2: |
-                    ```
-                    {print} Jam Hedy papagalli
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
             2:
                 story_text: |
                     Krijo papagallin tuaj online që do të ju kopjojë!
@@ -845,8 +772,6 @@ adventures:
                     {sleep}
                     {print} emri
                     ```
-                story_text_2: |
-                    Ju mund të përdorni variabla për ta bërë papagallin të thotë më shumë se vetëm emrin tuaj. A mund ta plotësoni këtë kod?
             3:
                 story_text: |
                     Mëso papagallin tënd fjalë të re me komandën `{add}`.
@@ -1039,24 +964,6 @@ adventures:
                     {repeat} _ {times} ushqimi = {ask} 'Çfarë doni të hani?'
                     {print} 'Faleminderit për porosinë tuaj. Është duke u bërë!'
                     ```
-            9:
-                story_text: |
-                    Në këtë nivel mund ta bëni restorantin tuaj virtual më të përpunuar duke përsëritur disa rreshta kodi. Si kështu:
-
-                    ### Exercise
-                    This code can be expanded with more items on the menu, for example offering drinks, and/or multiple courses or desserts. Add at least one more item.
-                    **Extra** Add even more items, as many options as you like!
-                example_code: |
-                    ```
-                    {print} 'Mirë se erdhët në Restorant Hedy!'
-                    njerëzit = {ask} 'Sa njerëz do të na bashkohen sot?'
-                    {print} 'Mirë!'
-                    {repeat} njerëzit {times}
-                        ushqimi = {ask} 'Çfarë doni të porositni?'
-                        {print} ushqimi
-                    {print} 'Faleminderit për porosinë!'
-                    {print} 'Enjoy your meal!'
-                    ```
             10:
                 story_text: |
                     Në këtë nivel ju mund të përdorni komandë ndër komandë për ta bërë restorantin tuaj më realist dhe më argëtues!
@@ -1189,25 +1096,6 @@ adventures:
                     ```
 
                     Mbusheni boshllëqet {if} (nëse) është barazim.
-            10:
-                story_text: |
-                    Në këtë nivel mund ta programi gjithë lojën gur, letër, gërshërë duke përdorur komandën {if} një mbi një. A mund ta përfundoni kodin?
-                example_code: |
-                    ```
-                    zgjedhjet = gur, letër, gërshërë
-                    zgjedhja_juaj = {ask} 'Çfarë zgjidhni?'
-                    {print} 'Ju zgjodhët ' zgjedhja_juaj
-                    zgjedhja_kompjuterit = zgjedhjet {at} {random}
-                    {print} 'Kompjuteri zgjodhi ' zgjedhja_kompjuterit
-                    {if} zgjedhja_kompjuterit {is} zgjedhja_juaj
-                        {print} 'Barazim'
-                    {if} zgjedhja_kompjuterit {is} gur
-                        {if} zgjedhja_juaj {is} letër
-                            {print} 'Ju fitoni!'
-                        {if} zgjedhja_juaj {is} gërshërë
-                            {print} 'Ju humbët!'
-                    # përfundoni kodin
-                    ```
             11:
                 story_text: |
                     Ju mërzitet që të luani lojën vetë? Lëreni Hedy të luajë për ju!

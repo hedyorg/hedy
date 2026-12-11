@@ -68,9 +68,6 @@ adventures:
                     {if} vege {is} jó {print} nev ' előveszi a kardot és a szörny gyorsan elszalad' {else} {print} 'A szörny megeszi ' nev '-t'
                     ```
             8:
-                story_text: |
-                    A történetben valaki bizonyos szavakat többször is elmond. Például, ha valaki segítséget kér vagy elénekel egy dalt.
-                    Az ilyen ismétlést beírhatod a 6. szintbe tartozó történetbe a 'repeat' paranccsal.
                 example_code: |
                     ```
                     {print} 'A herceg folyamatosan segítséget kért'
@@ -140,25 +137,6 @@ adventures:
         default_save_name: Kocka
         description: Készítsd el a saját kockádat
         levels:
-            3:
-                story_text: |
-                    A 2. szinten választhatunk egy listából. Ezzel hagyhatjuk, hogy a számítógép válassza ki
-                    a kocka egyik oldalát.
-                    Vess egy pillantást azokra a játékokra, amelyek otthon vannak a szekrényedben.
-                    Vannak (speciális) kockával játszott játékok? Ezzel a kóddal másolhatod is.
-                    Például a Giliszta játék kockája a 1–5-ig számokkal és egy gilisztával.
-                    ! [Giliszta játék kockája a 1–5-ig számokkal és egy gilisztával]
-                    Véletlenül megpróbáltál olyan mondatot megfogalmazni, amely tartalmazza a
-                    dobásokat?
-                    Például. `{print} Választottam a dobasok közül`. Próbáld ki, ha még nem tetted meg.
-                    Például. `{print} Választottam a dobasok közül`. Próbáld ki, ha még nem tetted meg.
-                    Ez nem működik megfelelően! Aztán megkapod: Az [1, 2, 3, 4, 5, földigiliszta] közül
-                    választottam. Ezt meg tudod majd oldani a 3. szinten.
-                example_code: |-
-                    ```
-                    dobasok {is} 1, 2, 3, 4, 5, giliszta
-                    {print} dobasok {at} {random}
-                    ```
             5:
                 story_text: |
                     Ismét készíthetsz egy kockát a 4. szinten az `if` használatával.
@@ -239,20 +217,6 @@ adventures:
                     ```
                     emberek {is} anya, apa, Edit, Gizi
                     {print} emberek {at} {random}
-                    ```
-            5:
-                story_text: |
-                    Az `if` segítségével most szórakoztatóbbá teheted a választást a programban.
-                    Megkérheted a programot, hogy válaszoljon a számítógép választására.
-                    Befejezheted a kódot úgy, hogy „túl rosszul” írja ki, amikor rajtad a sor, és egyébként
-                    „igen!”?
-                    Ne felejtsd el az idézeteket!
-                example_code: |
-                    ```
-                    emberek {is} anya, apa, Edit, Gizi
-                    mosogato {is} emberek {at} {random}
-                    {if} mosogato {is} Gizi {print} _ sajnos mosogatnom kell _ {else} {print} 'szerencsére nem én,
-                    mert' _ 'már mosogat'
                     ```
             7:
                 story_text: |-

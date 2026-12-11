@@ -74,27 +74,6 @@ adventures:
                     tirar {is} {ask} Quin element hauria de tirar?
                     {remove} tirar {from} bossa
                     ```
-            4:
-                story_text: |
-                    ### Exercici
-                    Copia el codi d'exemple i acaba'l afegint cometes als espais en blanc de les línies 1 i 2.
-                    Els espais buits de la línia 3 i 4 no s'han de substituir per cometes, sinó per una comanda `{sleep}` i una comanda `{clear}`. Pots fer-ho funcionar?
-
-                    ### Exercici 2
-                    Torna als nivells anteriors i copia el teu codi de la història. Fes funcionar el codi en aquest nivell afegint cometes als llocs adequats.
-                    Recorda: Les variables de la teva pròpia història han d'estar fora de les cometes. Igual que a la segona línia de l'exemple de codi. En aquesta línia, la variable nom es col·loca fora de les cometes.
-                example_code: |
-                    ```
-                    nom {is} {ask} _ Com et dius? _
-                    {print}  _ El protagonista es diu _ nom
-                    _
-                    _
-                    {print} nom _ ha anat a fer una volta pel bosc _
-                    {print} nom _ està una mica espantat _
-                    animals {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Sent el so d'un _ animals {at} {random}
-                    {print} nom _ s'adona que potser està en bosc encantat _
-                    ```
             5:
                 story_text: |
                     En aquest nivell, pots programar diferents finals, cosa que farà que la teva història sigui encara més divertida.
@@ -124,13 +103,6 @@ adventures:
                 story_text: "Ara que pots utilitzar `{elif}` podràs crear una història encara més interactiva! Podràs crear diversos personatges, per exemple, que tinguin tots trets diferents.  \nSi vols podràs fer que el teu jugador triï per quin camí anar, quina porta vol obrir o quina poció màgica vol beure...\n\n### Exercici\nCrea la teva pròpia història amb 3 o més opcions utilitzant el {elif}."
                 example_code: "```\npersonatge {is} {ask} \"Qui t’ajudarà en la teva missió?\"\n{if} personatge {is} \"Dàlia\"\n{print} \"Has triat la Dàlia! És la més intel·ligent de totes!\"\n{elif} personatge {is} \"Jaume\"\n{print} \"Has triat en Jaume! És el més fort de tots!\"\n{elif} personatge {is} \"Francesc\"\n{print} \"Has triat en Francesc! És el més ràpid de tots!\"\n```\n"
             8:
-                story_text: |
-                    En una història, sovint es repeteixen paraules diverses vegades. Per exemple, quan algú demana ajuda o canta una cançó.
-                    En aquest nivell, pots crear aquestes repeticions amb `{repeat}`.
-
-                    ### Exercici
-                    Afegeix una repetició a la vostra pròpia història. Torna als teus programes desats, tria el teu programa d'història del nivell anterior i
-                    quan trobis una línia que contingui `{print}` i repeteix-la!
                 example_code: |
                     ```
                     {print} "El príncep no parava de demanar ajuda"
@@ -708,24 +680,6 @@ adventures:
         default_save_name: Dau
         description: Fes el teu dau
         levels:
-            3:
-                story_text: |
-                    En aquest nivell podem escollir des d'una llista. D'aquesta manera podem fer que l'ordinador tiri un dau.
-                    Busca i dona una ullada als jocs que tens a l'armari a casa.
-                    Tens jocs amb un algun dau normal? (o algun amb un dau especial?) Pots recrear-los amb el següent programa.
-                    Per exemple, el dau del joc del Pikomino té els números de l'1 al 5 i en lloc del 6 un cuc de terra dibuixat.
-
-                    ![Dau del Pikomino amb cares de l'1 al 5 més un cuc](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    opcions {is} 1, 2, 3, 4, 5, cuc
-                    {print} opcions {at} {random} !
-                    ```
-                story_text_2: "### Exercici\nEls daus de l'exemple anterior són per a un joc específic. Pots fer daus normals?\nO altres daus especials d'un joc diferent?\n"
-                example_code_2: |
-                    ```
-                    opcions {is} _
-                    ```
             5:
                 story_text: |
                     Afegirem les comandes `{if}` i `{else}` als nostres daus!
@@ -803,9 +757,6 @@ adventures:
                     {print} gent {at} {random} li toca rentar plats
                     ```
                 story_text_2: "### Exercici\nCrea la teva pròpia versió del programa del rentaplats. Primer, fes una llista amb els membres de la teva família.\nDesprés, pensa en una tasca que cal fer i deixa que l'ordinador decideixi qui ha de fer la tasca amb la comanda `{at} {random}`.\n\n**Extra** No tens ganes que et toqui a tu? Hackeja el programa eliminant el teu nom de la llista amb la comanda `{remove}` `{from}`.\n"
-            5:
-                story_text: "Amb la comanda `{if}` ara pots divertir-te més amb les eleccions al programa. Pots fer que el teu programa respongui a l'elecció que ha fet l'ordinador.\n### Exercici\nPots completar el codi perquè imprimeixi 'mala sort' quan sigui el teu torn i, altrament, 'sí!'?  \nNo oblidis les cometes!\n"
-                example_code: "```\ngent {is} mama, papa, Emma, Sofia\nnetejador {is} gent {at} {random}\n_ netejador {is} Sofia {print} _ Pffff... em toca rentar plats _\n_ {print} \"per sort no hi ha plats perquè \" _ \" ja els està rentant\"\n```\n"
             7:
                 story_text: "Quantes vegades rentarà els plats cadascú? És just? Pots comptar-ho en aquest nivell.\n"
                 example_code: |
@@ -847,14 +798,6 @@ adventures:
                     gent = mama, papa, Emma, Sofia
                     {repeat} _ _ {print} "Li toca rentar plats a " _ _ _
                     ```
-            11:
-                story_text: |
-                    En aquest nivell pots fer un horari per a tota la setmana d'una manera fàcil!
-
-                    ### Exercici
-                    Afegeix-hi una segona tasca, com passar l'aspiradora o endreçar, i assegura't que també estigui dividida durant tota la setmana.
-                    <br> **Extra** El programa no és just, pots tenir mala sort i haver de rentar durnat tota la setmana. Com pots fer el programa més just?
-                example_code: "```\ndies = dilluns, dimarts, dimecres, dijous, divendres, dissabte, diumenge\nnoms = mare, pare, Emma, Sofia\n{for} dia {in} dies\n    {print} noms {at} {random} \" renta plats el \" dia\n```\n"
     for_command:
         name: '{for}'
         default_save_name: per
@@ -1130,8 +1073,6 @@ adventures:
             1:
                 story_text: "Crea el teu propi lloro-robot que repeteixi tot el que dius!\n"
                 example_code: "```\n{print} Sóc Hedy el lloro-robot\n{ask} Com et dius?\n{print} {answer}\n{print} {answer}\n```\n"
-                story_text_2: "### Exercici\nCopia el codi d'exemple al bloc de codi fent clic al botó groc.\nDesprés omple els buits fent que el lloro-robot faci una pregunta diferent.\n**Extra** El lloro pot fer múltiples preguntes. Afegeix línies de codi extra a sota.\n"
-                example_code_2: "```\n{print} Sóc Hedy el lloro-robot\n{ask} _\n{print} {answer}\n{print} {answer}\n"
             2:
                 story_text: |
                     En el nivell anterior has fet un lloro-robot que repetia el que li deies. En aquest nivell farem que el lloro sigui interactiu utilitzant una variable i la comanda `{ask}` .
@@ -1226,8 +1167,6 @@ adventures:
             7:
                 story_text: "Les cançons sovint contenen molta repetició. A vegades, la repetició també es basa a comptar.  \nPer exemple, en la cançó \"Ampolles a dalt de la paret\". Pots programar aquesta cançó amb una mica de matemàtiques.\n\n**Consell:** Utilitza la funció de lectura en veu alta perquè Hedy et canti la cançó!\n\n### Exercici\nAra pots repetir les línies 2 a 7 tantes vegades com vulguis copiant-les.\n"
                 example_code: "```\nampolles = 99\n{print} \"Hi ha \" ampolles \" ampolles a dalt de la paret,\"\n{print} \"Hi ha \" ampolles \" ampolles a dalt de la paret,\"\n{print} \"Però si una ampolla caigués per mala sort,\"\nampolles = ampolles - 1\n{print} \"Queden \" ampolles \" ampolles a dalt de la paret.\"\n{sleep}\n```\n"
-                story_text_2: "Aquesta cançó infantil compta enrere des de 5 pometes fins a una\nSi copies la línia 2 - 7 i l'enganxes sota el codi, pots cantar tota la cançó!\n"
-                example_code_2: "```\nnum = 6\nnum = num - 1\n{print} num \" pometes té el pomer\"\n{print} \"de \" num \" una, de \" num \" una\"\n{print} num \" pometes té el pomer\"\n{print} \"de \" num \" una en caigué. \"\n{sleep}\n```\n"
             8:
                 story_text: "Les cançons sovint contenen molta repetició. Per exemple... Baby Shark! Quan ho cantes, repeteixes tota l'estona el mateix:\n\nBaby Shark tututudutudu <br>\nBaby Shark tututudutudu <br>\nBaby Shark tututudutudu <br>\nBaby Shark\n\n### Exercici\nPots imprimir la cançó Baby Shark amb un `{repeat}`? Acaba el codi reemplaçant els buits.\n**Extra** Després de Baby Shark podràs programar altres cançons. Hi ha moltes cançons amb repetició!\nPots pensar en una altra cançó i imprimir-la?\n"
                 example_code: "```\n{repeat} _ _ {print} \"Baby Shark tututudutudu\"\n{print} \"Baby Shark\"\n```\n"
@@ -1535,9 +1474,6 @@ adventures:
             16:
                 story_text: "### Exercici\nJuga fins a guanyar l'ordinador! Però primer, acaba el codi d'exemple...\n"
                 example_code: "```\nguanyar = \"no\"\nopcions = \"pedra\", \"paper\", \"tisores\"\n{while} guanyar == \"no\"\n    teva_eleccio = {ask} \"Què esculls?\"\n    ordinador_eleccio = opcions {at} {random}\n    {print} \"Has escollit \" teva_eleccio\n    {print} \"L'Ordinador ha escollit \" ordinador_eleccio\n    {if} ordinador_eleccio == teva_eleccio\n        {print} \"Empat\"\n    {if} ordinador_eleccio == \"pedra\" {and} teva_eleccio == \"tisores\"\n        {print} \"Has perdut!\"\n    {if} ordinador_eleccio == \"pedra\" {and} teva_eleccio == \"paper\"\n        {print} \"Has gunayat!\"\n        guanyar = \"sí\"\n_\n```\n"
-            10:
-                example_code: "```\nopcions = \"pedra\", \"paper\", \"tisores\"\nteva_eleccio = {ask} \"Què vols escollir?\"\nordinador_eleccio = opcions {at} {random}\n{print} \"Has escollit \" teva_eleccio\n{print} \"L'ordinador escull \" ordinador_eleccio\n{if} ordinador_eleccio {is} teva_eleccio\n    {print} \"Empat\"\n{elif} ordinador_eleccio {is} \"pedra\" {and} teva_eleccio {is} \"paper\"\n    {print} \"Has guanyat!\"\n{elif} ordinador_eleccio {is} \"pedra\" {and} teva_eleccio {is} \"tisores\"\n    {print} \"Has perdut!\"\n_\n```\n"
-                story_text: "En aquest nivell amb la comanda `{and}`pots escurçar el codi del joc de pedra, paper, tisores!, mira l'exemple.\n\n### Exercici\nAcaba el codi de manera que sempre es mostri qui ha guanyat. Executa el teu codi diverses vegades per assegurar-te que sempre es mostra el guanyador.\n"
             11:
                 story_text: "### Exercici\nEn els nivells anteriors has fet sovint el teu propi joc de pedra, paper, tisores. Pots acabar el codi i utilitzar correctament la comanda `{for}` i fer que el joc funcioni?\n"
                 example_code: "```\nopcions = _\njugadors = _\n{for} _\n```\n"
@@ -1570,9 +1506,6 @@ adventures:
                 example_code: "```\nplats = entrant, primer plat, postres\n{for} plat {in} plats\n    {print} \"Què vol de \" plat \"?\"\n    _ \n    _\n```\n"
                 story_text_2: "### Exercici\nPer descomptat, també pots fer una comanda per a diverses persones!\nPots afegir la quantitat correcta d'indentació abans de cada línia perquè el codi funcioni correctament?\nConsell: algunes línies no necessiten cap indentació.\n"
                 example_code_2: "```\n_ plats = primer plat, segon plat, postre\n_ noms= Toni, Olga\n_ {for} nom {in} noms\n_ {for} plat {in} plats\n_ menjar = {ask} nom \", què t'agradaria menjar com a \" plat \"?\"\n_ {print} nom \" demana \" menjar \" com a \" plat\n```\n"
-            9:
-                story_text: "En aquest nivell pots fer que el teu restaurant virtual sigui més elaborat repetint diverses línies de codi. Com això:\n\n### Exercici\nAquest codi es pot ampliar amb més elements al menú, per exemple oferint begudes i/o diversos plats o postres. Afegeix almenys un element més.\n**Extra** Afegeix encara més elements, tantes opcions com vulguis!\n"
-                example_code: "```\n{print} \"Benvinguts al restaurant del xef Hedy\"\ngent = {ask} \"Quantes persones sereu a taula?\"\n{print} \"Perfecte!\"\n{repeat} gent {times}\n    menjar = {ask} \"Què voldrà menjar?\"\n    {print} menjar\n{print} \"Moltes gràcies per la comanda!\"\n{print} \"Bon profit!\"\n```\n"
             7:
                 example_code: "Pots fer un codi de restaurant senzill, com aquest:\n```\n{print} \"Benvinguts al restaurant del xef Hedy\"\n{print} \"Avui a la nostra carta tenim:\"\n{print} \"Com a plats principals tenim pizza, lasanya, or espaguetis\"\nplat = {ask} \"Què voldrà com a plat principal?\"\npreu = 0\n{if} plat {is} pizza\npreu = 10\n{if} plat {is} lassanya \npreu = 12\n{if} plat {is} espaguetis \npreu = 8\n{print} \"Has demanat \" plat\n{print} \"Costarà \" preu \" euros, si us plau\"\n{print} \"Moltes gràcies, Bon profit!\"\n```\n"
                 story_text: "En aquest nivell pots utilitzar les matemàtiques per calcular el preu total de la comanda del teu client, el que pot fer que el teu restaurant virtual sigui més realista.\nPerò també pots afegir moltes més coses al teu restaurant virtual, per exemple, més plats.\n\n### Exercici\nPots afegir moltes més coses al teu restaurant virtual. Per exemple, pots...\n- preguntar quantes persones vindran i multiplicar el preu per aquesta quantitat?\n- afegir un altre plat?\n- donar un descompte quan entren un codi de cupó (secret)?\n- afegir un menú infantil?\n- pensar en altres coses divertides per afegir?\n"

@@ -108,27 +108,7 @@ adventures:
                     {print} Ayo menuju animals {at} {random} sekarang!
                     ```
             4:
-                story_text: |
-                    ### Latihan
-                    Salin kode contoh dan selesaikan dengan menambahkan tanda kutip pada bagian kosong di baris 1 dan 2.
-                    Bagian kosong pada baris 3 dan 4 tidak boleh diganti dengan tanda kutip, melainkan dengan perintah `{sleep}` dan `{clear}`. Bisakah Anda membuatnya berhasil?
-
-                    ### Latihan 2
-                    Kembali ke level sebelumnya dan salin kode cerita Anda. Jadikan kode berfungsi pada level ini dengan menambahkan tanda kutip di tempat yang tepat.
-                    Pikiran: Variabel dalam cerita Anda sendiri harus berada di luar tanda kutip. Sama seperti baris kedua dari kode contoh. Pada baris tersebut nama variabel diletakkan di luar tanda kutip.
                 example_code: |
-                    ```
-                    name {is} {ask} _ Siapa namamu? _
-                    {print} _ Karakter utamanya bernama _ name
-                    _
-                    _
-                    {print} name _ sekarang akan berjalan di hutan _
-                    {print} name _ agak takut _
-                    animals {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Dia mendengar suara _ animals {at} {random}
-                    {print} name _ takut ini hutan berhantu _
-                    ```
-                answer_code: |
                     ```
                     name {is} {ask} 'Siapa namamu?'
                     {print} 'Karakter utamanya bernama ' name
@@ -173,23 +153,11 @@ adventures:
                     {else} {print} "Waduh! " name " sedang menghancurkan pesawat, tolong!"
                     ```
             8:
-                story_text: |
-                    Dalam sebuah cerita, seseorang mengucapkan kata-kata beberapa kali. Misalnya saja ketika seseorang meminta bantuan atau menyanyikan sebuah lagu.
-                    Anda dapat memasukkan pengulangan seperti itu ke dalam cerita Anda, di level ini dengan `{repeat}`.
-
-                    ### Latihan
-                    Tambahkan pengulangan pada cerita Anda sendiri. Kembali ke program simpanan Anda, pilih program cerita Anda dari level sebelumnya dan
-                    temukan baris yang berisi `{print}` dan ulangi!
                 example_code: |
                     ```
                     {print} 'Pangeran terus memanggil minta tolong'
                     {repeat} 5 {times} {print} 'Tolong!'
                     {print} 'Kenapa tidak ada yang menolongku?'
-                    ```
-                answer_code: |
-                    ```
-                    {print} 'Semua anak ingin pergi ke kebun binatang dan terus berseru!'
-                    {repeat} 3 {times} {print} "Ayo ke kebun binatang!"
                     ```
             9:
                 example_code: |
@@ -1514,30 +1482,7 @@ adventures:
         description: Membuat dadu kamu sendiri
         levels:
             3:
-                story_text: |-
-                    Pada level 2 kamu dapat memilih dari dalam list. Dengan itu, kamu dapat meminta komputer untuk memilih salah satu sisi dari dadu.
-
-                    Lihatlah permainan yang kamu punya di rumah.
-
-                    Apakah ada permainan yang menggunakan dadu khusus? Kamu juga bisa mengimplementasikannya dalam kode ini.
-
-                    Sebagai contoh, dadu permainan Earthworms memiliki angka 1 hingga 5 dan satu sisi bergambar cacing tanah.
-
-                    ![Dadu earthworms dengan angka 1 sampai 5 dan sebuah cacing tanah](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    pilihan {is} 1, 2, 3, 4, 5, cacing
-                    {print} pilihan {at} {random}
-                    ```
-                story_text_2: |
-                    ### Latihan
-                    Dadu pada contoh di atas adalah dadu untuk permainan tertentu. Bisakah kamu membuat dadu biasa?
-                    Atau dadu khusus lain dari permainan berbeda?
-                example_code_2: |
-                    ```
-                    choices {is} _
-                    ```
-                answer_code: |
                     ```
                     choices {is} 1, 2, 3, 4, 5, 6
                     {print} Kamu melempar... choices {at} {random}
@@ -1766,15 +1711,7 @@ adventures:
                     {print} people {at} {random} harus mencuci piring
                     ```
             5:
-                story_text: "Dengan `{if}` sekarang kamu bisa lebih seru dengan pilihan di program. Kamu bisa membuat programmu merespons pilihan yang dibuat komputer.\n### Latihan\nBisakah kamu menyelesaikan kode agar mencetak 'sayang sekali' saat giliranmu dan jika tidak 'ya!'?\nJangan lupa tanda kutip!\n"
                 example_code: |
-                    ```
-                    people {is} mom, dad, Emma, Sophie
-                    dishwasher {is} people {at} {random}
-                    _ dishwasher {is} Sophie {print} _ sayang sekali aku harus mencuci piring _
-                    _ {print} 'syukurlah tidak cuci piring karena ' _ ' sudah mencuci'
-                    ```
-                answer_code: |
                     ```
                     people {is} mom, dad, Emma, Sophie
                     dishwasher {is} people {at} {random}
@@ -1859,31 +1796,6 @@ adventures:
                     #Tambahan
                     {repeat} 7 {times} {print} 'Mengajak anjing jalan akan dilakukan oleh ' people {at} {random}
                     {repeat} 7 {times} {print} 'Membuang sampah akan dilakukan oleh ' people {at} {random}
-                    ```
-            11:
-                story_text: |
-                    Di level ini kamu bisa membuat jadwal untuk seminggu penuh dengan cara mudah!
-
-                    ### Latihan
-                    Tambahkan tugas kedua, seperti menyedot debu atau merapikan, dan pastikan juga dibagi untuk seminggu penuh.
-                    <br> **Tambahan** Program ini tidak adil, kamu bisa tidak beruntung dan mencuci piring sepanjang minggu. Bagaimana cara membuat program ini lebih adil?
-                example_code: |
-                    ```
-                    days = Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
-                    names = mom, dad, Emma, Sophie
-                    {for} day {in} days
-                        {print} names {at} {random} ' does the dishes on ' day
-                    ```
-                answer_code: |
-                    ```
-                    days = Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
-                    names = mom, dad, Emma, Sophie
-
-                    {for} day {in} days
-                        {print} names {at} random ' does the dishes on ' day
-
-                    {for} day {in} days
-                        {print} names {at} random ' takes out the trash on ' day
                     ```
     fortune:
         name: peramal nasib
@@ -2438,28 +2350,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Latihan
-                    Salin kode contoh ke layar inputmu dengan mengklik tombol kuning.
-                    Buat burung beo menanyakan pertanyaan berbeda. Isi bagian kosong dalam contoh!
-                    **Tambahan** Kamu juga bisa membiarkan burung beo menanyakan beberapa pertanyaan. Ketik beberapa baris kode lagi di bawah kodemu sendiri.
-                example_code_2: |
-                    ```
-                    {print} Aku Hedy si burung beo
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
-                    ```
-                answer_code: |
-                    ```
-                    {print} Aku Hedy si burung beo
-                    {ask} Apa kata favoritmu?
-                    {print} {answer}
-                    {print} {answer}
-                    {ask} Bisakah burung beo ini menjawab lebih banyak pertanyaan?
-                    {print} {answer}
-                    {print} {answer}
-                    ```
             2:
                 story_text: |
                     Di level sebelumnya kamu sudah membuat burung beo yang akan mengulangimu. Di level ini kita akan membuat burung beo itu interaktif menggunakan variabel dan perintah `{ask}`.
@@ -2616,6 +2506,49 @@ adventures:
         name: celengan
         default_save_name: Celengan
         description: Hitung uang jajanmu!
+    recreate_program:
+        levels:
+            7:
+                example_code: |
+                    ```
+                    number = 6
+                    number = number - 1
+                    {print} number ' monyet kecil melompat di tempat tidur'
+                    {print} 'Satu jatuh dan membentur kepalanya'
+                    {print} 'Mama menelepon dokter dan dokter berkata'
+                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' monyet kecil melompat di tempat tidur'
+                    {print} 'Satu jatuh dan membentur kepalanya'
+                    {print} 'Mama menelepon dokter dan dokter berkata'
+                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' monyet kecil melompat di tempat tidur'
+                    {print} 'Satu jatuh dan membentur kepalanya'
+                    {print} 'Mama menelepon dokter dan dokter berkata'
+                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' monyet kecil melompat di tempat tidur'
+                    {print} 'Satu jatuh dan membentur kepalanya'
+                    {print} 'Mama menelepon dokter dan dokter berkata'
+                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' monyet kecil melompat di tempat tidur'
+                    {print} 'Satu jatuh dan membentur kepalanya'
+                    {print} 'Mama menelepon dokter dan dokter berkata'
+                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
+                    {sleep}
+                    number = number - 1
+                    {print} number ' monyet kecil melompat di tempat tidur'
+                    {print} 'Satu jatuh dan membentur kepalanya'
+                    {print} 'Mama menelepon dokter dan dokter berkata'
+                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
+                    {sleep}
+                    ```
     restaurant:
         name: restoran
         default_save_name: rumahmakan
@@ -2950,26 +2883,7 @@ adventures:
                     {print} 'Nikmati makanmu!'
                     ```
             9:
-                story_text: |
-                    Di level ini kamu bisa membuat restoran virtualmu lebih lengkap dengan mengulang beberapa baris kode. Seperti ini:
-
-                    ### Latihan
-                    Kode ini bisa diperluas dengan lebih banyak item di menu, misalnya menawarkan minuman, dan/atau beberapa hidangan atau makanan penutup. Tambahkan setidaknya satu item lagi.
-                    **Tambahan** Tambahkan bahkan lebih banyak item, sebanyak opsi yang kamu mau!
                 example_code: |
-                    ```
-                    #Menyambut pelanggan ke restoran:
-                    {print} 'Selamat datang di Restoran Chez Hedy!'
-                    people = {ask} 'Berapa orang yang akan bergabung hari ini?'
-                    {print} 'Bagus!'
-                    #Menanyakan semua orang apa yang ingin mereka pesan:
-                    {repeat} people {times}
-                        food = {ask} 'Apa yang ingin kamu pesan?'
-                        {print} food
-                    {print} 'Terima kasih sudah memesan!'
-                    {print} 'Nikmati makanmu!'
-                    ```
-                answer_code: |
                     ```
                     {print} 'Selamat datang di Restoran Chez Hedy!'
                     people = {ask} 'Berapa orang yang akan bergabung hari ini?'
@@ -3121,39 +3035,11 @@ adventures:
                     Buat kode batu, kertas, gunting interaktif dengan menambahkan perintah `{ask}` dan pertanyaan ke kode batu, kertas, guntingmu.
                 example_code: |
                     ```
-                    choice {is} _
-                    {print} Aku memilih choice
-                    ```
-                answer_code: |
-                    ```
                     choice {is} {ask} Batu, kertas, atau gunting?
                     {print} Aku memilih choice
                     ```
             10:
-                story_text: |
-                    Dengan perintah `{and}` kamu bisa mempersingkat kode batu, kertas, guntingmu! Lihat kode contoh.
-
-                    ### Latihan
-                    Selesaikan kode sehingga pemenang selalu ditentukan. Jalankan kodemu beberapa kali untuk memverifikasi selalu ada pemenang yang dicetak.
                 example_code: |
-                    ```
-                    #Komputer dan pemain memilih rock, paper, atau scissors:
-                    options = rock, paper, scissors
-                    your_choice = {ask} 'Kamu memilih apa?'
-                    computer_choice = options {at} {random}
-                    #Mencetak opsi mana yang dipilih:
-                    {print} 'Kamu memilih ' your_choice
-                    {print} 'Komputer memilih ' computer_choice
-                    #Mencetak siapa pemenangnya:
-                    {if} computer_choice {is} your_choice
-                        {print} 'Seri'
-                    {elif} computer_choice {is} rock {and} your_choice {is} paper
-                        {print} 'Kamu menang!'
-                    {elif} computer_choice {is} rock {and} your_choice {is} scissors
-                        {print} 'Komputer menang!'
-                    _
-                    ```
-                answer_code: |
                     ```
                     options = rock, paper, scissors
                     your_choice = {ask} 'Kamu memilih apa?'
@@ -3265,59 +3151,6 @@ adventures:
                     #Menyanyikan bait berikutnya
                     verse = verse - 1
                     {print} verse ' botol bir di dinding'
-                    {sleep}
-                    ```
-                story_text_2: |
-                    Lagu anak-anak ini menghitung mundur dari 5 monyet kecil ke 1 monyet.
-                    Jika kamu menyalin baris 2–7 dan menempelkannya di bawah kode, kamu bisa menyanyikan seluruh lagu!
-                example_code_2: |
-                    ```
-                    number = 6
-                    number = number - 1
-                    {print} number ' monyet kecil melompat di tempat tidur'
-                    {print} 'Satu jatuh dan membentur kepalanya'
-                    {print} 'Mama menelepon dokter dan dokter berkata'
-                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
-                    {sleep}
-                    ```
-                answer_code: |
-                    ```
-                    number = 6
-                    number = number - 1
-                    {print} number ' monyet kecil melompat di tempat tidur'
-                    {print} 'Satu jatuh dan membentur kepalanya'
-                    {print} 'Mama menelepon dokter dan dokter berkata'
-                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' monyet kecil melompat di tempat tidur'
-                    {print} 'Satu jatuh dan membentur kepalanya'
-                    {print} 'Mama menelepon dokter dan dokter berkata'
-                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' monyet kecil melompat di tempat tidur'
-                    {print} 'Satu jatuh dan membentur kepalanya'
-                    {print} 'Mama menelepon dokter dan dokter berkata'
-                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' monyet kecil melompat di tempat tidur'
-                    {print} 'Satu jatuh dan membentur kepalanya'
-                    {print} 'Mama menelepon dokter dan dokter berkata'
-                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' monyet kecil melompat di tempat tidur'
-                    {print} 'Satu jatuh dan membentur kepalanya'
-                    {print} 'Mama menelepon dokter dan dokter berkata'
-                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
-                    {sleep}
-                    number = number - 1
-                    {print} number ' monyet kecil melompat di tempat tidur'
-                    {print} 'Satu jatuh dan membentur kepalanya'
-                    {print} 'Mama menelepon dokter dan dokter berkata'
-                    {print} 'TIDAK LAGI MONYET MELOMPAT DI TEMPAT TIDUR!'
                     {sleep}
                     ```
             8:

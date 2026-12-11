@@ -117,27 +117,6 @@ adventures:
                     {remove} sevilmeyen_hayvan {from} hayvanlar
                     {print} Şimdi de hayvanlar {at} {random} bölümüne gidelim!
                     ```
-            4:
-                story_text: |
-                    ### Alıştırma
-                    Örnek kodu kopyalayın ve 1. ve 2. satırlardaki boşluklara tırnak işareti ekleyerek tamamlayın.
-                    Satır 3 ve 4'teki boşluklar tırnak işaretleriyle değil, bir `{sleep}` ve bir `{clear}` komutuyla değiştirilmelidir. Bunu çalıştırabilir misin?
-
-                    ### Alıştırma 2
-                    Önceki seviyeye geri dönün ve hikaye kodunuzu kopyalayın. Doğru noktalara tırnak işaretleri ekleyerek kodun bu seviyede çalışmasını sağlayın.
-                    Aklınızda bulunsun: Hikayenizdeki değişkenler tırnak işaretlerinin dışında olmalıdır; tıpkı örnek kodun ikinci satırında olduğu gibi. Bu satırda değişken adı tırnak işaretlerinin dışına yerleştirilmiştir.
-                example_code: |
-                    ```
-                    isim {is} {ask} _ Adın nedir? _
-                    {print}  _ Ana karakterin adı _ isim
-                    _
-                    _
-                    {print} isim _ şimdi ormanda yürüyecek _
-                    {print} isim _ biraz korkuyor _
-                    hayvanlar {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Şunun sesini duyuyor _ hayvanlar {at} {random}
-                    {print} isim _ buranın perili bir orman olmasından korkuyor _
-                    ```
             5:
                 story_text: |
                     Bu seviyede, hikayenizi daha da eğlenceli hale getirecek farklı sonlar programlayabilirsiniz.
@@ -164,13 +143,6 @@ adventures:
                     {else} {print} isim ' canavar tarafından yendi'
                     ```
             8:
-                story_text: |
-                    Bir hikayede, birileri kelimeleri birkaç kez söyler. Örneğin, birisi yardım istediğinde veya şarkı söylediğinde.
-                    Bu seviyede, bu tür tekrarları hikayenize `{repeat}` ile koyabilirsiniz.
-
-                    ### Alıştırma
-                    Kendi hikayenize tekrarlama ekleyin. Kayıtlı programlarınıza geri dönün, önceki seviyedeki hikaye programınızı seçin ve
-                    `{print}` içeren bir satır seçip onu tekrarlayın!
                 example_code: |
                     ```
                     {print} 'Prens sürekli yardım istiyordu.'
@@ -595,27 +567,7 @@ adventures:
         description: Kendi zarınızı yapın
         levels:
             3:
-                story_text: |
-                    Bu seviyede bir listeden seçim yapabiliriz. Böylece zarın bir yüzünü bilgisayara seçtirebiliriz.
-                    Evdeki dolabında duran oyunlara bir göz at.
-                    (Özel) bir zarı olan oyunlar var mı? Onu da bu kodla kopyalayabilirsin.
-                    Örneğin, üzerinde 1'den 5'e kadar sayılar ve bir solucan bulunan Solucanlar oyununun zarı.
-
-                    ![üzerinde 1'den 5'e kadar sayılar ve bir solucan olan bir solucan zarı](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    seçimler {is} 1, 2, 3, 4, 5, solucan
-                    {print} Attığın zar _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Alıştırma
-                    Yukarıdaki örnekteki zar belirli bir oyunun zarı. Normal bir zar yapabilir misin?
-                    Ya da başka bir oyunun özel zarını?
-                example_code_2: |
-                    ```
-                    seçimler {is} _
-                    ```
-                answer_code: |
                     ```
                     seçimler {is} 1, 2, 3, 4, 5, 6
                     {print} Zarı attın... seçimler {at} {random}
@@ -708,19 +660,6 @@ adventures:
                     {remove} isim {from} kişiler
                     {print} kişiler {at} {random} bulaşığı yıkayacak
                     ```
-            5:
-                story_text: |
-                    `{if}` ile artık programda seçim yaparak daha fazla eğlenebilirsiniz. Programınızın bilgisayarın yaptığı seçime yanıt vermesini sağlayabilirsiniz.
-                    ### Alıştırma
-                    Kodu, sıra size geldiğinde "çok kötü", aksi halde "evet!" yazdıracak şekilde tamamlayabilir misiniz?
-                    Tırnakları unutmayın!
-                example_code: |
-                    ```
-                    kişiler {is} anne, baba, Ali, Ayşe
-                    bulaşıkçı {is} kişiler {at} {random}
-                    _ bulaşıkçı {is} Ayşe {print} _ Bulaşıkları yıkamak zorunda olmam çok kötü. _
-                    _ {print} 'Neyse ki bulaşık yok çünkü ' _ ' zaten yıkıyor'
-                    ```
             7:
                 story_text: |
                     Herkes bulaşıkları ne sıklıkla yıkayacak? Bu adil mi? Bunu bu seviyede sayabilirsiniz.
@@ -750,20 +689,6 @@ adventures:
                     ```
                     kişiler = anne, baba, Ali, Ayşe
                     {repeat} _ _ {print} 'Bugün bulaşıkçımız ' _ _ _
-                    ```
-            11:
-                story_text: |
-                    Bu seviyede, kolay bir şekilde tüm hafta için bir program yapabilirsiniz!
-
-                    ### Alıştırma
-                    Süpürmek veya ortalığı toplamak gibi ikinci bir angarya iş ekleyin ve bunun da tüm haftaya bölündüğünden emin olun.
-                    <br> **Ek Görev** Program adil değil, şanssız olabilir ve tüm hafta boyunca temizlikçi olabilirsiniz. Programı nasıl daha adil hale getirebilirsiniz?
-                example_code: |
-                    ```
-                    günler = Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar
-                    isimler = anne, baba, Ali, Ayşe
-                    {for} gün {in} günler
-                        {print} isimler {at} {random} ' bulaşıkları ' gün ' günü yıkayacak'
                     ```
     elif_command:
         default_save_name: değileğer
@@ -1439,33 +1364,10 @@ adventures:
         description: Sizi taklit edecek kendi çevrimiçi evcil papağanınızı yaratın!
         levels:
             1:
-                story_text: |
-                    Seni taklit edecek kendi çevrimiçi evcil papağanını yarat!
                 example_code: |
                     ```
                     {print} Ben papağan Hedy.
                     {ask} Adın ne senin?
-                    {print} {answer}
-                    {print} {answer}
-                    ```
-                story_text_2: |
-                    ### Alıştırma
-                    Sarı düğmeye basarak örnek kodu girdi ekranına kopyala.
-                    Papağanın farklı bir soru sormasını sağla. Örnekteki boşlukları doldur!
-                    **Ek Görev** Papağanın birden fazla soru sormasını da sağlayabilirsin. Kendi kodunun altına birkaç satır daha kod yaz.
-                example_code_2: |
-                    ```
-                    {print} Ben papağan Hedy.
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
-                answer_code: |
-                    ```
-                    {print} Ben papağan Hedy.
-                    {ask} En sevdiğin kelime ne?
-                    {print} {answer}
-                    {print} {answer}
-                    {ask} Bu papağan daha fazla soruyu cevaplayabilir mi?
                     {print} {answer}
                     {print} {answer}
                     ```
@@ -1962,24 +1864,6 @@ adventures:
                     {print} "Restaurant Chez Hedy'ye Hoş Geldiniz"
                     kişiler = {ask} 'Bugün bize kaç kişi katılıyor?'
                     ```
-            9:
-                story_text: |
-                    Bu seviyede, birden fazla kod satırını tekrarlayarak sanal restoranınızı daha ayrıntılı hale getirebilirsiniz. Bunun gibi:
-
-                    ### Alıştırma
-                    Bu kod, menüde daha fazla öğe eklenerek genişletilebilir, örneğin içecekler ve/veya birden fazla yemek veya tatlı sunulabilir. En az bir öğe daha ekleyin.
-                    **Ek Görev** Daha da fazla ürün ekleyin, istediğiniz kadar seçenek olsun!
-                example_code: |
-                    ```
-                    {print} "Restaurant Chez Hedy'ye hoş geldiniz!"
-                    kişiler = {ask} 'Bugün bize kaç kişi katılacak?'
-                    {print} 'Harika!'
-                    {repeat} kişiler {times}
-                        yemek = {ask} 'Ne sipariş etmek istersiniz?'
-                        {print} yemek
-                    {print} 'Siparişiniz için teşekkür ederiz!'
-                    {print} 'Afiyet olsun!'
-                    ```
             10:
                 story_text: |
                     Bu seviyede restoranınızı daha gerçekçi ve daha eğlenceli hale getirmek için iç içe geçmeyi kullanabilirsiniz!
@@ -2131,30 +2015,6 @@ adventures:
                     ```
 
                     Beraberlik olup olmadığını görmek için boşluklara doğru kodu girin.
-            10:
-                story_text: |
-                    Bu seviyede `{if}` komutlarını iç içe geçirerek tüm taş, kağıt, makas oyununu programlayabilirsiniz.
-
-                    ### Alıştırma
-                    Kodu tamamlayabilir misiniz? Program her kombinasyon için kimin kazandığını söylemelidir.
-
-                    **Ek Görev** Birden fazla oyun mu oynamak istiyorsunuz? Birden fazla tur oynayabilmek için kodu genişletin. Kullanıcıya kaç tur oynamak istediğini sormak için bir `{ask}` bile kullanabilirsiniz.
-                example_code: |
-                    ```
-                    seçimler = taş, kağıt, makas
-                    senin_seçimin = {ask} 'Sen neyi seçiyorsun?'
-                    {print} 'Senin seçimin ' senin_seçimin
-                    bilgisayarın_seçimi = seçimler {at} {random}
-                    {print} 'Bilgisayarın seçimi ' bilgisayarın_seçimi
-                    {if} bilgisayarın_seçimi {is} senin_seçimin
-                        {print} 'Berabere'
-                    {if} bilgisayarın_seçimi {is} taş
-                        {if} senin_seçimin {is} kağıt
-                            {print} 'Sen kazandın!'
-                        {if} senin_seçimin {is} makas
-                            {print} 'Kaybettin!'
-                    # bu kodu tamamlayın
-                    ```
             11:
                 story_text: |
                     ### Alıştırma
@@ -2188,17 +2048,7 @@ adventures:
                     _
                     ```
             2:
-                story_text: |
-                    Artık `{ask}` komutunu kullanmayı öğrendiğine göre taş, kağıt, makas kodunu da etkileşimli hale getirebilirsin!
-
-                    ### Alıştırma
-                    Taş, kağıt, makas koduna `{ask}` komutuyla bir soru ekleyerek kodu etkileşimli hale getir.
                 example_code: |
-                    ```
-                    seçim {is} _
-                    {print} Benim seçimim seçim
-                    ```
-                answer_code: |
                     ```
                     seçim {is} {ask} Taş mı, kağıt mı, makas mı?
                     {print} Benim seçimim seçim
@@ -2279,19 +2129,6 @@ adventures:
                     {print} 'Bir tane indirip, kenara koyun'
                     mısra = mısra - 1
                     {print} mısra ' şişe duvarda dizili'
-                    {sleep}
-                    ```
-                story_text_2: |
-                    Bu çocuk şarkısı 5 küçük maymundan 1 maymuna doğru geri sayar.
-                    Eğer 2 - 7. satırları kopyalar ve kodun altına yapıştırırsanız, tüm şarkıyı söyleyebilirsiniz!
-                example_code_2: |
-                    ```
-                    sayı = 6
-                    sayı = sayı - 1
-                    {print} sayı ' küçük maymun yatağın üzerinde zıplıyor'
-                    {print} 'Biri düştü ve kafasını çarptı.'
-                    {print} 'Annem doktoru aradı ve doktor dedi ki'
-                    {print} 'ARTIK YATAKTA ZIPLAYAN MAYMUN OLMASIN!'
                     {sleep}
                     ```
             8:

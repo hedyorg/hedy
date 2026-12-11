@@ -74,27 +74,6 @@ adventures:
                     jeté {is} {ask} Quel objet devrions-nous jeter ?
                     {remove} jeté {from} sac_à_dos
                     ```
-            4:
-                story_text: |
-                    ### Exercice
-                    Copie l’exemple et ajoute des guillemets à la place des espaces vides aux lignes 1 et 2 pour le faire fonctionner.
-                    Les espaces vides en ligne 3 et 4 ne doivent pas être remplacés par des guillemets, mais par une commande `{sleep}` et une commande `{clear}`. Peux-tu faire marcher tout l'exemple ?
-
-                    ### Exercice 2
-                    Rends-toi au niveau précédent et copie le code de ton histoire. Fais marcher ton code à ce niveau en ajoutant des guillemets aux bons endroits.
-                    Attention : les variables de ton histoire ne doivent pas être entre guillemets, comme le montre la seconde ligne de l'exemple. Dans cette ligne, le nom de la variable n'est pas entre guillemets.
-                example_code: |
-                    ```
-                    nom {is} {ask} _ Comment t'appelles-tu ? _
-                    {print} _ Le personnage principal s'appelle _ nom
-                    _
-                    _
-                    {print} nom _ va se promener dans les bois _
-                    {print} nom _ a un peu peur _
-                    animaux {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Il entend des bruits de _ animaux {at} {random}
-                    {print} nom _ craint que la forêt ne soit hantée _
-                    ```
             5:
                 story_text: |
                     À ce niveau, différentes fins peuvent être programmées afin de rendre ton histoire encore plus amusante.
@@ -121,12 +100,6 @@ adventures:
                     {else} {print} "Le monstre mange " nom
                     ```
             8:
-                story_text: |
-                    Dans une histoire, on se répète parfois. Par exemple, quand une personne appelle à l'aide ou chante une chanson.
-                    À ce niveau, tu peux écrire ces répétitions dans ton histoire, avec `{repeat}`.
-
-                    ### Exercice
-                    Ajoute une répétition à ta propre histoire. Retourne en arrière dans tes programmes sauvegardés, choisi une histoire que tu as programmée à un niveau précédent, trouve une ligne contenant `{print}` et répète là !
                 example_code: |
                     ```
                     {print} "Le prince appelait à l'aide sans arrêt"
@@ -472,27 +445,6 @@ adventures:
         default_save_name: Dé
         description: Fais ton propre dé
         levels:
-            3:
-                story_text: |
-                    À ce niveau, nous pouvons choisir dans une liste. Avec ça, nous pouvons demander à l'ordinateur de choisir une face d'un dé.
-                    Regarde dans les jeux que tu as dans ton placard à la maison.
-                    Y a-t-il des jeux avec un dé (spécial) ? Tu peux refaire ce dé avec ce code.
-                    Par exemple, le dé du jeu Earthworms avec les chiffres de 1 à 5 et un ver de terre sur la dernière face.
-
-                    ![Die of earthworms with 1 to 5 and an earthworm on it](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    choix {is} 1, 2, 3, 4, 5, ver de terre
-                    {print} Tu as obtenu un _ {at} {random}
-                    ```
-                story_text_2: |
-                    ### Exercice
-                    Le dé de l'exemple ci-dessus est le dé d'un jeu en particulier. Peux-tu faire un dé normal ?
-                    Ou le dé spécial d'un autre jeu ?
-                example_code_2: |
-                    ```
-                    choix {is} _
-                    ```
             5:
                 story_text: |
                     Nous allons ajouter les commandes `{if}` et le `{else}` à notre dé !
@@ -573,19 +525,6 @@ adventures:
                     Ensuite, pense à une tâche qui doit être faite, et demande à l'ordinateur de décider qui doit faire la tâche avec la commande `{at} {random}`.
 
                     **Bonus** Pas envie de faire la vaisselle ? Hack le programme en retirant ton nom de la liste avec la commande `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Avec le `{if}` tu peux maintenant t'amuser à faire des choix dans ton programme. Tu peux faire que ton programme réponde au choix fait par l'ordinateur.
-                    ### Exercice
-                    Peux-tu finir le code pour qu'il affiche « pas de bol » quand c'est ton tour et sinon « yes ! » ?
-                    N'oublie pas les guillemets !
-                example_code: |
-                    ```
-                    personnes {is} maman, papa, Emma, moi
-                    laveur {is} personnes {at} {random}
-                    _ laveur {is} moi {print} _ pas de bol, je dois faire la vaisselle _
-                    _ {print} "Quelle chance, pas de vaisselle parce que " _ " est en train de la faire"
-                    ```
             7:
                 story_text: |
                     Combien de fois chaque personne va faire la vaisselle ? est-ce équitable ? Tu peux le compter à ce niveau.
@@ -615,20 +554,6 @@ adventures:
                     ```
                     personnes = maman, papa, Emma, Sophie
                     {repeat} _ _ {print} "La vaisselle sera faite par " _ _ _
-                    ```
-            11:
-                story_text: |
-                    À ce niveau, tu peux faire le programme d'une semaine entière d'une façon plus simple !
-
-                    ### Exercice
-                    Ajoute une deuxième corvée, comme passer l'aspirateur ou ranger, et assure-toi qu'elle est aussi répartie sur toute la semaine.
-                    <br>**Bonus** Le programme n'est pas équitable, tu pourrais jouer de malchance et faire la vaisselle toute la semaine. Comment pourrais-tu modifier le programme pour le rendre plus juste ?
-                example_code: |
-                    ```
-                    jours = Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche
-                    noms = maman, papa, Emma, Sophie
-                    {for} jour {in} jours
-                        {print} jour ", la vaisselle sera faite par " noms {at} {random}
                     ```
     elif_command:
         levels: {}
@@ -1198,18 +1123,6 @@ adventures:
                     {print} {answer}
                     {print} {answer}
                     ```
-                story_text_2: |
-                    ### Exercice
-                    Copie l'exemple de code dans la zone de programmation en cliquant sur le bouton jaune.
-                    Fais poser au perroquet une question différente en écrivant quelque chose dans l'espace vide de l'exemple !
-
-                    **Bonus** Tu peux aussi faire poser plusieurs questions au perroquet. Écris plusieurs autres lignes de code à la suite de ce que tu as déjà écrit.
-                example_code_2: |
-                    ```
-                    {print} Je suis Hedy le perroquet
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
             2:
                 story_text: |
                     Au niveau précédent, tu as fait un perroquet qui te répétait. À ce niveau, nous allons faire un perroquet interactif, en utilisant une variable et la commande `{ask}`.
@@ -1640,24 +1553,6 @@ adventures:
                     {print} "Bienvenu au restaurant Chez Hedy"
                     personnes = {ask} "Combien de personnes vont nous rejoindre aujourd'hui ?"
                     ```
-            9:
-                story_text: |
-                    À ce niveau, tu peux rendre ton restaurant virtuel plus élaboré en répétant plusieurs lignes de code. Comme ceci :
-
-                    ### Exercice
-                    Ce code peut être complété avec d'autres éléments de menu, par exemple, proposer des boissons, et/ou plusieurs plats ou desserts. Ajoute au moins un autre élément.
-                    **Bonus** Ajoute encore plus d'éléments. Propose autant de choix que tu veux !
-                example_code: |
-                    ```
-                    {print} "Bienvenue au restaurant Chez Hedy !"
-                    personnes = {ask} "Combien de personnes doivent nous rejoindre aujourd'hui ?"
-                    {print} "Génial !"
-                    {repeat} personnes {times}
-                        plat = {ask} "Que voulez-vous commander ?"
-                        {print} plat
-                    {print} "Merci d'avoir commandé !"
-                    {print} "Bon appétit !"
-                    ```
             10:
                 story_text: |
                     À ce niveau tu peux utiliser l'imbrication pour rendre ton restaurant plus réaliste et plus amusant !
@@ -1785,30 +1680,6 @@ adventures:
                     ```
 
                     Écrit le bon code dans les espaces vides pour voir si c'est un match nul.
-            10:
-                story_text: |
-                    À ce niveau tu peux programmer le jeu pierre, papier, ciseaux dans son ensemble, en imbriquant les commandes `{if}`.
-
-                    ### Exercice
-                    Peux-tu terminer ce code ? Le programme doit dire qui gagne pour chaque combinaison.
-
-                    **Bonus** Tu veux jouer plus d'une partie ? Étant le code pour pouvoir jouer plusieurs fois. Tu peux même utiliser une commande `{ask}` pour demander aux joueurs combien de parties ils veulent jouer.
-                example_code: |
-                    ```
-                    choix = pierre, papier, ciseaux
-                    ton_choix = {ask} "Que choisis-tu ?"
-                    {print} "Tu as choisi " ton_choix
-                    choix_ordinateur = choix {at} {random}
-                    {print} "L'ordinateur a choisi " choix_ordinateur
-                    {if} choix_ordinateur {is} ton_choix
-                        {print} "Égalité"
-                    {if} choix_ordinateur {is} pierre
-                        {if} ton_choix {is} papier
-                            {print} "Tu as gagné !"
-                        {if} ton_choix {is} ciseaux
-                            {print} "Tu as perdu !"
-                    # termine ce code
-                    ```
             2:
                 story_text: |
                     Maintenant que tu as appris comment utiliser la commande `{ask}`, tu peux rendre ton code de pierre, papier, ciseaux interactif !
@@ -1817,7 +1688,7 @@ adventures:
                     Rend le code de pierre, papier, ciseaux interactif en ajoutant la commande `{ask}`et une question à ton code de pierre, papier, ciseaux.
                 example_code: |
                     ```
-                    choix {is} _
+                    choix {is} {ask} pierre, papier, ou ciseau?
                     {print} Je choisi choix
                     ```
     secret:
@@ -1880,19 +1751,6 @@ adventures:
                     {print} "Et si une bouteille verte vient à tomber"
                     verset = verset - 1
                     {print} verset " bouteilles vertes posées sur le mur"
-                    {sleep}
-                    ```
-                story_text_2: |
-                    Cette chanson enfantine décompte à partir de 5 petits singes jusqu'à 1 seul singe.
-                    Si tu recopies les lignes de 2 à 7 en dessous du code, tu peux chanter toute la chanson !
-                example_code_2: |
-                    ```
-                    nombre = 6
-                    nombre = nombre - 1
-                    {print} nombre " petits singes sautant sur le lit"
-                    {print} "Un tomba du lit et se cogna la tête"
-                    {print} "Maman appella le docteur et le docteur dit"
-                    {print} "PLUS AUCUN SINGE SAUTANT SUR LE LIT !"
                     {sleep}
                     ```
             8:

@@ -15,14 +15,10 @@ adventures:
                 example_code: "```\nživali {is} 🦔, 🐿, 🦉, 🦇\n{print} Sedaj slišijo zvok živali {at} {random}\n```\n"
                 story_text_2: "Ukaz`{add}` je lahko priročen za vašo zgodbo.\n"
                 story_text_3: "To je primer ukaza `{remove}` v vaši zgodbi\n\n### Vaja\nSvojo zgodbo iz prejšnjih stopenj kopirajte v to stopnjo.\nNa tej stopni ste se naučili 3 nove ukaze: `{at} {random}`, `{add} {to_list}` in `{remove} {from}`.\nDodajte nove vrstice kode v svojo zgodbo tako, da bodo vsi novi ukazi vsaj enkrat uporabljeni v vaši zgodbi.\n"
-            4:
-                story_text: "### Vaja\nKopirajte kodo primera in jo dokončajte tako, da dodate narekovaje na prazna mesta v vrsticah 1 in 2.\nPraznih mest v vrsticah 3 in 4 ne smete nadomestiti z narekovaji, temveč z ukazoma `{sleep}` in `{clear}`. Vam bo uspelo?\n\n### Vaja 2\nVrnite se na prejšnjo stopnjo in kopirajte kodo svoje zgodbe. Poskrbite, da bo program deloval na tej stopnji tako, da na prava mesta dodate narekovaje.\nPozor: Spremenljivke v vaši zgodbi morajo biti zunaj narekovajev. Tako kot v drugi vrstici kode iz primera. V tej vrstici je ime spremenljivke postavljeno zunaj narekovajev.\n"
-                example_code: "```\nime {is} {ask} _ Kako vam je ime? _\n{print}  _ Glavnemu junaku je ime _ name\n_\n_\n{print} ime  _ se bo sedaj sprehodil-a po gozdu _\n{print} name _ je nekoliko preplašen-a _\nživali {is} 🦔, 🐿, 🦉, 🦇\n{print} _ Sliši zvok _ živali {at} {random}\n{print} ime _ se boji tega zakletega gozda _\n```\n"
             5:
                 story_text: "Na tej stopnji lahko programirate različne konce, s katerimi bo vaša zgodba še bolj zabavna.\nV primeru si lahko ogledate, kako ustvariti 2 različna konca.\n\n#### Vaja 1\nNapišite novo kratko zgodbo z vsaj 6 vrsticami kode o temi, ki jo izberete sami.\nNimate navdiha? Izberite eno od teh tem: superjunak, dolgočasen šolski dan, samotni otok.\n\nSedaj dajte igralcem možnost, da izberejo srečen ali nesrečen konec, tako kot je prikazano v primeru.\nSprogramirajte oba konca.\n\n#### Vaja 2\nKopirajte zgodbo, ki ste jo ustvarili v svoji dogodivščini v prejšnjih stopnjah.\nPoiščite način, kako zgodbi dodati vsaj dva ukaza `{if}` in `{else}`.\nTo je lahko s srečnim ali slabim koncem, lahko pa poskusite najti tudi druge načine za vključitev ukazov.\n"
                 example_code: "```\noseba {is} {ask}  'Kdo hodi po gozdu?'\n{print} oseba ' hodi po gozdu'\n{print} oseba ' naleti na pošast'\nkonec {is} {ask} 'Želiš dober ali slab zaključek?'\n{if} konec {is} dober {print} oseba ' vzame meč in pošast hitro pobegne'\n{else} {print} 'Pošast poje ' oseba\n```\n"
             8:
-                story_text: "V zgodbi nekdo večkrat ponovi iste besede. Na primer, ko nekdo kliče na pomoč ali poje pesem.\nTakšna ponavljanja lahko vključite v svojo zgodbo, na tej stopnji z `{repeat}`.\n\n### Vaja\nV svojo zgodbo dodajte ponavljanje. Vrnite se v svoje shranjene programe, izberite program zgodbe s prejšnje stopnje,\npoiščite vrstico, ki vsebuje `{print}`, in jo ponovite!\n"
                 example_code: "```\n{print} 'Princ je ves čas klical na pomoč'\n{repeat} 5 {times} {print} 'Na pomoč!'\n{print} 'Zakaj mi nihče ne pomaga?'\n```\n"
             9:
                 story_text: "Na tej stopnji lahko v ukazih `{if}` uporabite več vrstic, in tako nadgradite svoj srečni ali žalostni konec!\n\n### Vaja 1\nPrimer kode prikazuje dva različna konca: enega, v katerem liki skočijo v časovni stroj, in drugega, v katerem ne skočijo.\nDopolnite prazna mesta z vsaj enim stavkom za vsak konec.\n**Dodatek** Zgodbo podaljšajte. Kaj se zgodi v zgodbi? Dodate lahko tudi drugo `{ask}` z različnimi možnostmi.\n\n### Vaja 2\nVrnite se k shranjenim programom in izberite program zgodbe iz 5. stopnje. Zdaj napišite dober in slab konec, vsak v dolžini vsaj treh vrstic!\n"
@@ -140,8 +136,6 @@ adventures:
             1:
                 story_text: "Ustvarite svojo spletno papigo, ki vas bo posnemala!\n"
                 example_code: "```\n{print} Jaz sem papiga Hedy\n{ask} kako je pa tebi ime?\n{print} {answer}\n{print} {answer}\n```\n"
-                story_text_2: "### Vaja\nKopirajte kodo iz primera v vnosno okno s klikom na rumeni gumb.\nPapiga naj postavi drugačno vprašanje. Izpolnite prazna mesta v primeru!\n**Dodatek** Papagaju lahko dovolite, da postavi več vprašanj. Pod svoj program vnesite še nekaj vrstic kode.\n"
-                example_code_2: "```\n{print} Jaz sem papiga Hedy\n{ask} _\n{print} {answer}\n{print} {answer}\n"
     print_command:
         default_save_name: Izpiši
         description: Uvod v ukaz izpiši
@@ -197,7 +191,7 @@ adventures:
             3:
                 example_code: "```\nmožnosti {is} kamen, papir, škarje\n{print} možnosti  _\n```\n"
             2:
-                example_code: "```\nizbira {is} _\n{print} Jaz izberem choice\n```\n"
+                example_code: "```\nizbira {is} {ask} kamen, papir, škarje \n{print} Jaz izberem choice\n```\n"
     secret:
         levels:
             10:
