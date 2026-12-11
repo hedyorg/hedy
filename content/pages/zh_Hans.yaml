@@ -730,6 +730,15 @@ teacher-guide:
                         {print}'万岁!'
                         {print}'万岁!'
         -   title: 学生们编写的程序运行时间太长
+            example:
+                error_text: 在这一关卡中,很容易编写出需要花费很长时间才能完成运行的程序.如果程序运行所花费的时间过长,它将会被停止,这是为了避免给学生的电脑造成负担.
+                error_code: |-
+                    {repeat}100{times}
+                        {print}'我可以重复它多少次?'
+                solution_text: 确保代码不会花费太多时间执行
+                solution_code: |-
+                    {repeat}20{times}
+                        {print}'这就够了'
         concepts_and_changes: |-
             在海蒂编程进阶的第一个关卡中,学生们将学习使用缩进.这使他们能够在if语句中使用多行代码或重复多行代码.学生们通常非常享受这一关卡,因为这让他们能够制作更加复杂的程序.
             另一方面,有些学生也会难以理解何时该使用缩进和如何使用.
@@ -763,6 +772,22 @@ teacher-guide:
                     动物们是狗，猫，水滴鱼
                     取动物们中的动物
                       打印'我爱'动物
+        -   title: 学生们用`{or}`编写不完整的代码行
+            example:
+                error_text: 在{or}后的条件句必须是完整的.
+                error_code: |-
+                    颜色={ask}'你喜欢什么颜色?'
+                    {if}颜色{is}蓝色{or}绿色
+                        {print}'真漂亮!'
+                solution_text: '像这样完成代码行:'
+        concepts_and_changes: |-
+            在这一关卡中我们将再次深入了解`{if}`和`{repeat}`.在先前的关卡中学生们已经学习了如何在`{repeat}`,`{if}`,`{elif}`或`{else}`后使用多行代码.
+            现在学生们还将学习*嵌套*,将一个`{if}`或`{repeat}`套进一个`{if}`或`{repeat}`中.他们还将学习两个新命令:`{and}`和`{or}`.
+            这将会为学生们写出更多功能的程序带去更大的可能性.
+
+            本关卡的新知识:
+            *嵌套`{if}`和`{repeat}`
+            *在`{if}`后使用`{and}`和`{or}`
     -   level: '11'
         sections:
         -   title: 学生忘记使用行首空格
