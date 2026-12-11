@@ -1364,33 +1364,10 @@ adventures:
         description: Sizi taklit edecek kendi çevrimiçi evcil papağanınızı yaratın!
         levels:
             1:
-                story_text: |
-                    Seni taklit edecek kendi çevrimiçi evcil papağanını yarat!
                 example_code: |
                     ```
                     {print} Ben papağan Hedy.
                     {ask} Adın ne senin?
-                    {print} {answer}
-                    {print} {answer}
-                    ```
-                story_text_2: |
-                    ### Alıştırma
-                    Sarı düğmeye basarak örnek kodu girdi ekranına kopyala.
-                    Papağanın farklı bir soru sormasını sağla. Örnekteki boşlukları doldur!
-                    **Ek Görev** Papağanın birden fazla soru sormasını da sağlayabilirsin. Kendi kodunun altına birkaç satır daha kod yaz.
-                example_code_2: |
-                    ```
-                    {print} Ben papağan Hedy.
-                    {ask} _
-                    {print} {answer}
-                    {print} {answer}
-                answer_code: |
-                    ```
-                    {print} Ben papağan Hedy.
-                    {ask} En sevdiğin kelime ne?
-                    {print} {answer}
-                    {print} {answer}
-                    {ask} Bu papağan daha fazla soruyu cevaplayabilir mi?
                     {print} {answer}
                     {print} {answer}
                     ```
@@ -2071,17 +2048,7 @@ adventures:
                     _
                     ```
             2:
-                story_text: |
-                    Artık `{ask}` komutunu kullanmayı öğrendiğine göre taş, kağıt, makas kodunu da etkileşimli hale getirebilirsin!
-
-                    ### Alıştırma
-                    Taş, kağıt, makas koduna `{ask}` komutuyla bir soru ekleyerek kodu etkileşimli hale getir.
                 example_code: |
-                    ```
-                    seçim {is} _
-                    {print} Benim seçimim seçim
-                    ```
-                answer_code: |
                     ```
                     seçim {is} {ask} Taş mı, kağıt mı, makas mı?
                     {print} Benim seçimim seçim

@@ -2883,26 +2883,7 @@ adventures:
                     {print} 'Nikmati makanmu!'
                     ```
             9:
-                story_text: |
-                    Di level ini kamu bisa membuat restoran virtualmu lebih lengkap dengan mengulang beberapa baris kode. Seperti ini:
-
-                    ### Latihan
-                    Kode ini bisa diperluas dengan lebih banyak item di menu, misalnya menawarkan minuman, dan/atau beberapa hidangan atau makanan penutup. Tambahkan setidaknya satu item lagi.
-                    **Tambahan** Tambahkan bahkan lebih banyak item, sebanyak opsi yang kamu mau!
                 example_code: |
-                    ```
-                    #Menyambut pelanggan ke restoran:
-                    {print} 'Selamat datang di Restoran Chez Hedy!'
-                    people = {ask} 'Berapa orang yang akan bergabung hari ini?'
-                    {print} 'Bagus!'
-                    #Menanyakan semua orang apa yang ingin mereka pesan:
-                    {repeat} people {times}
-                        food = {ask} 'Apa yang ingin kamu pesan?'
-                        {print} food
-                    {print} 'Terima kasih sudah memesan!'
-                    {print} 'Nikmati makanmu!'
-                    ```
-                answer_code: |
                     ```
                     {print} 'Selamat datang di Restoran Chez Hedy!'
                     people = {ask} 'Berapa orang yang akan bergabung hari ini?'
