@@ -1477,23 +1477,9 @@ adventures:
         levels:
             3:
                 story_text: |
-                    In dit level kunnen we kiezen uit een lijst. Daarmee kunnen we de computer een kant van de dobbelsteen laten kiezen.
-                    Kijk eens bij de spelletjes die je thuis in de kast hebt staan.
-                    Zitten daar spelletjes tussen met een (speciale) dobbelsteen? Die kun je ook namaken met deze code.
-                    Bijvoorbeeld de dobbelsteen van het spelletje Regenwormen met daarop de getallen 1 tot en met 5 en een regenworm.
-                    ![Dobbelsteen van regenwormen met 1 tot en met 5 en een regenworm erop](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    keuzes {is} 1, 2, 3, 4, 5, regenworm
-                    {print} Jij gooit _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Opdracht
-                    De dobbelsteen in het voorbeeld hierboven zijn voor het spelletje regenwormen. Kun jij ook normale dobbelstenen maken? Of andere speciale dobbelstenen van een ander spel?
-                example_code_2: |
-                    ```
-                    keuze {is} _
-                    ```
+                    Maak deze digitale dobeblsteen na!
+
+                    Tip: Run het programma eerst 10 keer om te zien wat er gebeurt.
                 answer_code: |
                     ```
                     keuzes {is} 1, 2, 3, 4, 5, 6

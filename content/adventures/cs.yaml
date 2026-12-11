@@ -518,16 +518,6 @@ adventures:
         default_save_name: Kostky
         description: Vytvoř vlastní kostky
         levels:
-            3:
-                story_text: "V této úrovni umíme vybírat ze seznamu. Počítač tak může vybrat jednu stěnu kostky.\nPodívej se, jaké hry máte doma ve skříni.\nJsou mezi nimi hry s obyčejnou nebo zvláštní kostkou? Pomocí tohoto kódu ji můžeš napodobit.\nTřeba kostku ze hry Heckmeck z žížalek s čísly 1 až 5 a červíkem.\n\n![Kostka ze hry Heckmeck z žížalek s čísly 1 až 5 a červíkem](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)\n"
-                example_code: "```\nmožnosti {is} 1, 2, 3, 4, 5, červík\n{print} Tvůj hod: _ {at} {random} !\n```\n"
-                story_text_2: "### Cvičení\nKostka v předchozí ukázce patří ke konkrétní hře. Dokážeš vytvořit obyčejnou kostku?\nNebo jinou zvláštní kostku z jiné hry?\n"
-                example_code_2: "```\nmožnosti {is} _\n```\n"
-                answer_code: |
-                    ```
-                    možnosti {is} 1, 2, 3, 4, 5, 6
-                    {print} Tvůj hod... možnosti {at} {random}
-                    ```
             5:
                 story_text: "Ke kostce přidáme příkazy `{if}` a `{else}`!\n\n### Cvičení\nDoplň ukázkový kód. Když padne červík, má vypsat „Můžeš přestat házet“. Při jiném výsledku má vypsat „Musíš házet znovu“.\n**Navíc** Můžeš vytvořit kostku i z úplně jiné hry. Pak si vymysli vlastní reakci, třeba „ano“ pro 6 a „škoda“ pro jiný výsledek.\n"
                 example_code: "```\nmožnosti {is} 1, 2, 3, 4, 5, červík\nhod {is} možnosti {at} {random}\n{print} 'Tvůj hod: ' hod\n_ hod {is} červík {print} 'Můžeš přestat házet.'\n_ {print} 'Musíš házet znovu!'\n```\n"

@@ -1743,27 +1743,7 @@ adventures:
         description: Vytvor si vlastné kocky
         levels:
             3:
-                story_text: |
-                    Na tejto úrovni sa dá vyberať zo zoznamu. Tak počítač vyberie jednu stranu kocky.
-                    Pozri sa na hry, ktoré máš doma v skrini.
-                    Sú tam hry s (zvláštnou) kockou? Dá sa ju týmto kódom aj skopírovať.
-                    Napríklad kocky z hry Dážďovky s číslami 1 až 5 a s dážďovkou.
-
-                    ![Kocka z hry Dážďovky s číslami 1 až 5 a s dážďovkou](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    choices {is} 1, 2, 3, 4, 5, dážďovka
-                    {print} Padlo _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Cvičenie
-                    Kocky v ukážke sú kocky do konkrétnej hry. Vieš spraviť obyčajné kocky?
-                    Alebo iné zvláštne kocky z inej hry?
-                example_code_2: |
-                    ```
-                    choices {is} _
-                    ```
-                answer_code: |
                     ```
                     choices {is} 1, 2, 3, 4, 5, 6
                     {print} Padá... choices {at} {random}

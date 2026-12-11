@@ -1732,30 +1732,15 @@ adventures:
         levels:
             3:
                 story_text: |
-                    In this level we can choose from a list. With that we can let the computer choose one side of the die.
-                    Take a look at the games you have in your closet at home.
-                    Are there games with a (special) die? You can also copy it with this code.
-                    For example, the dice of the game Earthworms with the numbers 1 to 5 and an earthworm on it.
+                    Recreate these digital dice!
 
-                    ![Die of earthworms with 1 to 5 and an earthworm on it](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
+                    Tip: Run the program 10 times to see what happens first!
                 example_code: |
                     ```
-                    choices {is} 1, 2, 3, 4, 5, earthworm
-                    {print} You threw _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Exercise
-                    The dice in the example above are dice for a specific game. Can you make normal dice?
-                    Or other special dice from a different game?
-                example_code_2: |
-                    ```
-                    choices {is} _
-                    ```
-                answer_code: |
-                    ```
                     choices {is} 1, 2, 3, 4, 5, 6
-                    {print} You throw... choices {at} {random}
+                    {print} You threw... choices {at} {random}
                     ```
+                show_output: 'True'
             5:
                 story_text: |
                     We are going to add the `{if}` and `{else}` commands to our dice!

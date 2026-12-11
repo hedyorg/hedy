@@ -594,28 +594,7 @@ adventures:
         default_save_name: Zar
         description: Kendi zarınızı yapın
         levels:
-            3:
-                story_text: |
-                    Bu seviyede bir listeden seçim yapabiliriz. Böylece zarın bir yüzünü bilgisayara seçtirebiliriz.
-                    Evdeki dolabında duran oyunlara bir göz at.
-                    (Özel) bir zarı olan oyunlar var mı? Onu da bu kodla kopyalayabilirsin.
-                    Örneğin, üzerinde 1'den 5'e kadar sayılar ve bir solucan bulunan Solucanlar oyununun zarı.
-
-                    ![üzerinde 1'den 5'e kadar sayılar ve bir solucan olan bir solucan zarı](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    seçimler {is} 1, 2, 3, 4, 5, solucan
-                    {print} Attığın zar _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Alıştırma
-                    Yukarıdaki örnekteki zar belirli bir oyunun zarı. Normal bir zar yapabilir misin?
-                    Ya da başka bir oyunun özel zarını?
-                example_code_2: |
-                    ```
-                    seçimler {is} _
-                    ```
-                answer_code: |
                     ```
                     seçimler {is} 1, 2, 3, 4, 5, 6
                     {print} Zarı attın... seçimler {at} {random}
