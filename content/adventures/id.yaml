@@ -1482,30 +1482,7 @@ adventures:
         description: Membuat dadu kamu sendiri
         levels:
             3:
-                story_text: |-
-                    Pada level 2 kamu dapat memilih dari dalam list. Dengan itu, kamu dapat meminta komputer untuk memilih salah satu sisi dari dadu.
-
-                    Lihatlah permainan yang kamu punya di rumah.
-
-                    Apakah ada permainan yang menggunakan dadu khusus? Kamu juga bisa mengimplementasikannya dalam kode ini.
-
-                    Sebagai contoh, dadu permainan Earthworms memiliki angka 1 hingga 5 dan satu sisi bergambar cacing tanah.
-
-                    ![Dadu earthworms dengan angka 1 sampai 5 dan sebuah cacing tanah](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    pilihan {is} 1, 2, 3, 4, 5, cacing
-                    {print} pilihan {at} {random}
-                    ```
-                story_text_2: |
-                    ### Latihan
-                    Dadu pada contoh di atas adalah dadu untuk permainan tertentu. Bisakah kamu membuat dadu biasa?
-                    Atau dadu khusus lain dari permainan berbeda?
-                example_code_2: |
-                    ```
-                    choices {is} _
-                    ```
-                answer_code: |
                     ```
                     choices {is} 1, 2, 3, 4, 5, 6
                     {print} Kamu melempar... choices {at} {random}
