@@ -108,27 +108,7 @@ adventures:
                     {print} 現在去看 animals {at} {random} 吧！
                     ```
             4:
-                story_text: |
-                    ### 練習
-                    複製範例程式碼，並在第 1 行和第 2 行的空格處加上引號，完成程式。
-                    第 3 行和第 4 行的空格不能換成引號，而要分別填入 `{sleep}` 和 `{clear}` 指令。你能讓程式正確執行嗎？
-
-                    ### 練習 2
-                    回到上一關，複製你寫的故事程式碼。在正確的位置加上引號，讓程式能在這一關執行。
-                    請注意：故事中的變數要放在引號外，就像範例程式碼的第 2 行；這一行把變數名稱放在引號外。
                 example_code: |
-                    ```
-                    name {is} {ask} _ 你叫什麼名字？ _
-                    {print} _ 主角叫做 _ name
-                    _
-                    _
-                    {print} name _ 現在要走進森林 _
-                    {print} name _ 有點害怕 _
-                    animals {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ 他聽到一隻 _ animals {at} {random} _ 的聲音
-                    {print} name _ 擔心這是一座鬧鬼的森林 _
-                    ```
-                answer_code: |
                     ```
                     name {is} {ask} '你叫什麼名字？'
                     {print}  '主角的名字是 ' name

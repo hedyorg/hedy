@@ -112,27 +112,7 @@ adventures:
                     {print} Vamos ver animais {at} {random} agora
                     ```
             4:
-                story_text: |
-                    ### Exercício
-                    Copie o código exemplo e o complete adicionando aspas nas lacunas das linhas 1 e 2.
-                    As lacunas das linhas 3 e 4 não devem ser preenchidas com aspas, mas sim com os comandos `{sleep}` e `{clear}`. Você consegue fazer ele funcionar?
-
-                    ### Exercício 2
-                    Volte ao nível anterior e copie o código da sua história. Faça o código funcionar nesse nível adicionando aspas nos lugares certos.
-                    Atenção: As variáveis da sua história devem ficar do lado de fora das aspas. Assim como na segunda linha do código exemplo: naquela linha, o nome da variável se encontra por fora das aspas.
                 example_code: |
-                    ```
-                    nome {is} {ask} _ Qual é o seu nome? _
-                    {print}  _ O(a) personagem principal se chama _ nome
-                    _
-                    _
-                    {print} nome _ agora está indo andar na floresta _
-                    {print} nome _ está um pouco assustado(a) _
-                    animais {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Ele(a) ouve um som de _ animais {at} {random}
-                    {print} nome _ tem medo de que esta seja uma floresta mal-assombrada _
-                    ```
-                answer_code: |
                     ```
                     nome {is} {ask} 'Qual é o seu nome?'
                     {print} 'A personagem principal é o(a)' nome

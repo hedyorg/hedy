@@ -98,9 +98,7 @@ adventures:
                     {print} Teď pojďme navštívit toto zvíře. Je to zvířata {at} {random}
                     ```
             4:
-                story_text: "### Cvičení\nZkopíruj ukázkový kód a doplň na prázdná místa v řádcích 1 a 2 uvozovky.\nPrázdná místa na řádcích 3 a 4 nenahrazuj uvozovkami, ale příkazy `{sleep}` a `{clear}`. Dokážeš program zprovoznit?\n\n### Cvičení 2\nVrať se do předchozí úrovně a zkopíruj kód svého příběhu. Přidej uvozovky na správná místa, aby kód fungoval i v této úrovni.\nPozor: Proměnné v příběhu musí zůstat mimo uvozovky, stejně jako proměnná jméno na druhém řádku ukázkového kódu.\n"
-                example_code: "```\njméno {is} {ask} _ Jak se jmenuješ? _\n{print} _ Hlavní postava se jmenuje _ jméno\n_\n_\n{print} jméno _ se teď vydává na procházku do lesa _\n{print} jméno _ má trochu strach _\nzvířata {is} 🦔, 🐿, 🦉, 🦇\n{print} _ Slyší se ozývat: _ zvířata {at} {random}\n{print} jméno _ má strach, že v tomto lese straší _\n```\n"
-                answer_code: |
+                example_code: |
                     ```
                     jméno {is} {ask} 'Jak se jmenuješ?'
                     {print}  'Hlavní postava se jmenuje ' jméno

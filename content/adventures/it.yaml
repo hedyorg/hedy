@@ -91,27 +91,7 @@ adventures:
                     {print} Ora andiamo a vedere: animali {at} {random}!
                     ```
             4:
-                story_text: |
-                    ### Esercizio
-                    Copia il codice di esempio e completalo aggiungendo virgolette sugli spazi vuoti nelle righe 1 e 2.
-                    Gli spazi nelle righe 3 e 4 non devono essere sostituiti da virgolette, ma da un comando `{sleep}` e un comando `{clear}`. Puoi farlo funzionare?
-
-                    ### Esercizio 2
-                    Torna al livello precedente e copia il codice della storia. Fai funzionare il codice in questo livello aggiungendo virgolette nei punti giusti.
-                    Attenzione: le variabili nella tua storia dovrebbero essere fuori dalle virgolette. Proprio come la seconda riga del codice di esempio. In quella riga il nome della variabile viene inserito fuori dalle virgolette.
                 example_code: |
-                    ```
-                    nome {is}{ask} _ Come ti chiami? _
-                    {print} _ Il personaggio principale si chiama _ nome
-                    _
-                    _
-                    {print} nome _ ora camminerà nel bosco _
-                    {print} nome _ è un po' spaventato _
-                    animali {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Sente il suono di _ animali {at} {random}
-                    {print} nome _ ha paura che questa sia una foresta infestata _
-                    ```
-                answer_code: |
                     ```
                     nome {is} {ask} 'Come ti chiami?'
                     {print} 'Il personaggio principale si chiama ' nome

@@ -226,27 +226,7 @@ adventures:
                     ### Exercise
                     The example code shows you how to use the `{while}` loop in a story. Now **think of your own scenario** in which the player has to find something before they can continue.
             4:
-                story_text: |
-                    ### Ushtrim
-                    Kopjo kodin shembull dhe përfundoje duke shtuar thonjëza tek vendet bosh në rreshtat 1 dhe 2.
-                    Vendet bosh në rreshtat 3 dhe 4 nuk duhet te zëvendësohen me thonjëza, por nje komandë `{sleep}` dhe një komandë `{clear}`. A mund ta bësh të funksionoje?
-
-                    ### Ushtrimi 2
-                    Kthehu tek niveli i kaluar dhe kopjo kodin e tregimit tënd. Bëje kodin të funksionojë në këtë nivel duke shtuar thonjëza tek vendet e duhura.
-                    Mos harro: Ndryshoret në tregimin tend duhet të jenë jashtë thonjëzave. Njësoj si tek rreshti i dytë i kodit shembull. Në atë rresht emri i ndryshores është vendosur jashtë thonjezave.
                 example_code: |
-                    ```
-                    emri {is} {ask}_ Si e ke emrin?_
-                    {print}_ Personazhi kryesor quhet _name
-                    _
-                    _
-                    {print} name_ tani do të dalë për një shëtitje në pyll _
-                    {print} name _ ka pak frikë _
-                    kafshët {is} 🦔, 🐿, 🦉, 🦇
-                    {print}_ Ai/Ajo dëgjon zhurmën e një _ kafshët {at} {random}
-                    {print} name _ ka frikë se ky është një pyll me fantazma _
-                    ```
-                answer_code: |
                     ```
                     emri {is} {ask} 'Si quhesh ti?'
                     {print}  'Personazhi kryesor quhet' emri

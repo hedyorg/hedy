@@ -121,34 +121,19 @@ adventures:
             4:
                 story_text: |
                     ### Exercise
-                    Copy the example code and finish it by adding quotation marks on the blanks in lines 1 and 2.
-                    The blanks in line 3 and 4 should not be replaced by quotation marks, but a `{sleep}` and a `{clear}` command. Can you make it work?
-
-                    ### Exercise 2
-                    Go back to the previous level and copy your story code. Make the code work in this level by adding quotation marks in the right spots.
-                    Mind: The variables in your own story should be outside of the quotation marks. Just like the second line of the example code. In that line the variable name is placed outside of the quotation marks.
+                    Recreate this interactive story!
+                    Remember to use the quotation marks and always run the program multiple times to see what happens.
                 example_code: |
-                    ```
-                    name {is} {ask} _ What is your name? _
-                    {print} _ The main character is called _ name
-                    _
-                    _
-                    {print} name _ is now going to walk in the woods _
-                    {print} name _ is a bit scared _
-                    animals {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ He hears the sound of a _ animals {at} {random}
-                    {print} name _ is afraid this is a haunted forest _
-                    ```
-                answer_code: |
                     ```
                     name {is} {ask} 'What is your name?'
                     {print}  'The main character is called ' name
                     {print} name  ' is now going to walk in the woods'
                     {print} name ' is a bit scared'
                     animals {is} 🦔, 🐿, 🦉, 🦇
-                    {print} 'He hears the sound of a ' animals {at} {random}
+                    {print} 'They hear the sound of a ' animals {at} {random}
                     {print} name ' is afraid this is a haunted forest'
                     ```
+                show_output: 'True'
             5:
                 story_text: |
                     In this level you can program different endings, which will make your story even more fun.

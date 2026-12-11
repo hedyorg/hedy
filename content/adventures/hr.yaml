@@ -63,9 +63,7 @@ adventures:
                     {print} Sada idemo do — zivotinje {at} {random}
                     ```
             4:
-                story_text: "### Zadatak\nKopiraj primjer koda i dovrši ga dodavanjem navodnika na prazna mjesta u recima 1 i 2.\nPrazna mjesta u recima 3 i 4 ne popunjavaju se navodnicima, nego naredbama `{sleep}` i `{clear}`. Možeš li učiniti da radi?\n\n### Zadatak 2\nVrati se na prethodnu razinu i kopiraj kod svoje priče. Učini da kod radi u ovoj razini dodavanjem navodnika na prava mjesta.\nPazi: varijable u tvojoj priči trebaju biti izvan navodnika. Baš kao u drugom retku primjera koda — u tom je retku varijabla ime smještena izvan navodnika.\n"
-                example_code: "```\nime {is} {ask} _ Kako se zoveš? _\n{print} _ Glavni lik zove se _ ime\n_\n_\n{print} ime _ sada ide u šetnju šumom _\n{print} ime _ se pomalo boji _\nzivotinje {is} 🦔, 🐿, 🦉, 🦇\n{print} _ Čuje zvuk — _ zivotinje {at} {random}\n{print} ime _ se boji da je ovo ukleta šuma _\n```\n"
-                answer_code: |
+               example_code: |
                     ```
                     ime {is} {ask} 'Kako se zoveš?'
                     {print} 'Glavni lik zove se' ime

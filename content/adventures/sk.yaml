@@ -118,27 +118,7 @@ adventures:
                     {print} Teraz poďme k animals {at} {random}!
                     ```
             4:
-                story_text: |
-                    ### Cvičenie
-                    Skopíruj ukážkový kód a dokonči ho pridaním úvodzoviek na prázdne miesta v riadkoch 1 a 2.
-                    Prázdne miesta v riadkoch 3 a 4 nemajú nahradiť úvodzovky, ale príkaz `{sleep}` a `{clear}`. Vieš to rozbehnúť?
-
-                    ### Cvičenie 2
-                    Choď späť na predchádzajúcu úroveň a skopíruj kód príbehu. Na tejto úrovni ho rozbehni tak, že na správne miesta pridáš úvodzovky.
-                    Pozor: Premenné vo vlastnom príbehu majú byť mimo úvodzoviek. Rovnako ako v druhom riadku ukážkového kódu. V tom riadku je premenná name mimo úvodzoviek.
                 example_code: |
-                    ```
-                    name {is} {ask} _ Ako sa voláš? _
-                    {print} _ Hlavná postava sa volá _ name
-                    _
-                    _
-                    {print} name _ teraz ide kráčať do lesa _
-                    {print} name _ sa trochu bojí _
-                    animals {is} 🦔, 🐿, 🦉, 🦇
-                    {print} _ Počuje zvuk _ animals {at} {random}
-                    {print} name _ sa bojí, že toto je strašidelný les _
-                    ```
-                answer_code: |
                     ```
                     name {is} {ask} 'Ako sa voláš?'
                     {print}  'Hlavná postava sa volá' name
