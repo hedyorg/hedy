@@ -103,13 +103,6 @@ adventures:
                 story_text: "Ara que pots utilitzar `{elif}` podràs crear una història encara més interactiva! Podràs crear diversos personatges, per exemple, que tinguin tots trets diferents.  \nSi vols podràs fer que el teu jugador triï per quin camí anar, quina porta vol obrir o quina poció màgica vol beure...\n\n### Exercici\nCrea la teva pròpia història amb 3 o més opcions utilitzant el {elif}."
                 example_code: "```\npersonatge {is} {ask} \"Qui t’ajudarà en la teva missió?\"\n{if} personatge {is} \"Dàlia\"\n{print} \"Has triat la Dàlia! És la més intel·ligent de totes!\"\n{elif} personatge {is} \"Jaume\"\n{print} \"Has triat en Jaume! És el més fort de tots!\"\n{elif} personatge {is} \"Francesc\"\n{print} \"Has triat en Francesc! És el més ràpid de tots!\"\n```\n"
             8:
-                story_text: |
-                    En una història, sovint es repeteixen paraules diverses vegades. Per exemple, quan algú demana ajuda o canta una cançó.
-                    En aquest nivell, pots crear aquestes repeticions amb `{repeat}`.
-
-                    ### Exercici
-                    Afegeix una repetició a la vostra pròpia història. Torna als teus programes desats, tria el teu programa d'història del nivell anterior i
-                    quan trobis una línia que contingui `{print}` i repeteix-la!
                 example_code: |
                     ```
                     {print} "El príncep no parava de demanar ajuda"
