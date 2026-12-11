@@ -823,25 +823,6 @@ adventures:
                     ```
 
                     Plenigu la ĝustan kodon en la spacoj por kontroli, ĉu la partio estas vana.
-            10:
-                story_text: |
-                    En ĉi tiu nivelo, vi povas programi la tutan ludon de roko, papero kaj tondilo ingante la {if}-komandojn. Ĉu vi povas fini la kodon?
-                example_code: |
-                    ```
-                    elektoj = roko, papero, tondilo
-                    via_elekto = {ask} 'Kion vi elektas?'
-                    {print} 'Vi elektas ' via_elekto 'n'
-                    komputila_elekto = elektoj {at} {random}
-                    {print} 'La komputilo elektas ' komputila_elekto 'n'
-                    {if} komputila_elekto {is} via_elekto
-                        {print} 'Vana partio'
-                    {if} komputila_elekto {is} roko
-                        {if} via_elekto {is} papero
-                            {print} 'Vi gajnas!'
-                        {if} via_elekto {is} tondilo
-                            {print} 'Vi malgajnas!'
-                    # finu ĉi tiun kodon
-                    ```
             11:
                 story_text: |
                     Ĉu vi estas tro maldiligenta por ludi la ludon mem? Lasu Hedy ludi ĝin por vi!

@@ -5327,30 +5327,7 @@ adventures:
                     {if} izbor_racunala {is} izbor {print} 'neriješeno!' {else} {print} 'nije neriješeno'
                     ```
             10:
-                story_text: |
-                    Naredbom `{and}` možeš skratiti svoj kod za kamen, papir, škare! Pogledaj primjer koda.
-
-                    ### Vježba
-                    Dovrši kod tako da se uvijek odredi pobjednik. Pokreni kod nekoliko puta da provjeriš da se uvijek ispiše pobjednik.
                 example_code: |
-                    ```
-                    #Računalo i igrač biraju kamen, papir ili škare:
-                    opcije = kamen, papir, škare
-                    tvoj_izbor = {ask} 'Što biraš?'
-                    izbor_racunala = opcije {at} {random}
-                    #Ispis odabranih opcija:
-                    {print} 'Ti biraš ' tvoj_izbor
-                    {print} 'Računalo bira ' izbor_racunala
-                    #Ispis tko je pobjednik:
-                    {if} izbor_racunala {is} tvoj_izbor
-                        {print} 'Neriješeno'
-                    {elif} izbor_racunala {is} kamen {and} tvoj_izbor {is} papir
-                        {print} 'Pobjeđuješ!'
-                    {elif} izbor_racunala {is} kamen {and} tvoj_izbor {is} škare
-                        {print} 'Računalo pobjeđuje!'
-                    _
-                    ```
-                answer_code: |
                     ```
                     opcije = kamen, papir, škare
                     tvoj_izbor = {ask} 'Što biraš?'

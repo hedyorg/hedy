@@ -5889,30 +5889,7 @@ adventures:
                     {if} computer_choice {is} choice {print} 'remíza!' {else} {print} 'nie je remíza'
                     ```
             10:
-                story_text: |
-                    Príkazom `{and}` sa kód kameň, papier, nožnice dá skrátiť! Pozri si ukážku.
-
-                    ### Cvičenie
-                    Dokonči kód tak, aby sa víťaz vždy určil. Spusti kód niekoľkokrát a over, že sa víťaz vždy vypíše.
                 example_code: |
-                    ```
-                    #Počítač a hráč volia kameň, papier alebo nožnice:
-                    options = kameň, papier, nožnice
-                    your_choice = {ask} 'Čo si vyberáš?'
-                    computer_choice = options {at} {random}
-                    #Výpis zvolených možností:
-                    {print} 'Voľba je ' your_choice
-                    {print} 'Počítač volí ' computer_choice
-                    #Výpis víťaza:
-                    {if} computer_choice {is} your_choice
-                        {print} 'Remíza'
-                    {elif} computer_choice {is} kameň {and} your_choice {is} papier
-                        {print} 'Výhra!'
-                    {elif} computer_choice {is} kameň {and} your_choice {is} nožnice
-                        {print} 'Počítač vyhráva!'
-                    _
-                    ```
-                answer_code: |
                     ```
                     options = kameň, papier, nožnice
                     your_choice = {ask} 'Čo si vyberáš?'

@@ -1686,30 +1686,6 @@ adventures:
                     ```
 
                     Écrit le bon code dans les espaces vides pour voir si c'est un match nul.
-            10:
-                story_text: |
-                    À ce niveau tu peux programmer le jeu pierre, papier, ciseaux dans son ensemble, en imbriquant les commandes `{if}`.
-
-                    ### Exercice
-                    Peux-tu terminer ce code ? Le programme doit dire qui gagne pour chaque combinaison.
-
-                    **Bonus** Tu veux jouer plus d'une partie ? Étant le code pour pouvoir jouer plusieurs fois. Tu peux même utiliser une commande `{ask}` pour demander aux joueurs combien de parties ils veulent jouer.
-                example_code: |
-                    ```
-                    choix = pierre, papier, ciseaux
-                    ton_choix = {ask} "Que choisis-tu ?"
-                    {print} "Tu as choisi " ton_choix
-                    choix_ordinateur = choix {at} {random}
-                    {print} "L'ordinateur a choisi " choix_ordinateur
-                    {if} choix_ordinateur {is} ton_choix
-                        {print} "Égalité"
-                    {if} choix_ordinateur {is} pierre
-                        {if} ton_choix {is} papier
-                            {print} "Tu as gagné !"
-                        {if} ton_choix {is} ciseaux
-                            {print} "Tu as perdu !"
-                    # termine ce code
-                    ```
             2:
                 story_text: |
                     Maintenant que tu as appris comment utiliser la commande `{ask}`, tu peux rendre ton code de pierre, papier, ciseaux interactif !

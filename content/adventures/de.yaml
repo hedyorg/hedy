@@ -2206,30 +2206,6 @@ adventures:
                     ```
 
                     Ersetze die Unterstriche (_) mit dem richtigen Code, um zu sehen, ob das Spiel unentschieden ausgeht.
-            10:
-                story_text: |
-                    In diesem Level kannst du das ganze Stein-Schere-Papier-Programm programmieren, indem du `{if}` Befehle verschachtelst.
-
-                    ### Übung
-                    Kannst du den Code vervollständigen? Das Programm muss für jede Kombination sagen, wer gewonnen hat.
-
-                    **Extra** Möchtest du mehr als eine Runde spielen? Erweitere den Code, sodass du mehrere Runden spielen kannst. Du kannst sogar ein `{ask}` verwenden, um die Nutzer zu fragen, wie viele Runden sie spielen möchten.
-                example_code: |
-                    ```
-                    Auswahl = Schere, Stein, Papier
-                    deine_Wahl {is} {ask} 'Was wählst du?'
-                    {print} 'Du wählst ' deine_Wahl
-                    Computer_Wahl {is} Auswahl {at} {random}
-                    {print} 'Der Computer wählt ' Computer_Wahl
-                    {if} Computer_Wahl {is} deine_Wahl
-                        {print} 'Unentschieden'
-                    {if} Computer_Wahl {is} Stein
-                        {if} deine_Wahl {is} Papier
-                            {print} 'Du gewinnst!'
-                        {if} deine_Wahl {is} Schere
-                            {print} 'Du verlierst!'
-                    # mach den Beispiel-Code fertig
-                    ```
             11:
                 story_text: |
                     ### Übung

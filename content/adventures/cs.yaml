@@ -2163,26 +2163,7 @@ adventures:
                     {if} volba_počítače {is} volba {print} 'remíza!' {else} {print} 'bez remízy'
                     ```
             10:
-                story_text: "Pomocí `{and}` můžeš zkrátit kód hry kámen, nůžky, papír! Podívej se na ukázku.\n\n### Cvičení\nDokonči kód tak, aby vždy rozhodl o vítězi. Spusť ho několikrát a ověř, že pokaždé vypíše vítěze.\n"
                 example_code: |
-                    ```
-                    # Volba počítače a hráče:
-                    možnosti = kámen, papír, nůžky
-                    tvoje_volba = {ask} 'Co si vybereš?'
-                    volba_počítače = možnosti {at} {random}
-                    # Výpis vybraných možností:
-                    {print} 'Vybíráš ' tvoje_volba
-                    {print} 'Počítač vybírá ' volba_počítače
-                    # Výpis výsledku hry:
-                    {if} volba_počítače {is} tvoje_volba
-                        {print} 'Remíza'
-                    {elif} volba_počítače {is} kámen {and} tvoje_volba {is} papír
-                        {print} 'Vyhráváš!'
-                    {elif} volba_počítače {is} kámen {and} tvoje_volba {is} nůžky
-                        {print} 'Počítač vyhrává!'
-                    _
-                    ```
-                answer_code: |
                     ```
                     možnosti = kámen, papír, nůžky
                     tvoje_volba = {ask} 'Co si vybereš?'

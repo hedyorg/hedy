@@ -1112,25 +1112,6 @@ adventures:
                     ```
 
                     Mbusheni boshllëqet {if} (nëse) është barazim.
-            10:
-                story_text: |
-                    Në këtë nivel mund ta programi gjithë lojën gur, letër, gërshërë duke përdorur komandën {if} një mbi një. A mund ta përfundoni kodin?
-                example_code: |
-                    ```
-                    zgjedhjet = gur, letër, gërshërë
-                    zgjedhja_juaj = {ask} 'Çfarë zgjidhni?'
-                    {print} 'Ju zgjodhët ' zgjedhja_juaj
-                    zgjedhja_kompjuterit = zgjedhjet {at} {random}
-                    {print} 'Kompjuteri zgjodhi ' zgjedhja_kompjuterit
-                    {if} zgjedhja_kompjuterit {is} zgjedhja_juaj
-                        {print} 'Barazim'
-                    {if} zgjedhja_kompjuterit {is} gur
-                        {if} zgjedhja_juaj {is} letër
-                            {print} 'Ju fitoni!'
-                        {if} zgjedhja_juaj {is} gërshërë
-                            {print} 'Ju humbët!'
-                    # përfundoni kodin
-                    ```
             11:
                 story_text: |
                     Ju mërzitet që të luani lojën vetë? Lëreni Hedy të luajë për ju!

@@ -1361,30 +1361,6 @@ adventures:
                     ``` 
 
                     Заповніть правильний код у порожніх полях, щоб побачити, чи це нічия.
-            10:
-                story_text: |
-                    На цьому рівні ви можете запрограмувати всю гру «камінь, папір, ножиці», вкладаючи команди `{if}`. 
-
-                    ### Вправи
-                    Ви можете закінчити код? Програма повинна визначити, хто виграв для кожної комбінації.
-
-                    **Додатково** Хочете зіграти більше ніж в одну гру? Розширте код, щоб ви могли грати в кілька раундів. Ви навіть можете використати `{ask}`, щоб запитати користувача, скільки раундів він хоче зіграти.
-                example_code: |
-                    ```
-                    choices = rock, paper, scissors
-                    your_choice {is} {ask} 'What do you choose?'
-                    {print} 'You choose ' your_choice
-                    computer_choice {is} choices {at} {random}
-                    {print} 'The computer chooses ' computer_choice
-                    {if} computer_choice {is} your_choice
-                        {print} 'Tie'
-                    {if} computer_choice {is} rock
-                        {if} your_choice {is} paper
-                            {print} 'You win!'
-                        {if} your_choice {is} scissors
-                            {print} 'You lose!'
-                    # finish this code
-                    ```
             11:
                 story_text: |
                     ### Вправи

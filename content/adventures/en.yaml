@@ -6176,29 +6176,9 @@ adventures:
                     ```
             10:
                 story_text: |
-                    With the `{and}` command you can shorten your rock, paper, scissors code! Check out the example code.
-
                     ### Exercise
-                    Finish the code such that a winner is always decided on. Run your code a few times to verify there is always a winner printed.
+                    Recreate this rock paper scissors program using `{and}`.
                 example_code: |
-                    ```
-                    #Computer and player choosing rock, paper or scissors:
-                    options = rock, paper, scissors
-                    your_choice = {ask} 'What do you choose?'
-                    computer_choice = options {at} {random}
-                    #Printing which options were chosen:
-                    {print} 'You choose ' your_choice
-                    {print} 'The computer chooses ' computer_choice
-                    #Printing who is the winner:
-                    {if} computer_choice {is} your_choice
-                        {print} 'Tie'
-                    {elif} computer_choice {is} rock {and} your_choice {is} paper
-                        {print} 'You win!'
-                    {elif} computer_choice {is} rock {and} your_choice {is} scissors
-                        {print} 'The computer wins!'
-                    _
-                    ```
-                answer_code: |
                     ```
                     options = rock, paper, scissors
                     your_choice = {ask} 'What do you choose?'
@@ -6220,6 +6200,7 @@ adventures:
                     {elif} computer_choice {is} scissors {and} your_choice {is} paper
                         {print} 'The computer wins!'
                     ```
+                show_output: 'True'
             11:
                 story_text: |
                     ### Exercise

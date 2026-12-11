@@ -1913,24 +1913,6 @@ adventures:
                     ```
 
                     Rellena el código correcto en los huecos en blanco para ver si es un empate.
-            10:
-                story_text: "En este nivel puedes programar el juego completo de piedra, papel, tijeras anidando los comandos `{if}`. \n\n### Ejercicio\n¿Puedes completar el código? El programa debe decir quien ha ganado para cada combinación.\n \n**Extra** ¿Quieres jugar más de una partida? Amplia el código para que puedas jugar varias rondas. Incluso puedes usar un `{ask}` para preguntar al usuario cuantas rondas quieren jugar.\n"
-                example_code: |
-                    ```
-                    opciones = piedra, papel, tijera
-                    tu_opción {is} {ask} '¿Que escoges?'
-                    {print} 'Escogiste ' tu_opción
-                    opción_computadora {is} opciones {at} {random}
-                    {print} 'La computadora escogió ' opción_computadora
-                    {if} opción_computadora {is} tu_opción
-                        {print} 'Empate'
-                    {if} opción_computadora {is} piedra
-                        {if} tu_opción {is} papel
-                            {print} '¡Ganaste!'
-                        {if} tu_opción {is} tijera
-                            {print} '¡Perdiste!'
-                    # termina este código
-                    ```
             11:
                 story_text: |
                     ### Ejercicio

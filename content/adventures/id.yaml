@@ -3050,30 +3050,7 @@ adventures:
                     {print} Aku memilih choice
                     ```
             10:
-                story_text: |
-                    Dengan perintah `{and}` kamu bisa mempersingkat kode batu, kertas, guntingmu! Lihat kode contoh.
-
-                    ### Latihan
-                    Selesaikan kode sehingga pemenang selalu ditentukan. Jalankan kodemu beberapa kali untuk memverifikasi selalu ada pemenang yang dicetak.
                 example_code: |
-                    ```
-                    #Komputer dan pemain memilih rock, paper, atau scissors:
-                    options = rock, paper, scissors
-                    your_choice = {ask} 'Kamu memilih apa?'
-                    computer_choice = options {at} {random}
-                    #Mencetak opsi mana yang dipilih:
-                    {print} 'Kamu memilih ' your_choice
-                    {print} 'Komputer memilih ' computer_choice
-                    #Mencetak siapa pemenangnya:
-                    {if} computer_choice {is} your_choice
-                        {print} 'Seri'
-                    {elif} computer_choice {is} rock {and} your_choice {is} paper
-                        {print} 'Kamu menang!'
-                    {elif} computer_choice {is} rock {and} your_choice {is} scissors
-                        {print} 'Komputer menang!'
-                    _
-                    ```
-                answer_code: |
                     ```
                     options = rock, paper, scissors
                     your_choice = {ask} 'Kamu memilih apa?'

@@ -1935,9 +1935,6 @@ adventures:
                     ```
 
                     Wpisz poprawny kod w pustych polach, aby sprawdzić, czy jest remis.
-            10:
-                story_text: "Z poleceniem `{and}` możesz skrócić kod gry w papier, kamień, nożyce! Sprawdź przykładowy kod.\n\n### Ćwiczenie\nDokończ kod w taki sposób aby zwycięzca został zawsze wybrany. Uruchom kod kilka razy, żeby zweryfikować czy zawsze zostanie wybrany zwycięzca.\n"
-                example_code: "```\nwybory = 'kamień', 'papier', 'nożyce'\ntwój_wybór = {ask} 'Co wybierasz?'\nwybór_komputera = wybory {at} {random}\n{print} 'Wybrałeś ' twój_wybór\n{print} 'Komputer wybrał ' wybór_komputera\n{if} wybór_komputera {is} twój_wybór\n    {print} 'Remis'\n{elif} wybór_komputera {is} 'kamień' {and} twój_wybór {is} 'papier'\n    {print} 'Wybrałeś!'\n{elif} wybór_komputera {is} 'kamień' {and} twój_wybór {is} 'nożyce'\n    {print} 'Komputer wygrał!'\n_\n```\n"
             11:
                 story_text: |
                     ### Ćwiczenia

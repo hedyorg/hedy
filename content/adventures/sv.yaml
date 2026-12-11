@@ -1509,24 +1509,6 @@ adventures:
                     ```
 
                     Fyll i rätt kod i tomrummen för att se om det är oavgjort.
-            10:
-                story_text: "På den här nivån kan du programmera hela spelet sten, sax, påse genom att nästla `{if}` -kommandon. \n\n### Övning\nKan du göra klart koden? Programmet behöver berätta vem som har vunnit för varje kombination.\n\n **Extrauppgift** Vill du spela mer än en omgång? Bygg ut koden så att du kan spela flera omgångar. Du kan till och med använda en `{ask}` för att fråga användaren hur många rundor hen vill spela.\n"
-                example_code: |
-                    ```
-                    val = sten, sax, påse
-                    ditt_val = {ask} 'Vad väljer du?'
-                    {print} 'Du väljer ' ditt_val
-                    datorval = val {at} {random}
-                    {print} 'Datorn väljer ' datorval
-                    {if} datorval {is} ditt_val
-                        {print} 'Oavgjort'
-                    {if} datorval {is} sten
-                        {if} ditt_val {is} påse
-                            {print} 'Du vann!'
-                        {if} ditt_val {is} sax
-                            {print} 'Du förlorade!'
-                    # gör klart koden
-                    ```
             11:
                 story_text: |
                     ### Övning

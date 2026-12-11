@@ -5392,24 +5392,6 @@ adventures:
                     完成程式碼，讓程式每次都能判定勝負。執行幾次，確認每次都會輸出獲勝者。
                 example_code: |
                     ```
-                    #電腦和玩家選擇石頭、布或剪刀：
-                    options = 石頭, 布, 剪刀
-                    your_choice = {ask} '你要選什麼？'
-                    computer_choice = options {at} {random}
-                    #輸出雙方的選擇：
-                    {print} '你選擇了 ' your_choice
-                    {print} '電腦選擇了 ' computer_choice
-                    #輸出獲勝者：
-                    {if} computer_choice {is} your_choice
-                        {print} '平手'
-                    {elif} computer_choice {is} 石頭 {and} your_choice {is} 布
-                        {print} '你贏了！'
-                    {elif} computer_choice {is} 石頭 {and} your_choice {is} 剪刀
-                        {print} '電腦贏了！'
-                    _
-                    ```
-                answer_code: |
-                    ```
                     options = 石頭, 布, 剪刀
                     your_choice = {ask} '你要選什麼？'
                     computer_choice = options {at} {random}

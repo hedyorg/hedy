@@ -636,24 +636,6 @@ adventures:
                     ```
 
                     Fyll ut resten av koden der det er linjer for å se om det er uavgjort.
-            10:
-                story_text: |
-                    På dette nivået kan du programmere hele stein, saks, papir ved å plassere `{if}`-kommandoer inni `{if}`-kommandoer. Kan du fullføre koden?
-                example_code: |
-                    ```
-                    valgene = stein, saks, papir
-                    ditt_valg = {ask} 'Hva velger du?'
-                    {print} 'Du valgte ' ditt_valg
-                    datamaskinens_valg = valgene {at} {random}
-                    {print} 'Datamaskinen valgte ' datamaskinens_valg
-                    {if} datamaskinens_valg {is} ditt_valg
-                        {print} 'Uavgjort'
-                    {if} datamaskinens_valg {is} stein
-                        {if} ditt_valg {is} papir
-                            {print} 'Du vant!'
-                        {if} ditt_valg {is} saks
-                            {print} 'Du tapte!'
-                    ```
             11:
                 story_text: |
                     Er du for lat til å spille spillet selv? La Hedy spille det for deg!

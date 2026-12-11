@@ -4358,30 +4358,7 @@ adventures:
 
                     Écrit le bon code dans les espaces vides pour voir si c'est un match nul.
             10:
-                story_text: |
-                    Avec la commande `{and}`, tu peux raccourcir ton code du jeu pierre, feuilles, ciseaux ! Regarde cet exemple.
-
-                    ### Exercice
-                    Finis ce code de manière à ce qu'il y ait toujours un gagnant ou une gagnante. Lance ton programme plusieurs fois pour vérifier qu'il y a toujours le nom de la gagnante ou du gagnant.
                 example_code: |
-                    ```
-                    # Tu choisis, puis l'ordinateur choisit entre pierre, feuille ou ciseaux :
-                    choix_disponibles = pierre, feuille, ciseaux
-                    ton_choix = {ask} "Que choisis-tu ?"
-                    choix_ordinateur = choix_disponibles {at} {random}
-                    # Affichage du choix du joueur ou de la joueuse et de celui de l'ordinateur :
-                    {print} "Tu as choisi " ton_choix
-                    {print} "L'ordinateur a choisi " choix_ordinateur
-                    # Affichage du gagnant ou de la gagnante :
-                    {if} choix_ordinateur {is} ton_choix
-                        {print} "Égalité"
-                    {elif} choix_ordinateur {is} pierre {and} ton_choix {is} feuille
-                        {print} "Tu as gagné !"
-                    {elif} choix_ordinateur {is} pierre {and} ton_choix {is} ciseaux
-                        {print} "L'ordinateur a gagné !"
-                    _
-                    ```
-                answer_code: |
                     ```
                     choix_disponibles = pierre, feuille, ciseaux
                     ton_choix = {ask} "Que choisis-tu ?"
