@@ -1949,19 +1949,7 @@ adventures:
                     {print} people {at} {random} umýva riad
                     ```
             5:
-                story_text: |
-                    Cez `{if}` sa dá s výberom v programe ešte viac hrať. Program môže reagovať na to, čo vybral počítač.
-                    ### Cvičenie
-                    Vieš kód dokončiť tak, aby vypísal „škoda“, keď je rad na tebe, a inak „áno!“?
-                    Nezabudni na úvodzovky!
                 example_code: |
-                    ```
-                    people {is} mama, otec, Emma, Sophie
-                    dishwasher {is} people {at} {random}
-                    _ dishwasher {is} Sophie {print} _ škoda, riad ostáva tu _
-                    _ {print} 'našťastie bez riadu, lebo ' _ ' už umýva'
-                    ```
-                answer_code: |
                     ```
                     people {is} mama, otec, Emma, Sophie
                     dishwasher {is} people {at} {random}
@@ -2054,20 +2042,7 @@ adventures:
                     {repeat} 7 {times} {print} 'Odpad vynáša' people {at} {random}
                     ```
             11:
-                story_text: |
-                    Na tejto úrovni sa dá ľahko spraviť rozvrh na celý týždeň!
-
-                    ### Cvičenie
-                    Pridaj druhú prácu, napríklad vysávanie alebo upratovanie, a rozdeľ ju tiež na celý týždeň.
-                    <br> **Navyše** Program nie je fér, môže padnúť smola a riad je na celý týždeň. Ako by sa program dal spraviť férovejší?
                 example_code: |
-                    ```
-                    days = pondelok, utorok, streda, štvrtok, piatok, sobota, nedeľa
-                    names = mama, otec, Emma, Sophie
-                    {for} day {in} days
-                        {print} names {at} {random} ' umýva riad v ' day
-                    ```
-                answer_code: |
                     ```
                     days = pondelok, utorok, streda, štvrtok, piatok, sobota, nedeľa
                     names = mama, otec, Emma, Sophie

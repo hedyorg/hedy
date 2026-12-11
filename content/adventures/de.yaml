@@ -864,19 +864,6 @@ adventures:
                     Denke dann an eine Aufgabe, die erledigt werden soll, und lasse den Computer entscheiden, wer die Aufgabe erledigen muss, indem du `{at} {random}` benutzt.
 
                     **Extra** Keine Lust auf selbst abwaschen? Hacke das Spülmaschinenprogramm und entferne deinen Namen von der Liste mit dem `{remove}` `{from}` Befehl.
-            5:
-                story_text: |
-                    Mit dem Befehl `{if}` kannst Du noch etwas mehr Spaß haben, wenn Du die Auswahl auswertest. Du kannst Dein Programm auf die Auswahl, die der Computer trifft, reagieren lassen.
-                    ### Übung
-                    Kannst Du den Code so vervollständigen, dass er "So ein Pech" ausgibt, wenn Du dran bist und ansonsten "Zum Glück!"?
-                    Vergiss die Anführungszeichen nicht!
-                example_code: |
-                    ```
-                    leute {is} Mama, Papa, Emma, Sophie
-                    tellerwäscher {is} leute {at} {random}
-                    _ tellerwäscher {is} Sophie {print} _ So ein Pech. Ich muss abwaschen. _
-                    _ {print} 'Zum Glück kein Abwasch, weil ' _ ' dran ist.'
-                    ```
             7:
                 story_text: |
                     Wer ist wie oft mit dem Abwasch dran? Ist es gerecht verteilt? In diesem Level kannst Du mitzählen.
@@ -906,20 +893,6 @@ adventures:
                     ```
                     Familienmitglieder = Mama, Papa, Emma, Sophie
                     {repeat} _ _ {print} 'Abgewaschen wird von' _ _ _
-                    ```
-            11:
-                story_text: |
-                    In diesem Level kannst du einen Ablauf für die ganze Woche auf eine einfache Art und Weise erstellen!
-
-                    ### Übung
-                    Füge eine zweite Hauspflicht hinzu, wie z.B. Staubsaugen oder Aufräumen, und stelle sicher, dass sie ebenfalls für die ganze Woche aufgeteilt ist.
-                    <br> **(Extra)** Das Programm ist nicht fair, du kannst Pech haben und die ganze Woche abwaschen. Wie könntest du das Programm fairer machen?
-                example_code: |
-                    ```
-                    tage = Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag
-                    namen = Mama, Papa, Emma, Sophie
-                    {for} tag {in} tage
-                        {print} namen {at} {random} ' ist mit dem Abwasch dran am ' tag
                     ```
     for_command:
         default_save_name: für

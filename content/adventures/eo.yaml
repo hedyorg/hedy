@@ -286,18 +286,6 @@ adventures:
                     ```
                 story_text_2: |
                     Ĉu vi ne emas prepari la telerojn mem? Haki la programon por forigi vian nomon de la listo.
-            5:
-                story_text: |
-                    Per la `{if}` vi nun povas amuziĝi pli kun elekto en la programo. Vi povas havi vian programon respondi al la elekto kiun la komputilo faris.
-
-                    Ĉu vi povas fini la kodon por ke ĝi presiĝu «domaĝe» kiam estas via vico kaj alie «jes!»?
-                    Ne forgesu la citaĵojn!
-                example_code: |
-                    ```
-                    homoj {is} panjo, paĉjo, Emilio, Sofio
-                    lavonto {is} homoj {at} {random}
-                    {if} lavonto {is} Sofio {print} _ domaĝe ke mi devas lavadi _ {else} {print} 'feliĉe neniuj teleroj ĉar' _ 'jam lavas'
-                    ```
             7:
                 story_text: |
                     Kiom ofte ĉiuj lavos la telerojn? Ĉu tio estas justa? Vi povas kalkuli tion en ĉi tiu nivelo.
@@ -325,16 +313,6 @@ adventures:
                     ```
                     homoj = panjo, paĉjo, Emilio, Sofio
                     {repeat} _ _ {print} 'la lavonto estas' _
-                    ```
-            11:
-                story_text: |
-                    En ĉi tiu nivelo, vi povas fari eĉ pli bonan lavadhoraron.
-                example_code: |
-                    ```
-                    tagoj = Lundo, Mardo, Merkolo, Ĵaŭdo, Vendredo, Sabato, Dimanĉo
-                    nomoj = panjo, paĉjo, Emilio, Sofio
-                    {for} tago {in} tagoj
-                        {print} nomoj {at} {random} ' lavas telerojn je ' tago
                     ```
     elif_command:
         levels: {}

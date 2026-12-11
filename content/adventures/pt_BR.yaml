@@ -1007,19 +1007,6 @@ adventures:
                     Então, pense em uma tarefa que precisa ser feita e deixe que o computador decida quem terá de fazê-la, usando o comando `{at} {random}`.
 
                     **Extra** Não está a fim de lavar a louça? Hackeie o programa removendo o seu próprio nome da lista com o comando `{remove}``{from}`.
-            5:
-                story_text: |
-                    Com o `{if}` agora você pode se divertir mais com a escolha do programa. Você pode fazer com que seu programa responda à escolha que o computador fez.
-
-                    Você pode terminar o código para que ele imprima 'muito ruim' quando for sua vez e, caso contrário, 'sim!'?
-                    Não se esqueça das aspas simples!
-                example_code: |
-                    ```
-                    pessoas {is} mãe, pai, Eva, Sofia
-                    lavador {is} pessoas {at} {random}
-                    _ lavador {is} Sofia {print} _ pena que tenho que lavar os pratos _
-                    _ {print} 'felizmente sem pratos para lavar porque ' _ ' já está lavando'
-                    ```
             7:
                 story_text: |
                     Quantas vezes todo mundo vai lavar a louça? Isso é justo? Você pode contá-lo neste nível.
@@ -1062,20 +1049,6 @@ adventures:
                     ```
                     pessoas = mãe, pai, Eva, Sofia
                     {repeat} _ _ {print} 'A louça será lavada por ' _ _ _
-                    ```
-            11:
-                story_text: |
-                    Neste nível, você poderá fazer um cronograma para a semana inteira de uma maneira mais fácil!
-
-                    ### Exercício
-                    Adicione uma segunda tarefa, como aspirar ou arrumar, e certifique-se de também dividí-la para a semana inteira.
-                    <br> **Extra** O programa não é justo, você pode ter azar e ter de lavar a louça a semana toda. De que modo você poderia deixar o programa mais justo?
-                example_code: |
-                    ```
-                    dias = Segunda, Terça, Quarta, Quinta, Sexta, Sábado, Domingo
-                    nomes = mãe, pai, Eva, Sofia
-                    {for} dia {in} dias
-                        {print} nomes {at} {random} ' irá lavar a louça ' dia
                     ```
     elif_command:
         default_save_name: senão se

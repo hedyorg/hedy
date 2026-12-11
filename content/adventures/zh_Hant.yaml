@@ -1848,19 +1848,7 @@ adventures:
                     {print} people {at} {random} 要負責洗碗
                     ```
             5:
-                story_text: |
-                    現在使用 `{if}`，可以讓程式中的選擇更有趣。程式可以針對電腦做出的選擇回應。
-                    ### 練習
-                    你能完成程式碼，輪到你時輸出「真倒楣」，否則輸出「太好了！」嗎？
-                    別忘了加上引號！
                 example_code: |
-                    ```
-                    people {is} 媽媽, 爸爸, Emma, Sophie
-                    dishwasher {is} people {at} {random}
-                    _ dishwasher {is} Sophie {print} _ 真倒楣，我得洗碗 _
-                    _ {print} '幸好不用洗碗，因為 ' _ ' 已經在洗了'
-                    ```
-                answer_code: |
                     ```
                     people {is} 媽媽, 爸爸, Emma, Sophie
                     dishwasher {is} people {at} {random}
@@ -1953,20 +1941,7 @@ adventures:
                     {repeat} 7 {times} {print} '負責倒垃圾的人是 ' people {at} {random}
                     ```
             11:
-                story_text: |
-                    在這一關，你可以輕鬆製作整週的工作表！
-
-                    ### 練習
-                    加入第二項家事，例如吸地或整理環境，並確定它也分配到一週中的每一天。
-                    <br> **額外挑戰** 這個程式不公平，你可能運氣很差，整週都要洗碗。要怎麼讓程式更公平？
                 example_code: |
-                    ```
-                    days = 星期一, 星期二, 星期三, 星期四, 星期五, 星期六, 星期日
-                    names = 媽媽, 爸爸, Emma, Sophie
-                    {for} day {in} days
-                        {print} names {at} {random} ' 要在 ' day ' 洗碗'
-                    ```
-                answer_code: |
                     ```
                     days = 星期一, 星期二, 星期三, 星期四, 星期五, 星期六, 星期日
                     names = 媽媽, 爸爸, Emma, Sophie

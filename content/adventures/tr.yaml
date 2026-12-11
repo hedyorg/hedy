@@ -666,19 +666,6 @@ adventures:
                     {remove} isim {from} kişiler
                     {print} kişiler {at} {random} bulaşığı yıkayacak
                     ```
-            5:
-                story_text: |
-                    `{if}` ile artık programda seçim yaparak daha fazla eğlenebilirsiniz. Programınızın bilgisayarın yaptığı seçime yanıt vermesini sağlayabilirsiniz.
-                    ### Alıştırma
-                    Kodu, sıra size geldiğinde "çok kötü", aksi halde "evet!" yazdıracak şekilde tamamlayabilir misiniz?
-                    Tırnakları unutmayın!
-                example_code: |
-                    ```
-                    kişiler {is} anne, baba, Ali, Ayşe
-                    bulaşıkçı {is} kişiler {at} {random}
-                    _ bulaşıkçı {is} Ayşe {print} _ Bulaşıkları yıkamak zorunda olmam çok kötü. _
-                    _ {print} 'Neyse ki bulaşık yok çünkü ' _ ' zaten yıkıyor'
-                    ```
             7:
                 story_text: |
                     Herkes bulaşıkları ne sıklıkla yıkayacak? Bu adil mi? Bunu bu seviyede sayabilirsiniz.
@@ -708,20 +695,6 @@ adventures:
                     ```
                     kişiler = anne, baba, Ali, Ayşe
                     {repeat} _ _ {print} 'Bugün bulaşıkçımız ' _ _ _
-                    ```
-            11:
-                story_text: |
-                    Bu seviyede, kolay bir şekilde tüm hafta için bir program yapabilirsiniz!
-
-                    ### Alıştırma
-                    Süpürmek veya ortalığı toplamak gibi ikinci bir angarya iş ekleyin ve bunun da tüm haftaya bölündüğünden emin olun.
-                    <br> **Ek Görev** Program adil değil, şanssız olabilir ve tüm hafta boyunca temizlikçi olabilirsiniz. Programı nasıl daha adil hale getirebilirsiniz?
-                example_code: |
-                    ```
-                    günler = Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar
-                    isimler = anne, baba, Ali, Ayşe
-                    {for} gün {in} günler
-                        {print} isimler {at} {random} ' bulaşıkları ' gün ' günü yıkayacak'
                     ```
     elif_command:
         default_save_name: değileğer

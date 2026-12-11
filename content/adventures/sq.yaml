@@ -385,13 +385,6 @@ adventures:
                     ```
                 story_text_2: |
                     A nuk doni që ti lani enët? Ndryshoni programin që të hiqni emrin tuaj nga lista me komandën `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Me komandën `{if}` ju tani mund të argëtoheni më shumë me zgjedhje në program. Ju tani mund ta keni programim që i përgjigjet zgjedhjes së bërë nga kompjuteri.
-
-                    A mund ta përfundoni kodin i cili printon 'shumë keq' kur është radha e juaj ndërsa në të kundërt 'po!'?
-                    Mos harroni thonjëzat!
-                example_code: "```\nnjerëzit {is} nëna, babi, Erza, Sara\nlarësiEnëve {is} njerëzit {at} {random}\n{if} larësiEnëve {is} Sara {print} _ shumë keq un e kam ti lajë enët _ \n{else} {print} 'fatmirësisht nuk ka enë sepse ' _ ' është veçse duke i larë'\n```\n"
             7:
                 story_text: |
                     Sa shpesh duhet që secili ti lajë enët? A është e drejtë? Mund të numëroni në këtë nivel.
@@ -419,16 +412,6 @@ adventures:
                     ```
                     njerëzit = nëna, babi, Erza, Sara
                     {repeat} _ _ {print} 'larësi i enëve është' _
-                    ```
-            11:
-                story_text: |
-                    Në këtë nivel, ju mund të bëni një orar më të mirë të larjes së enëve.
-                example_code: |
-                    ```
-                    ditët = E hënë, E martë, E mërkurë, E enjte, E premte, E shtunë, E diel
-                    emrat = nëna, babi, Erza, Sara
-                    _ dita _ ditët
-                        {print} emrat {at} {random} ' i lanë enët në ditën e ' dita
                     ```
     elif_command:
         levels: {}

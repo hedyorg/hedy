@@ -1948,24 +1948,16 @@ adventures:
                     ```
             5:
                 story_text: |
-                    With the `{if}` you can now have more fun with choice in the program. You can have your program respond to the choice that the computer has made.
                     ### Exercise
-                    Can you finish the code so that it prints 'too bad' when it is your turn and otherwise 'yes!'?
-                    Don't forget the quotes!
+                    Recreate this program that decides who does the dishes. Will it be mom, dad, Emma or Sophie today?
                 example_code: |
-                    ```
-                    people {is} mom, dad, Emma, Sophie
-                    dishwasher {is} people {at} {random}
-                    _ dishwasher {is} Sophie {print} _ too bad I have to do the dishes _
-                    _ {print} 'luckily no dishes because ' _ ' is already washing up'
-                    ```
-                answer_code: |
                     ```
                     people {is} mom, dad, Emma, Sophie
                     dishwasher {is} people {at} {random}
                     {if} dishwasher {is} Sophie {print} 'too bad I have to do the dishes'
                     {else} {print} 'luckily no dishes because ' dishwasher ' is already washing up'
                     ```
+                show_output: 'True'
             7:
                 story_text: |
                     How often is everyone going to do the dishes? Is that fair? You can count it in this level.
@@ -2053,19 +2045,9 @@ adventures:
                     ```
             11:
                 story_text: |
-                    In this level you can make a schedule for the whole week in an easy way!
-
                     ### Exercise
-                    Add a second chore, such as vacuuming or tidying up, and make sure it is also divided for the whole week.
-                    <br> **Extra** The program is not fair, you can be unlucky and wash up all week. How could you make the program more fair?
+                    Recreate this program using the `{for}` loop.
                 example_code: |
-                    ```
-                    days = Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
-                    names = mom, dad, Emma, Sophie
-                    {for} day {in} days
-                        {print} names {at} {random} ' does the dishes on ' day
-                    ```
-                answer_code: |
                     ```
                     days = Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
                     names = mom, dad, Emma, Sophie
@@ -2075,8 +2057,8 @@ adventures:
 
                     {for} day {in} days
                         {print} names {at} random ' takes out the trash on ' day
-
                     ```
+                show_output: 'True'
     elif_command:
         name: '{elif}'
         default_save_name: elif

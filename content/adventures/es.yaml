@@ -559,19 +559,6 @@ adventures:
                     Luego piensa en una tarea que tenga que ser hecha, y deja que la computadora decida quien debe hacer la tarea con el comando `{at} {random}`.
 
                     **Extra** ¿No quieres lavar los platos por ti mismo? Hackea el programa quitando tu nombre de la lista con el comando `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Usando el comando `{if}` ahora puedes hacer tu programa todavía más divertido. Ahora tu programa puede reaccionar de acuerdo a la elección de quien lavará los platos.
-                    ### Ejercicio
-                    ¿Puede hacer que tu programa imprima 'oh no' si es tu turno de lavar los platos, y '¡sí!' en caso contrario?
-                    ¡No olvides las comillas!
-                example_code: |
-                    ```
-                    personas {is} mamá, papá, Emma, Sofía
-                    lavavajillas {is} personas {at} {random}
-                    lavavajillas {is} Sofía {print} _ lástima que tengo que lavar los platos _
-                    {print} 'afortunadamente no hay platos porque' _ 'ya los está lavando'
-                    ```
             7:
                 story_text: |
                     ¿Todo el mundo lava los platos por igual? ¿Te parece justo? Puedes contarlo en este nivel.
@@ -592,20 +579,6 @@ adventures:
                     ```
                     gente = mamá, papá, Emma, Sofía
                     {repeat} _ _ {print} 'el lavaplatos es ' _
-                    ```
-            11:
-                story_text: |
-                    En este nivel puedes hacer un horario de lavado de platos de forma fácil.
-
-                    ### Ejercicio
-                    Agrega una tarea secundaria, como aspirar o planchar, y asegúrate que también esté dividida para toda la semana.
-                    <br>**Extra** El programa no es justo, puedes tener mala suerte y lavar toda la semana. ¿Cómo puedes hacer el programa más justo?
-                example_code: |
-                    ```
-                    días = Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo
-                    nombres = mamá, papá, Emma, Sofía
-                    {for} día {in} días
-                        {print} nombres {at} {random} ' Hará los platos el ' día
                     ```
     for_command:
         default_save_name: para

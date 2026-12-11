@@ -1789,19 +1789,7 @@ adventures:
                     {print} osobe {at} {random} mora prati suđe
                     ```
             5:
-                story_text: |
-                    Naredbom `{if}` sad se možeš još više zabaviti s izborom u programu. Program može reagirati na izbor koji je računalo napravilo.
-                    ### Vježba
-                    Možeš li dovršiti kod tako da ispiše 'šteta' kad je na tebe red, a inače 'to!'?
-                    Ne zaboravi navodnike!
                 example_code: |
-                    ```
-                    osobe {is} mama, tata, Ema, Sofija
-                    peracica {is} osobe {at} {random}
-                    _ peracica {is} Sofija {print} _ šteta ja moram prati suđe _
-                    _ {print} 'srećom nema suđa jer ' _ ' već pere'
-                    ```
-                answer_code: |
                     ```
                     osobe {is} mama, tata, Ema, Sofija
                     peracica {is} osobe {at} {random}
@@ -1894,20 +1882,7 @@ adventures:
                     {repeat} 7 {times} {print} 'Smeće će iznositi ' osobe {at} {random}
                     ```
             11:
-                story_text: |
-                    U ovoj razini možeš na jednostavan način napraviti raspored za cijeli tjedan!
-
-                    ### Vježba
-                    Dodaj drugi kućanski posao, poput usisavanja ili pospremanja, i pobrini se da je i on podijeljen za cijeli tjedan.
-                    <br> **Dodatno** Program nije pošten, možeš imati baksuz i prati suđe cijeli tjedan. Kako bi program mogao učiniti poštenijim?
                 example_code: |
-                    ```
-                    dani = ponedjeljak, utorak, srijeda, četvrtak, petak, subota, nedjelja
-                    imena = mama, tata, Ema, Sofija
-                    {for} dan {in} dani
-                        {print} imena {at} {random} ' pere suđe u ' dan
-                    ```
-                answer_code: |
                     ```
                     dani = ponedjeljak, utorak, srijeda, četvrtak, petak, subota, nedjelja
                     imena = mama, tata, Ema, Sofija

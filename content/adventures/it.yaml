@@ -1070,19 +1070,7 @@ adventures:
                     {print} persone {at} {random} deve lavare i piatti
                     ```
             5:
-                story_text: |
-                    Con `{if}` ora puoi divertirti di più con la scelta nel programma. Puoi fare in modo che il tuo programma risponda alla scelta fatta dal computer.
-                    ### Esercizio
-                    Puoi completare il codice in modo che venga stampato "peccato" quando tocca a te e altrimenti "sì!"?
-                    Non dimenticare le virgolette!
                 example_code: |
-                    ```
-                    persone {is} mamma, papà, Emma, Sophie
-                    lavapiatti {is} persone {at} {random}
-                    _ lavapiatti {is} Sophie {print} _ peccato, tocca a me lavare i piatti _
-                    _ {print} 'per fortuna niente piatti, perché ' _ ' sta già lavando'
-                    ```
-                answer_code: |
                     ```
                     persone {is} mamma, papà, Emma, Sophie
                     lavapiatti {is} persone {at} {random}
@@ -1175,20 +1163,7 @@ adventures:
                     {repeat} 7 {times} {print} 'La spazzatura la porta fuori ' persone {at} {random}
                     ```
             11:
-                story_text: |
-                    In questo livello puoi creare facilmente un calendario per tutta la settimana!
-
-                    ### Esercizio
-                    Aggiungi un secondo lavoro di casa, come passare l'aspirapolvere o mettere in ordine, e fai in modo che anche questo venga diviso per tutta la settimana.
-                    <br> **Extra** Il programma non è giusto: potresti essere sfortunato e lavare i piatti tutta la settimana. Come potresti rendere il programma più giusto?
                 example_code: |
-                    ```
-                    giorni = lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica
-                    nomi = mamma, papà, Emma, Sophie
-                    {for} giorno {in} giorni
-                        {print} nomi {at} {random} ' lava i piatti di ' giorno
-                    ```
-                answer_code: |
                     ```
                     giorni = lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica
                     nomi = mamma, papà, Emma, Sophie

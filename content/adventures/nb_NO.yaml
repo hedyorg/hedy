@@ -307,18 +307,6 @@ adventures:
                     You first make a list of the members of your family. Then choose '{at} {random}' from the list.
                 story_text_2: |
                     Føler du ikke for å ta oppvasken selv? Hack programmet til å fjerne navnet ditt fra listen.
-            5:
-                story_text: |
-                    Med `{if}`kan du nå ha det mer gøy med valg i programmet. Du kan få programmet til å respondere med det valget maskinen har tatt.
-
-                    Kan du fullføre koden så det skriver ut 'det var dumt' når det er din tur og 'jippi!' ellers?
-                    Ikke glem fnutter!
-                example_code: |
-                    ```
-                    familie {is} mamma, pappa, Emma, Sofie
-                    oppvasker {is} familie {at} {random}
-                    {if} oppvasker {is} Sofie {print} _ det var dumt at jeg må ta oppvasken _ {else} {print} 'heldigvis ingen oppvask fordi' _ 'allerede tar oppvasken'
-                    ```
             7:
                 story_text: |
                     Hvor ofte må hver ta oppvasken? Er det rettferdig? Du kan telle det på dette nivået.
@@ -346,16 +334,6 @@ adventures:
                     ```
                     familie = mamma, pappa, Emma, Sofie
                     {repeat} _ _ {print} 'Den som tar oppvasken er ' _
-                    ```
-            11:
-                story_text: |
-                    På dette nivået kan du lage en enda bedre oppvaskeplan.
-                example_code: |
-                    ```
-                    dager = Mandag, Tirsdag, Onsdag, Torsdag, Fredag, Lørdag, Søndag
-                    navn = mamma, pappa, Emma, Sofie
-                    {for} day {in} dager
-                        {print} navn {at} {random} ' tar oppvasken på ' day
                     ```
     elif_command:
         levels: {}

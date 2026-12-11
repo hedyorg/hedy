@@ -2690,9 +2690,7 @@ adventures:
     dishes:
         levels:
             11:
-                story_text: "V této úrovni snadno vytvoříš rozpis na celý týden!\n\n### Cvičení\nPřidej druhý úkol, třeba vysávání nebo úklid, a rozděl ho také na celý týden.\n<br> **Navíc** Program není spravedlivý: když máš smůlu, můžeš mýt nádobí celý týden. Jak ho vylepšíš, aby byl spravedlivější?\n"
-                example_code: "```\ndny = pondělí, úterý, středa, čtvrtek, pátek, sobota, neděle\njména = máma, táta, Emma, Sophie\n{for} den {in} dny\n    {print} 'Nádobí myje ' jména {at} {random} ', den: ' den\n```\n"
-                answer_code: |
+                example_code: |
                     ```
                     dny = pondělí, úterý, středa, čtvrtek, pátek, sobota, neděle
                     jména = máma, táta, Emma, Sophie
@@ -2705,9 +2703,7 @@ adventures:
 
                     ```
             5:
-                example_code: "```\nlidé {is} máma, táta, Emma, Sophie\nvybraná_osoba {is} lidé {at} {random}\n_ vybraná_osoba {is} Sophie {print} _ Škoda, musím mýt nádobí _\n_ {print} 'Naštěstí nemyju nádobí, protože ' _ ' už ho myje'\n```\n"
-                story_text: "Pomocí `{if}` může program zajímavěji reagovat na to, koho počítač vybere.\n### Cvičení\nDokážeš dokončit kód tak, aby vypsal „škoda“, když jsi na řadě, a jinak „ano!“?\nNezapomeň na uvozovky!\n"
-                answer_code: |
+                example_code: |
                     ```
                     lidé {is} máma, táta, Emma, Sophie
                     vybraná_osoba {is} lidé {at} {random}

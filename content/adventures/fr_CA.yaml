@@ -531,19 +531,6 @@ adventures:
                     Ensuite, pense à une tâche qui doit être faite, et demande à l'ordinateur de décider qui doit faire la tâche avec la commande `{at} {random}`.
 
                     **Bonus** Pas envie de faire la vaisselle ? Hack le programme en retirant ton nom de la liste avec la commande `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Avec le `{if}` tu peux maintenant t'amuser à faire des choix dans ton programme. Tu peux faire que ton programme réponde au choix fait par l'ordinateur.
-                    ### Exercice
-                    Peux-tu finir le code pour qu'il affiche « pas de bol » quand c'est ton tour et sinon « yes ! » ?
-                    N'oublie pas les guillemets !
-                example_code: |
-                    ```
-                    personnes {is} maman, papa, Emma, moi
-                    laveur {is} personnes {at} {random}
-                    _ laveur {is} moi {print} _ pas de bol, je dois faire la vaisselle _
-                    _ {print} "Quelle chance, pas de vaisselle parce que " _ " est en train de la faire"
-                    ```
             7:
                 story_text: |
                     Combien de fois chaque personne va faire la vaisselle ? est-ce équitable ? Tu peux le compter à ce niveau.
@@ -573,20 +560,6 @@ adventures:
                     ```
                     personnes = maman, papa, Emma, Sophie
                     {repeat} _ _ {print} "La vaisselle sera faite par " _ _ _
-                    ```
-            11:
-                story_text: |
-                    À ce niveau, tu peux faire le programme d'une semaine entière d'une façon plus simple !
-
-                    ### Exercice
-                    Ajoute une deuxième corvée, comme passer l'aspirateur ou ranger, et assure-toi qu'elle est aussi répartie sur toute la semaine.
-                    <br>**Bonus** Le programme n'est pas équitable, tu pourrais jouer de malchance et faire la vaisselle toute la semaine. Comment pourrais-tu modifier le programme pour le rendre plus juste ?
-                example_code: |
-                    ```
-                    jours = Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche
-                    noms = maman, papa, Emma, Sophie
-                    {for} jour {in} jours
-                        {print} jour ", la vaisselle sera faite par " noms {at} {random}
                     ```
     elif_command:
         levels: {}

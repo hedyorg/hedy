@@ -441,19 +441,6 @@ adventures:
                     Tänk sedan ut en uppgift som måste göras och låt datorn bestämma vem som ska göra uppgiften med kommandot `{at} {random}`.
 
                     **Extra** Känner du inte för att diska själv? Hacka programmet genom att ta bort ditt namn från listan med kommandot `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Med `{if}` kan du nu ha roligare valmöjligheter i programmet. Du kan låta programmet reagera på datorns val.
-                    ### Övning
-                    Kan du avsluta koden så att den skriver ut 'tyvärr' när det är din tur och annars 'ja!'?
-                    Glöm inte citattecken!
-                example_code: |
-                    ```
-                    personer {is} mamma, pappa, Emma, Sophie
-                    diskare {is} personer {at} {random}
-                    _ diskare {is} Sophie {print} _ synd att jag måste diska _
-                    _ {print} 'lyckligtvis ingen disk eftersom ' _ ' redan diskar'
-                    ```
             7:
                 story_text: |
                     Hur ofta ska var och en diska? Är det rättvist? Du kan räkna ut det på den här nivån.
@@ -483,20 +470,6 @@ adventures:
                     ```
                     personer = mamma, pappa, Emma, Sophie
                     {repeat} _ _ {print} 'Disken kommer att skötas av ' _ _ _
-                    ```
-            11:
-                story_text: |
-                    På den här nivån kan du göra ett schema för hela veckan på ett enkelt sätt!
-
-                    ### Övning
-                    Lägg till en andra syssla, t.ex. dammsugning eller städning, och se till att den också är uppdelad för hela veckan.
-                    <br> **Extrauppgift** Programmet är inte rättvist – du kan ha otur och behöva diska hela veckan. Hur skulle du kunna göra programmet mer rättvist?
-                example_code: |
-                    ```
-                    dagar = måndag, tisdag, onsdag, torsdag, fredag, lördag, söndag
-                    namn = mamma, pappa, Emma, Sophie
-                    {for} dag {in} dagar
-                        {print} namn {at} {random} ' diskar på ' dag
                     ```
     elif_command:
         default_save_name: annarsom

@@ -1605,20 +1605,11 @@ adventures:
                     ```
             5:
                 story_text: |
-                    Met de `{if}` kun je jouw programma nu nog leuker maken. Je kan je programma laten reageren op de keuze.
                     ### Opdracht
-                    Maak jij de code af zodat het 'chips' {print} als jij aan de beurt bent, en anders 'yes!'?
-                    Vergeet de aanhalingstekens niet!
+                    Maak dit programma na dat beslist wie de afwas doet. Wordt het vandaag mama, papa, Emma of Sophie?
                 example_code: |
                     ```
-                    mensen {is} mama, papa, Emma, Sophie
-                    afwasser {is} mensen {at} {random}
-                    _ afwasser {is} Sophie {print} _ chips ik moet de afwas doen _
-                    _ {print} ' gelukkig geen afwas want ' _ ' wast al af'
-                    ```
-                answer_code: |
-                    ```
-                    personen {is} moeder, vader, Emma, Sophie
+                    personen {is} mama, papa, Emma, Sophie
                     afwasser {is} personen {at} {random}
                     {if} afwasser {is} Sophie {print} 'Wat jammer, ik moet de afwas doen'
                     {else} {print} 'Gelukkig hoef ik niet af te wassen, want ' afwasser ' is al aan het afwassen'
@@ -1666,29 +1657,18 @@ adventures:
                     ```
             11:
                 story_text: |
-                    In dit level kun je je afwasrooster nog makkelijker programmeren en het rooster netjes voor de hele week uitprinten.
-
                     ### Opdracht
-                    Voeg nog een tweede klusje toe, bijvoorbeeld afdrogen, opruimen of stofzuigen, en zorg dat dat ook voor iedere dag toegewezen wordt.
-                    <br> **Extra** Het programma is nu niet zo eerlijk, je kan zomaar pech hebben en heel vaak moeten afwassen. Hoe zou je het eerlijk kunnen maken zodat niemand meer dan twee keer afwast?
+                    Maak dit programma na dat beslist wie welke dag de afwas doet en wie het vuilnis buiten moet zetten.
                 example_code: |
                     ```
                     dagen = maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag
                     namen = mama, papa, Emma, Sophie
-                    {for} dag {in} dagen
-                        {print} 'Op ' dag ' doet ' namen {at} {random} ' de afwas.'
-                    ```
-                answer_code: |
-                    ```
-                    dagen = maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag
-                    namen = moeder, vader, Emma, Sophie
 
                     {for} dag {in} dagen
                         {print} namen {at} random ' doet de afwas op ' dag
 
                     {for} dag {in} dagen
                         {print} namen {at} random ' zet het vuilnis buiten op ' dag
-
                     ```
     elif_command:
         default_save_name: alsanders

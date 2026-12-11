@@ -509,19 +509,6 @@ adventures:
                     Następnie pomyśl o zadaniu do wykonania i pozwól komputerowi zdecydować, kto ma wykonać zadanie za pomocą polecenia `{at} {random}`.
 
                     **Dodatkowo** Nie masz ochoty samodzielnie zmywać naczyń? Zhakuj program, usuwając swoje imię z listy za pomocą polecenia `{remove}` `{from}`.
-            5:
-                story_text: |
-                    Dzięki poleceniu `{if}` możesz mieć teraz trochę więcej zabawy z wyborami w twoich programach. Możesz teraz sprawić, by twój program reagował na wybory podjęte przez komputer.
-                    ### Ćwiczenie
-                    Czy potrafisz dokończyć program, tak by wyświetlał "o, nie..." gdy jest Twoja kolej, a w przeciwnym przypadku wyświetlał „tak!”?
-                    Nie zapomnij cudzysłowów!
-                example_code: |
-                    ```
-                    ludzie {is} mama, tata, Agnieszka, Zosia
-                    zmywarka {is} ludzie {at} {random}
-                    _ kto_zmywa {is} Zosia {print} _ o, nie... Moja kolej zmywania naczyń _
-                    _ {print} 'całe szczęście, że nie ma naczyń, ponieważ' _ ' już je myje '
-                    ````
             7:
                 story_text: |
                     Jak często wszyscy będą zmywać naczynia? Czy to jest sprawiedliwe? Możesz to policzyć na tym poziomie.
@@ -564,20 +551,6 @@ adventures:
                     ```
                     ludzie = mamy, taty, Emmy, Sophie
                     {repeat} _ _ {print} 'Zmywanie naczyń jest zadaniem ' _ _ _
-                    ```
-            11:
-                story_text: |
-                    Na tym poziomie w prosty sposób ułożysz plan na cały tydzień!
-
-                    ### Ćwiczenie
-                    Dodaj drugie zadanie, takie jak odkurzanie lub sprzątanie, i upewnij się, że jest ono również podzielone na cały tydzień.
-                    <br> **Dodatkowo** Program nie jest sprawiedliwy, można mieć pecha i zmywać cały tydzień. Jak uczynić program bardziej sprawiedliwym?
-                example_code: |
-                    ```
-                    dni = Poniedziałek, Wtorek, Środa, Czwartek, Piątek, Sobota, Niedziela
-                    imiona = mama, tata, Agnieszka, Zosia
-                    {for} dzień {in} dni
-                        {print} imiona {at} {random} ' myje naczynia w ' dzień
                     ```
     elif_command:
         levels:

@@ -163,13 +163,6 @@ adventures:
                     ```
                 story_text_2: |
                     Har du ikke lyst til at tage opvasken? Hack programmet ved at fjerne dit navn fra listen med `{remove}` `{from}` kommandoen.
-            5:
-                story_text: |
-                    Med `{if}` kan du nu have endnu mere sjov med valg i dit program. Du kan få dit program til at reagere på et valg lavet af computeren.
-
-                    Kan du færdigøre koden så den printer 'ærgerligt' når det er din tur og ellers 'sådan!'?
-                    Glem ikke anførselstegn!
-                example_code: "```\npersoner {is} mor, far, Emma, Sophie\nopvasker {is} personer {at} {random}\n{if} opvasker {is} Sophie {print} _ ærgerligt jeg skal tage opvasken _ \n{else} {print} 'heldigvis ingen opvask for ' _ ' er allerede i gang'\n```\n"
             7:
                 story_text: |
                     Hvor ofte skal alle tage opvasken? Er det retfærdigt? Du kan tælle det på dette niveau.
@@ -200,16 +193,6 @@ adventures:
                     ```
                     personer = mor, far, Emma, Sophie
                     {repeat} _ _ {print} 'Opvasken tages af ' _ _ _
-                    ```
-            11:
-                story_text: |
-                    På dette niveau kan du lave et endnu bedre opvaske skema.
-                example_code: |
-                    ```
-                    dage = mandag, tirsdag, onsdag, torsdag, fredag, lørdag, søndag
-                    navne = mor, far, Emma, Sophie
-                    _ dag _ dage
-                        {print} navne {at} {random} ' tager opvasken på ' day
                     ```
     elif_command:
         levels: {}

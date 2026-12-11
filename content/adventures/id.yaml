@@ -1746,15 +1746,7 @@ adventures:
                     {print} people {at} {random} harus mencuci piring
                     ```
             5:
-                story_text: "Dengan `{if}` sekarang kamu bisa lebih seru dengan pilihan di program. Kamu bisa membuat programmu merespons pilihan yang dibuat komputer.\n### Latihan\nBisakah kamu menyelesaikan kode agar mencetak 'sayang sekali' saat giliranmu dan jika tidak 'ya!'?\nJangan lupa tanda kutip!\n"
                 example_code: |
-                    ```
-                    people {is} mom, dad, Emma, Sophie
-                    dishwasher {is} people {at} {random}
-                    _ dishwasher {is} Sophie {print} _ sayang sekali aku harus mencuci piring _
-                    _ {print} 'syukurlah tidak cuci piring karena ' _ ' sudah mencuci'
-                    ```
-                answer_code: |
                     ```
                     people {is} mom, dad, Emma, Sophie
                     dishwasher {is} people {at} {random}
@@ -1839,31 +1831,6 @@ adventures:
                     #Tambahan
                     {repeat} 7 {times} {print} 'Mengajak anjing jalan akan dilakukan oleh ' people {at} {random}
                     {repeat} 7 {times} {print} 'Membuang sampah akan dilakukan oleh ' people {at} {random}
-                    ```
-            11:
-                story_text: |
-                    Di level ini kamu bisa membuat jadwal untuk seminggu penuh dengan cara mudah!
-
-                    ### Latihan
-                    Tambahkan tugas kedua, seperti menyedot debu atau merapikan, dan pastikan juga dibagi untuk seminggu penuh.
-                    <br> **Tambahan** Program ini tidak adil, kamu bisa tidak beruntung dan mencuci piring sepanjang minggu. Bagaimana cara membuat program ini lebih adil?
-                example_code: |
-                    ```
-                    days = Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
-                    names = mom, dad, Emma, Sophie
-                    {for} day {in} days
-                        {print} names {at} {random} ' does the dishes on ' day
-                    ```
-                answer_code: |
-                    ```
-                    days = Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
-                    names = mom, dad, Emma, Sophie
-
-                    {for} day {in} days
-                        {print} names {at} random ' does the dishes on ' day
-
-                    {for} day {in} days
-                        {print} names {at} random ' takes out the trash on ' day
                     ```
     fortune:
         name: peramal nasib
