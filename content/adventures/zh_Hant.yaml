@@ -4746,7 +4746,7 @@ adventures:
     recreate_program:
         levels:
             7:
-                answer_code: |
+                example_code: |
                     ```
                     number = 6
                     number = number - 1
@@ -5345,17 +5345,7 @@ adventures:
                     {print} 你的選擇是：{answer}
                     ```
             2:
-                story_text: |
-                    你已經學會使用 `{ask}` 指令，現在也能讓剪刀石頭布的程式和玩家互動了！
-
-                    ### 練習
-                    在剪刀石頭布程式中加入 `{ask}` 指令和一個問題，讓玩家可以互動。
                 example_code: |
-                    ```
-                    choice {is} _
-                    {print} 我選擇 choice
-                    ```
-                answer_code: |
                     ```
                     choice {is} {ask} 石頭、布，還是剪刀？
                     {print} 我選擇 choice
