@@ -1893,24 +1893,6 @@ adventures:
                     {print} "Restaurant Chez Hedy'ye Hoş Geldiniz"
                     kişiler = {ask} 'Bugün bize kaç kişi katılıyor?'
                     ```
-            9:
-                story_text: |
-                    Bu seviyede, birden fazla kod satırını tekrarlayarak sanal restoranınızı daha ayrıntılı hale getirebilirsiniz. Bunun gibi:
-
-                    ### Alıştırma
-                    Bu kod, menüde daha fazla öğe eklenerek genişletilebilir, örneğin içecekler ve/veya birden fazla yemek veya tatlı sunulabilir. En az bir öğe daha ekleyin.
-                    **Ek Görev** Daha da fazla ürün ekleyin, istediğiniz kadar seçenek olsun!
-                example_code: |
-                    ```
-                    {print} "Restaurant Chez Hedy'ye hoş geldiniz!"
-                    kişiler = {ask} 'Bugün bize kaç kişi katılacak?'
-                    {print} 'Harika!'
-                    {repeat} kişiler {times}
-                        yemek = {ask} 'Ne sipariş etmek istersiniz?'
-                        {print} yemek
-                    {print} 'Siparişiniz için teşekkür ederiz!'
-                    {print} 'Afiyet olsun!'
-                    ```
             10:
                 story_text: |
                     Bu seviyede restoranınızı daha gerçekçi ve daha eğlenceli hale getirmek için iç içe geçmeyi kullanabilirsiniz!

@@ -1972,9 +1972,7 @@ adventures:
                     {repeat} počet_lidí {times} nápoj = {ask} 'Co si dáš k pití?'
                     ```
             9:
-                story_text: "V této úrovni můžeš svou virtuální restauraci vylepšit opakováním více řádků kódu. Třeba takto:\n\n### Cvičení\nRozšiř kód o další položky jídelního lístku, třeba nápoje, více chodů nebo dezerty. Přidej alespoň jednu další položku.\n**Navíc** Přidej ještě další položky. Možností můžeš mít, kolik chceš!\n"
-                example_code: "```\n# Přivítání zákazníků v restauraci:\n{print} 'Vítej v restauraci Chez Hedy!'\npočet_lidí = {ask} 'Kolik vás dnes bude?'\n{print} 'Skvělé!'\n# Objednávka od každého zákazníka:\n{repeat} počet_lidí {times}\n    jídlo = {ask} 'Co si objednáš?'\n    {print} jídlo\n{print} 'Děkuji za objednávku!'\n{print} 'Dobrou chuť!'\n```\n"
-                answer_code: |
+                example_code: |
                     ```
                     {print} 'Vítej v restauraci Chez Hedy!'
                     počet_lidí = {ask} 'Kolik vás dnes bude?'

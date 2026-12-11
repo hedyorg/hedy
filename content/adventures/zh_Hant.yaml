@@ -5120,26 +5120,7 @@ adventures:
                     {repeat} people {times} drink = {ask} '你想喝什麼？'
                     ```
             9:
-                story_text: |
-                    在這一關，你可以重複多行程式碼，讓虛擬餐廳更豐富，像這樣：
-
-                    ### 練習
-                    你可以在程式碼中加入更多菜單項目，例如飲料、多道餐點或甜點。請至少再加入一項。
-                    **額外挑戰** 加入更多項目，想放多少選項都可以！
                 example_code: |
-                    ```
-                    #歡迎顧客光臨餐廳：
-                    {print} '歡迎光臨 Hedy 餐廳！'
-                    people = {ask} '今天有幾位用餐？'
-                    {print} '太好了！'
-                    #詢問每位顧客想點什麼：
-                    {repeat} people {times}
-                        food = {ask} '你想點什麼？'
-                        {print} food
-                    {print} '謝謝你點餐！'
-                    {print} '祝你用餐愉快！'
-                    ```
-                answer_code: |
                     ```
                     {print} '歡迎光臨 Hedy 餐廳！'
                     people = {ask} '今天有幾位用餐？'

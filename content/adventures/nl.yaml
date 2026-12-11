@@ -4084,21 +4084,23 @@ adventures:
                     ```
             9:
                 story_text: |
-                    In dit level kun je meerdere regels code herhalen, wat betekent dat je meerdere mensen kunt vragen wat ze willen eten en drinken en dat ook nog kunt printen.
-                    Kijk maar naar het voorbeeld!
-
                     ### Opdracht
-                    Breid je code uit met meer dingen op het menu. Bijvoorbeeld: vragen of ze drinken willen, of toetjes. Voeg minstens nog een extra vraag toe. **Extra** Voeg alles toe aan het menu dat je kan verzinnen, zoveel dingen als je wil!
+                    Maak dit restaurantprogramma na!
                 example_code: |
                     ```
                     #De klanten welkom heten bij het restaurant:
                     {print} 'Welkom bij McHedy!'
                     {print} 'U kunt hier uw bestelling doorgeven'
                     mensen = {ask} 'Voor hoeveel personen wilt u bestellen?'
+
                     #Alle mensen vragen wat ze willen bestellen:
                     {repeat} mensen {times}
-                        eten = {ask} 'Wat wilt u eten?'
-                        {print} eten
+                        voorgerecht = {ask} 'Wat wilt u voor voorgerecht?'
+                        {print} starter
+                        hoofdgerecht = {ask} 'Wat wilt u voor hoofdgerecht?'
+                        {print} main
+                        dessert = {ask} 'Wat wilt u voor dessert?'
+                        {print} dessert
                     {print} 'Bedankt voor uw bestelling.'
                     {print} 'Eet smakelijk!'
                     ```

@@ -5628,26 +5628,7 @@ adventures:
                     {repeat} people {times} drink = {ask} 'Čo chceš piť?'
                     ```
             9:
-                story_text: |
-                    Na tejto úrovni sa dá virtuálna reštaurácia spraviť bohatšia opakovaním viacerých riadkov kódu. Takto:
-
-                    ### Cvičenie
-                    Tento kód sa dá rozšíriť o ďalšie položky na jedálnom lístku, napríklad nápoje a/alebo viac chodov či dezertov. Pridaj aspoň jednu ďalšiu položku.
-                    **Navyše** Pridaj ešte viac položiek, koľko chceš!
                 example_code: |
-                    ```
-                    #Welcoming customers to the restaurant:
-                    {print} 'Vitaj v reštaurácii Chez Hedy!'
-                    people = {ask} 'Koľko ľudí sa dnes pridá?'
-                    {print} 'Výborne!'
-                    #Asking all people what they want to order:
-                    {repeat} people {times}
-                        food = {ask} 'Čo chceš objednať?'
-                        {print} food
-                    {print} 'Ďakujeme za objednávku!'
-                    {print} 'Prajeme dobrú chuť!'
-                    ```
-                answer_code: |
                     ```
                     {print} 'Vitaj v reštaurácii Chez Hedy!'
                     people = {ask} 'Koľko ľudí sa dnes pridá?'

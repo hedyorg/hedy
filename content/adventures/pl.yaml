@@ -1837,24 +1837,6 @@ adventures:
                     {print} 'Witamy w restauracji Chez Hedy'
                     osoby = {ask} 'Ile osób dzisiaj do nas dołącza?'
                     ```
-            9:
-                story_text: |
-                    Na tym poziomie możesz rozbudować swoją wirtualną restaurację, powtarzając wiele linii kodu. W ten sposób:
-
-                    ### Ćwiczenie
-                    Ten kod można rozszerzyć o więcej pozycji w menu, na przykład oferując napoje i/lub wiele dań, lub deserów. Dodaj jeszcze co najmniej jeden element.
-                    **Dodatkowo** Dodaj jeszcze więcej elementów, tyle opcji, ile chcesz!
-                example_code: |
-                    ```
-                    {print} 'Witamy w Restauracji Chez Hedy!'
-                    osoby = {ask} 'Ile osób dzisiaj do nas dołączy?'
-                    {print} 'Świetnie!'
-                    {repeat} osoby {times}
-                        jedzenie = {ask} 'Co chcieliby Państwo zamówić?'
-                        {print} jedzenie
-                    {print} 'Dziękuję za zamówienie!'
-                    {print} 'Smacznego!'
-                    ```
             10:
                 story_text: "Na tym poziomie możesz użyć wcięć, aby Twoja restauracja była bardziej realistyczna i zabawniejsza!\n\n### Ćwiczenie\nWcięcie zostało usunięte z przykładowego kodu.\nCzy potrafisz określić, ile wcięć potrzebuje każda linia, aby kod działał poprawnie?\nJeśli klient zamawia pizzę, Hedy nie powinna pytać, jakiego sosu chce klient.\n\n**Dodatkowo** Restauracja nie posiada wszystkich sosów. Sporządź listę dostępnych sosów i przy każdym zamówieniu napisz, czy je sprzedajesz. <br>\n**Dodatkowo** Pizze mają dodatki. Zapytaj klientów, czego chcą.<br>\n**Dodatkowo** Czy klienci chcą drinka? Zapytaj ich też! <br>\n"
                 example_code: "```\n{print} 'Witamy w Restauracji Chez Hedy!'\nosoby = {ask} 'Ile osób dzisiaj do nas dołączy?'\n{print} 'Świetnie!'\ncena = 0\n{repeat} osoby {times}\n_ jedzenie = {ask} 'Co chciałbyś zamówić?'\n_ {print} jedzenie \n_ {if} jedzenie {is} frytki\n_ cena = cena + 3\n_ sos = {ask} 'Jaki sos chciałbyś mieć do swoich frytek?'\n_ {if} sos {is} nie\n_ {print} 'bez sosu'\n _ {else}\n_ cena = cena + 1\n_ {print} 'z ' sos\n_ {if} jedzenie {is} pizza\n _ cena = cena + 4\n{print} 'To będzie ' cena ' złotych.'\n{print} 'Smacznego!'\n```\n"

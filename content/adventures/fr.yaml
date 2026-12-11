@@ -4183,26 +4183,7 @@ adventures:
                     personnes = {ask} "Combien de personnes vont nous rejoindre aujourd'hui ?"
                     ```
             9:
-                story_text: |
-                    À ce niveau, tu peux rendre ton restaurant virtuel plus élaboré en répétant plusieurs lignes de code. Comme ceci :
-
-                    ### Exercice
-                    Ce code peut être complété avec d'autres éléments de menu, par exemple, proposer des boissons, et/ou plusieurs plats ou desserts. Ajoute au moins un autre élément.
-                    **Bonus** Ajoute encore plus d'éléments. Propose autant de choix que tu veux !
                 example_code: |
-                    ```
-                    # Accueil des convives au restaurant
-                    {print} "Bienvenue au restaurant Chez Hedy !"
-                    personnes = {ask} "Combien de personnes doivent nous rejoindre aujourd'hui ?"
-                    {print} "Génial !"
-                    # prise de commande des convives
-                    {repeat} personnes {times}
-                        plat = {ask} "Que voulez-vous commander ?"
-                        {print} plat
-                    {print} "Merci d'avoir commandé !"
-                    {print} "Bon appétit !"
-                    ```
-                answer_code: |
                     ```
                     {print} "Bienvenue au restaurant Chez Hedy !"
                     personnes = {ask} "Combien de personnes doivent nous rejoindre aujourd'hui ?"
