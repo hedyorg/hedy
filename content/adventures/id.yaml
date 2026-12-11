@@ -8,7 +8,7 @@ adventures:
                 story_text: |
                     Di level 1 kamu bisa membuat cerita dengan karakter utama berbeda yang kamu masukkan sendiri.
 
-                    Pada baris pertama, gunakan `{ask}` dan tanyakan siapa karakter utama ceritanya. Lalu gunakan {answer} jika ingin memakai nama karakter tersebut.
+                    Pada baris pertama, gunakan `{ask}` dan tanyakan siapa karakter utama ceritanya. Lalu gunakan `{answer}` jika ingin memakai nama karakter tersebut.
 
                 example_code: "```\n{ask} Karakter utama cerita ini adalah\n{print} {answer} sekarang akan berjalan di hutan\n{print} Agak takut, {answer} terus berjalan\n{print} {answer} mendengar suara-suara aneh di mana-mana\n{print} Mereka takut ini hutan berhantu\n```\n"
                 story_text_2: |
@@ -99,7 +99,7 @@ adventures:
                     animals {is} lion, zebra, flamingo
                     {print} Halo anak-anak! Hari ini kita akan ke kebun binatang!
                     favorite_animal {is} {ask} Hewan mana yang ingin kamu kunjungi hari ini?
-                    {add} favorite_animal {to} animals
+                    {add} favorite_animal {to_list} animals
                     {sleep} 2
                     {print} Ayo menuju animals {at} {random}
                     {sleep}
@@ -131,7 +131,7 @@ adventures:
                 answer_code: |
                     ```
                     name {is} {ask} 'Siapa namamu?'
-                    {print} 'Karakter utamanya bernama' name
+                    {print} 'Karakter utamanya bernama ' name
                     {print} name ' sekarang akan berjalan di hutan'
                     {print} name ' agak takut'
                     animals {is} 🦔, 🐿, 🦉, 🦇
@@ -257,7 +257,7 @@ adventures:
                         {print} 'Robin pulang'
                     ```
                 story_text_2: |
-                    Dengan menggunakan perintah `{and}` dan `{or}`, kamu bisa membuat ceritamu lebih fleksibel. Kamu bisa mengajukan dua pertanyaan dan merespons kombinasi jawabannya.
+                    Dengan menggunakan perintah `{and}` dan `{or}`, kamu bisa membuat ceritamu lebih fleksibel. Kamu bisa mengajukan beberapa pertanyaan dan merespons kombinasi jawabannya.
 
                     ### Latihan 1
                     Lihat kode contoh dan selesaikan. Lalu tambahkan setidaknya 2 kode `{if}` lagi dengan `{and}` atau `{or}`.
@@ -374,7 +374,7 @@ adventures:
                         location = {input}('Di mana kamu ingin mencari?')
                         {if} location == 'desk':
                             {print}('Ini dia! Kamu menemukan 6 raket!')
-                            keys = 'found'
+                            rackets = 'found'
                         {else}:
                             {print}('Bukan di ', location)
                     {print}('Sekarang kamu bisa main tenis dengan semua temanmu.')
@@ -461,10 +461,10 @@ adventures:
                     ```
                 answer_code: |
                     ```
-                    {print} Mystery milkshake
+                    {print} Milkshake misteri
                     flavors {is} strawberry, chocolate, vanilla
                     hope {is} {ask} Rasa apa yang kamu harapkan?
-                    {add} hope {to} flavors
+                    {add} hope {to_list} flavors
                     allergies {is} {ask} Kamu alergi rasa apa?
                     {remove} allergies {from} flavors
                     {print} Kamu dapat milkshake flavors {at} {random}
@@ -503,7 +503,7 @@ adventures:
                 answer_code: |
                     ```
                     {ask} Bagaimana kabarmu?
-                    {print} Kamu answer
+                    {print} Kamu {answer}
                     {ask} Apa olahraga favoritmu?
                     {print} Kamu suka {answer}
                     {ask} Apa olahraga yang paling tidak kamu sukai?
@@ -754,10 +754,10 @@ adventures:
                     ```
             14:
                 story_text: |
-                    Di level ini kamu akan membuat program untuk berlatih tabel perkalian.
-                    Kamu pilih tabel perkalian mana yang ingin kamu latih, lalu ditanya semua perkalian sampai 10.
-                    Selesaikan kode: Cetak apakah jawabannya benar atau salah, dan cetak jawaban yang benar jika ada kesalahan.
-                    Juga, beri poin untuk setiap jawaban benar dan tampilkan skor akhir.
+                    Di level ini, kamu akan membuat program untuk latihan perkalian.
+                    Kamu bisa memilih perkalian berapa yang mau dilatih, lalu program akan menanyakan semua perkaliannya dari 1 sampai 10.
+                    Lengkapi kodenya: cetak apakah jawabannya benar atau salah. Kalau salah, cetak juga jawaban yang benar.
+                    Lalu, beri poin untuk setiap jawaban yang benar dan tampilkan skor akhirnya.
                 example_code: |
                     ```
                     #Menanyakan tabel perkalian:
@@ -940,9 +940,9 @@ adventures:
                 answer_code: |
                     ```
                     {print} Aku suka pemrograman
-                    {print} Kamu juga suka pemrograman?
+                    {ask} Kamu juga suka pemrograman?
                     {print} {answer}
-                    {print} Apa hobimu?
+                    {ask} Apa hobimu?
                     {print} Hobimu adalah {answer}
                     ```
             2:

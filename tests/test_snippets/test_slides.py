@@ -1,7 +1,3 @@
-from os import path
-
-from parameterized import parameterized
-
 from tests.Tester import HedyTester
 from . import snippet_tester
 
@@ -15,8 +11,6 @@ lang = None
 level = None
 snippets = []  # snippet_tester.filter_snippets(snippets, lang=lang, level=level)
 
-
-class TestsSlidesPrograms(snippet_tester.HedySnippetTester):
-    @parameterized.expand(snippet_tester.snippets_with_names(snippets), skip_on_empty=True)
-    def test_slide_programs(self, name, snippet):
-        self.do_snippet(snippet)
+snippet_tester.create_language_test_classes(
+    globals(), 'TestsSlidesPrograms', 'test_slide_programs', snippets
+)

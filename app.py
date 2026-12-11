@@ -57,7 +57,10 @@ from website import (ab_proxying, admin, auth_pages, aws_helpers,
 from website.auth import (current_user, is_admin, is_teacher, is_second_teacher, is_super_teacher, is_students_teacher,
                           has_public_profile, login_user_from_token_cookie, requires_login, requires_login_redirect,
                           forget_current_user)
-from website.hedy_website_utils import load_all_adventures_for_index
+from website.hedy_website_utils import (
+    fetch_student_adventures_cached,
+    load_all_adventures_for_index,
+)
 from website.log_fetcher import log_fetcher
 from website.frontend_types import Adventure, Program, ExtraStory, SaveInfo, Solution
 from website.flask_hedy import g_db
@@ -323,17 +326,22 @@ def first_code_block(markdown):
     return (match.group(1) if match else markdown).strip('\n')
 
 
-def load_saved_programs(level, into_adventures, preferential_program: Optional[Program]):
+def load_saved_programs(level, into_adventures, preferential_program: Optional[Program],
+                        level_programs: Optional[dict[str, Program]] = None):
     """Load saved previous saved programs by the current user into the given adventures array.
 
     Mutates the adventures in-place, by setting the 'save_name'
     and 'save_info' attributes of adventures.
     """
-    if not current_user()['username']:
+    username = current_user()['username']
+    if not username:
         return
 
-    loaded_programs = {k: Program.from_database_row(r)
-                       for k, r in g_db().last_level_programs_for_user(current_user()['username'], level).items()}
+    if level_programs is None:
+        loaded_programs = {k: Program.from_database_row(r)
+                           for k, r in g_db().last_level_programs_for_user(username, level).items()}
+    else:
+        loaded_programs = dict(level_programs)
 
     # If there is a preferential program, overwrite any other one that might exist so we definitely
     # load this one.
@@ -344,14 +352,21 @@ def load_saved_programs(level, into_adventures, preferential_program: Optional[P
     #
     # For every adventure, find a program in the `loaded_programs` dictionary.
     # Since the program may be saved under either the id or the actual name, check both.
+    matched = []
     for adventure in into_adventures:
         program = loaded_programs.get(adventure.short_name)
         if not program:
             program = loaded_programs.get(adventure.name)
         if not program:
             continue
-        student_adventure_id = f"{current_user()['username']}-{program['adventure_name']}-{level}"
-        student_adventure = g_db().student_adventure_by_id(student_adventure_id)
+        student_adventure_id = f"{username}-{program['adventure_name']}-{level}"
+        matched.append((adventure, program, student_adventure_id))
+
+    student_adventures = fetch_student_adventures_cached(
+        [sid for _, _, sid in matched]
+    )
+    for adventure, program, student_adventure_id in matched:
+        student_adventure = student_adventures.get(student_adventure_id)
         adventure.save_name = program.name
         adventure.editor_contents = program.code
         adventure.save_info = SaveInfo.from_program(program)
@@ -1326,7 +1341,7 @@ def hour_of_code(level, program_id=None):
 
     adventures = load_adventures_for_level(level, subset=HOUR_OF_CODE_ADVENTURES[level])
     load_customized_adventures(level, customizations, adventures)
-    load_saved_programs(level, adventures, loaded_program)
+    load_saved_programs(level, adventures, loaded_program, user_programs.get(level, {}))
     adventures_for_index = load_all_adventures_for_index(customizations, user_programs, ADVENTURES)
     for index_level, index_adventures in adventures_for_index.items():
         adventures_for_index[index_level] = [
@@ -1447,7 +1462,7 @@ def index(level, program_id):
 
     adventures = load_adventures_for_level(level)
     load_customized_adventures(level, customizations, adventures)
-    load_saved_programs(level, adventures, loaded_program)
+    load_saved_programs(level, adventures, loaded_program, user_programs.get(level, {}))
     adventures_for_index = load_all_adventures_for_index(customizations, user_programs, ADVENTURES)
 
     initial_tab = adventures[0].short_name

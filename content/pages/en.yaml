@@ -498,7 +498,7 @@ teacher-guide:
                     {else} {print} 'less cool!'
                 solution_text: Always check whether the variable has the same name throughout the code. Slight differences can be hard to spot (for example plurals) but they will interfere with the code.
                 solution_code: |-
-                    horse {is} {ask} 'What is your horse called'
+                    horse {is} {ask} 'What is your horse called?'
                     {if} horse {is} Bonfire {print} 'cool!'
                     {else} {print} 'less cool!'
         -   title: Students still forget the quotes on both sides
@@ -507,7 +507,7 @@ teacher-guide:
                 error_code: |-
                     {if} name {is} Hedy {print} fun
                     {else} {print} 'meh!
-                solution_text: Always use 2 quotes in a print command.
+                solution_text: Always use 2 quotes in a `{print}` command.
                 solution_code: |-
                     {if} name {is} Hedy {print} 'fun'
                     {else} {print} 'meh!'
@@ -520,7 +520,7 @@ teacher-guide:
                 solution_text: Remove the quotes to get the code to work.
                 solution_code: |-
                     {if} name {is} Hedy {print} 'fun'
-                    {else} {print} 'meh!
+                    {else} {print} 'meh!'
         -   title: Students use long variable names containing two or more words
             example:
                 error_text: Variables in Hedy can't contain spaces, so, in order to use together several words, students need to connect them using underscores (_)
@@ -576,7 +576,7 @@ teacher-guide:
                     {if} animal {is} dog {print} 'I love dogs too!'
                     {elif} animal {is} cat {print} 'Cats are okay'
                     {else} {print} 'Cool animal'
-                solution_text: "From this level on, you not only need to put {if} and {else} on seperate lines. You also need to seperate the conditional and the comamnd on seperate lines. Like this: "
+                solution_text: "From this level on, you not only need to put `{if}` and `{else}` on separate lines. You also need to separate the conditional and the command on different lines. Like this: "
                 solution_code: animal {is} {ask} 'What is your favorite animal?' {if} animal {is} dog {print} 'I love dogs too!' {elif} animal {is} cat {print} 'Cats are okay' {else} {print} 'Cool animal'
         -   title: Students use `{elif}` like `{else}`, so without a conditional
             example:
@@ -1116,13 +1116,13 @@ teacher-guide:
             The performance graph can provide you with insight in how the students are performing in your class. You can find the performance graph on your class page.
             Select the level your students are currently working on. Now you'll see a graph where all your students are a dot. On the x-axis you'll see how many adventures they've worked on, so the farther to the right, the more adventures they've worked on.
             On the y-axis, you can see the amount of errors they've made. The higher up, the higher the amount of programs they've run with a mistake in it.
-            Hovering the dot will give you more information: the username shows up as well as the amount of adventures, amount of errors and amount of succesful runs they've had this level.
+            Hovering the dot will give you more information: the username shows up as well as the amount of adventures, amount of errors and amount of successful runs they've had this level.
     -   title: How to grade your students' work
         text: |-
             Go to your class page and go to 'Grading'. Here you'll find a table with all the submitted programs from your students.
-            Use the filters to select which level, student or adevntrue you'd like to grade. Please note that you have to press the button 'Filter' for the filter to work.
+            Use the filters to select which level, student or adventure you'd like to grade. Please note that you have to press the button 'Filter' for the filter to work.
             Are you ready to start grading? Click on the adventure in the table to check the student's work. Are you happy with the student's work? Click the checkmark in the 'Accepted' column.
-            The student will recieve a checkmark in their adventure menu too, so they know their work is accepted.
+            The student will receive a checkmark in their adventure menu too, so they know their work is accepted.
             Would you like a better look at the program, or would you like to run the program? Click 'View program' and a new tab will open up with the program.
             If you're happy with the student's work, you can accept the program. If not, you can send it back to the student by pressing 'allow resubmission'.
             Are you done with grading a program, you can press 'Next adventure' and move on to the next program in the table.

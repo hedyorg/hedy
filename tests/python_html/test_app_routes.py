@@ -130,6 +130,239 @@ class TestHedyEditorRoute:
         assert body.strip() != ''
         assert '<html' in body.lower()
 
+    def test_hedy_batches_student_adventures_and_queries_programs_once(
+        self, client, given, template_variables, monkeypatch
+    ):
+        """GET /hedy/<level> fetches user programs once and batches student_adventures reads."""
+        teacher = given.a_teacher_account()
+        class_ = given.a_class(teacher['username'])
+        given.db.update_class_customizations({
+            'id': class_['id'],
+            'levels': [1, 2],
+            'opening_dates': {},
+            'other_settings': [],
+            'level_thresholds': {},
+            'sorted_adventures': {
+                '1': [
+                    {'name': 'print_command', 'from_teacher': False},
+                    {'name': 'parrot', 'from_teacher': False},
+                ],
+                '2': [
+                    {'name': 'ask_command', 'from_teacher': False},
+                ],
+            },
+        })
+        student = given.logged_in_as_new_student()
+        given.db.add_student_to_class(class_['id'], student['username'])
+
+        p1 = given.some_saved_program(
+            student['username'],
+            level=1,
+            adventure_name='print_command',
+            name='Print saved',
+            code='print hi',
+            submitted=True,
+        )
+        given.some_saved_program(
+            student['username'],
+            level=1,
+            adventure_name='parrot',
+            name='Parrot saved',
+            code='print squawk',
+            submitted=True,
+        )
+        p2 = given.some_saved_program(
+            student['username'],
+            level=2,
+            adventure_name='ask_command',
+            name='Ask saved',
+            code='x is ask hi',
+            submitted=True,
+        )
+        given.db.store_student_adventure({
+            'id': f"{student['username']}-print_command-1",
+            'ticked': True,
+            'program_id': p1['id'],
+        })
+        given.db.store_student_adventure({
+            'id': f"{student['username']}-ask_command-2",
+            'ticked': True,
+            'program_id': p2['id'],
+        })
+
+        counts = {
+            'programs_for_user': 0,
+            'last_level_programs_for_user': 0,
+            'student_adventure_by_id': 0,
+            'student_adventures_by_ids': 0,
+        }
+        orig_programs_for_user = given.db.programs_for_user
+        orig_last_level = given.db.last_level_programs_for_user
+        orig_sa_single = given.db.student_adventure_by_id
+        orig_sa_batch = given.db.student_adventures_by_ids
+
+        def tracked_programs_for_user(*args, **kwargs):
+            counts['programs_for_user'] += 1
+            return orig_programs_for_user(*args, **kwargs)
+
+        def tracked_last_level(*args, **kwargs):
+            counts['last_level_programs_for_user'] += 1
+            return orig_last_level(*args, **kwargs)
+
+        def tracked_sa_single(*args, **kwargs):
+            counts['student_adventure_by_id'] += 1
+            return orig_sa_single(*args, **kwargs)
+
+        def tracked_sa_batch(*args, **kwargs):
+            counts['student_adventures_by_ids'] += 1
+            return orig_sa_batch(*args, **kwargs)
+
+        monkeypatch.setattr(given.db, 'programs_for_user', tracked_programs_for_user)
+        monkeypatch.setattr(given.db, 'last_level_programs_for_user', tracked_last_level)
+        monkeypatch.setattr(given.db, 'student_adventure_by_id', tracked_sa_single)
+        monkeypatch.setattr(given.db, 'student_adventures_by_ids', tracked_sa_batch)
+
+        response = client.get('/hedy/1')
+        assert_html_response(response)
+        context = last_template_context(template_variables)
+
+        assert counts['programs_for_user'] == 1
+        assert counts['last_level_programs_for_user'] == 0
+        assert counts['student_adventure_by_id'] == 0
+        assert counts['student_adventures_by_ids'] == 2
+
+        adventures_by_name = {a.short_name: a for a in context['adventures']}
+        assert adventures_by_name['print_command'].editor_contents == 'print hi'
+        assert adventures_by_name['print_command'].is_checked is True
+        assert adventures_by_name['parrot'].editor_contents == 'print squawk'
+        assert adventures_by_name['parrot'].is_checked is False
+
+        l1_index = {a['short_name']: a for a in context['adventures_for_index'][1]}
+        l2_index = {a['short_name']: a for a in context['adventures_for_index'][2]}
+        assert l1_index['print_command']['state'] == 'ticked'
+        assert l1_index['parrot']['state'] == 'submitted'
+        assert l2_index['ask_command']['state'] == 'ticked'
+
+    def test_hedy_preferential_program_does_not_mutate_index_state(
+        self, client, given, template_variables, monkeypatch
+    ):
+        """Loading a shared program should not overwrite the user's dropdown state."""
+        teacher = given.a_teacher_account()
+        class_ = given.a_class(teacher['username'])
+        given.db.update_class_customizations({
+            'id': class_['id'],
+            'levels': [1],
+            'opening_dates': {},
+            'other_settings': [],
+            'level_thresholds': {},
+            'sorted_adventures': {
+                '1': [{'name': 'print_command', 'from_teacher': False}],
+            },
+        })
+        other_user = given.a_student_account()
+        shared_prog = given.some_saved_program(
+            other_user['username'],
+            level=1,
+            adventure_name='print_command',
+            name='Shared print',
+            code='print shared',
+            public=1,
+            submitted=True,
+        )
+
+        student = given.logged_in_as_new_student()
+        given.db.add_student_to_class(class_['id'], student['username'])
+        given.some_saved_program(
+            student['username'],
+            level=1,
+            adventure_name='print_command',
+            name='Own print',
+            code='print mine',
+            submitted=False,
+        )
+
+        sa_single_calls = []
+        last_level_calls = []
+        monkeypatch.setattr(
+            given.db,
+            'student_adventure_by_id',
+            lambda *a, **kw: sa_single_calls.append(a),
+        )
+        monkeypatch.setattr(
+            given.db,
+            'last_level_programs_for_user',
+            lambda *a, **kw: last_level_calls.append(a),
+        )
+
+        response = client.get(f"/hedy/1/{shared_prog['id']}")
+        assert_html_response(response)
+        context = last_template_context(template_variables)
+
+        assert sa_single_calls == []
+        assert last_level_calls == []
+
+        adventures_by_name = {a.short_name: a for a in context['adventures']}
+        assert adventures_by_name['print_command'].editor_contents == 'print shared'
+        l1_index = {a['short_name']: a for a in context['adventures_for_index'][1]}
+        assert 'state' not in l1_index['print_command']
+
+    def test_hour_of_code_reuses_user_programs_and_batches_student_adventures(
+        self, client, given, template_variables, monkeypatch
+    ):
+        """GET /hour-of-code/<level> queries programs once and batches student_adventures."""
+        student = given.logged_in_as_new_student()
+        p1 = given.some_saved_program(
+            student['username'],
+            level=1,
+            adventure_name='print_command',
+            name='HOC Print',
+            code='print hoc',
+        )
+        given.db.store_student_adventure({
+            'id': f"{student['username']}-print_command-1",
+            'ticked': True,
+            'program_id': p1['id'],
+        })
+
+        counts = {'programs_for_user': 0, 'last_level': 0, 'sa_single': 0, 'sa_batch': 0}
+        orig_pfu = given.db.programs_for_user
+        orig_sa_batch = given.db.student_adventures_by_ids
+
+        monkeypatch.setattr(
+            given.db,
+            'programs_for_user',
+            lambda *a, **kw: (counts.__setitem__('programs_for_user', counts['programs_for_user'] + 1)
+                              or orig_pfu(*a, **kw)),
+        )
+        monkeypatch.setattr(
+            given.db,
+            'last_level_programs_for_user',
+            lambda *a, **kw: counts.__setitem__('last_level', counts['last_level'] + 1) or {},
+        )
+        monkeypatch.setattr(
+            given.db,
+            'student_adventure_by_id',
+            lambda *a, **kw: counts.__setitem__('sa_single', counts['sa_single'] + 1),
+        )
+        monkeypatch.setattr(
+            given.db,
+            'student_adventures_by_ids',
+            lambda *a, **kw: (counts.__setitem__('sa_batch', counts['sa_batch'] + 1)
+                              or orig_sa_batch(*a, **kw)),
+        )
+
+        response = client.get('/hour-of-code')
+        assert_html_response(response)
+        context = last_template_context(template_variables)
+
+        assert counts['programs_for_user'] == 1
+        assert counts['last_level'] == 0
+        assert counts['sa_single'] == 0
+        assert counts['sa_batch'] == 1
+        adventures_by_name = {a.short_name: a for a in context['adventures']}
+        assert adventures_by_name['print_command'].editor_contents == 'print hoc'
+        assert adventures_by_name['print_command'].is_checked is True
+
 
 class TestAuthRoutes:
     """Test authentication-related routes."""

@@ -1,76 +1,168 @@
 1:
     1:
         name: '{print}'
-        explanation: '`{print}` ile bir şey yazdırın.'
-        demo_code: '{print} Merhaba, Hedy''ye hoş geldiniz!'
+        explanation: '`{print}` komutuyla bir şey yazdır.'
+        demo_code: '{print} Merhaba, Hedy''ye hoş geldin!'
     2:
         name: '{ask}'
-        explanation: '`{ask}` ile bir şey sor.'
-        demo_code: '{ask} En sevdiğin renk nedir?'
+        explanation: '`{ask}` komutuyla bir şey sor.'
+        demo_code: '{ask} En sevdiğin spor nedir?'
     3:
         name: '{answer}'
-        explanation: '`{answer}` kullanarak bir şeyi tekrar edin.'
+        explanation: '`{answer}` ile cevabı yazdır.'
         demo_code: |-
-            {ask} En sevdiğin renk nedir?
-            {print} demek en sevdiğin renk {answer}
+            {ask} En sevdiğin spor nedir?
+            {print} demek en sevdiğin spor {answer}
     5:
         name: '{forward}'
-        explanation: '`{forward}`ile bir çizgi çizin.'
+        explanation: '`{forward}` komutuyla bir çizgi çiz.'
         demo_code: '{forward} 100'
     6:
         name: '{turn}'
-        explanation: '`{turn}` ile çizim kaplumbağasını döndürün.'
+        explanation: 'Çizen kaplumbağayı `{turn}` komutuyla döndür.'
         demo_code: |-
             {forward} 25
             {turn} {left}
             {forward} 25
             {turn} {right}
+    4:
+        name: '{play}'
+        explanation: '`{play}` komutuyla bir müzik notası çal.'
+        demo_code: '{play} C5'
 2:
     1:
         name: '{is}'
-        explanation: '`{is}` kullanarak, programda kullanılacak bir kelimeye bir isim verin. İsmi kendiniz seçebilirsiniz.'
+        explanation: '`{is}` komutuyla bir değişken kullan.'
         demo_code: |-
             isim {is} Hedy
-            {print} merhaba isim
+            {print} hoş geldin isim
     3:
         name: '{sleep}'
-        explanation: '`{sleep}` ile Hedy''nin bir(kaç) saniye duraklamasını sağlayın.'
+        explanation: '`{sleep}` komutuyla Hedy''yi bir(kaç) saniye bekletebilirsin.'
         demo_code: |-
             {sleep} 3
+    2:
+        demo_code: |-
+            spor {is} {ask} En sevdiğin spor nedir?
+            {print} spor senin favorin!
+        explanation: '`{ask}` komutuyla bir şey sor. Dikkat! `{is}` komutuyla bir değişken kullanman gerekiyor.'
+        name: '{ask}'
+    4:
+        demo_code: |-
+            {forward} 100
+            {turn} 90
+            {forward} 100
+            {turn} -90
+        explanation: Artık sadece `{right}` ve `{left}` değil, istediğin her açıda dönebilirsin.
+        name: '{turn} 90'
+    5:
+        demo_code: |-
+            # yazdır
+            {print} merhaba dünya 🌍
+            # çal
+            {play} C5
+            # ileri
+            {forward} 100
+        explanation: '`{print}`, `{play}`, `{forward}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
 3:
     2:
-        name: Rastgele seçin
-        explanation: '`{at}` ve `{random}` ile bir gruptan rastgele bir kelime seçin.'
+        name: Rastgele seç
+        explanation: '`{at} {random}` komutuyla bir gruptan rastgele bir kelime seç.'
         demo_code: |-
-            hayvanlar {is} köpek, kedi, kanguru
+            hayvanlar {is} ördek, köpek, gergedan
             {print} hayvanlar {at} {random}
     3:
         name: '{add}'
-        explanation: '`{add}` bir öğe `{to_list}` bir liste.'
+        explanation: '`{add}` ve `{to_list}` komutlarıyla listeye bir eleman ekle.'
         demo_code: |-
-            hayvanlar {is} inek, kedi
-            {add} köpek {to_list} hayvanlar
+            hayvanlar {is} ördek, köpek, gergedan
+            {add} kedi {to_list} hayvanlar
     4:
         name: '{remove}'
-        explanation: '`{remove}` bir öğe `{from}` bir liste.'
+        explanation: '`{remove}` ve `{from}` komutlarıyla listeden bir eleman kaldır.'
         demo_code: |-
-            hayvanlar {is} kedi, köpek, inek
+            hayvanlar {is} ördek, köpek, gergedan
             {remove} köpek {from} hayvanlar
+    1:
+        demo_code: hayvanlar {is} ördek, köpek, gergedan
+        explanation: '`{is}` komutuyla bir liste oluştur.'
+        name: '{is} komutuyla liste oluştur'
+    5:
+        demo_code: |-
+            # yazdır
+            {print} merhaba dünya 🌍
+            # eşittir
+            isim {is} Hedy
+            # sor
+            spor {is} {ask} En sevdiğin spor nedir?
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # uyu
+            {sleep} 3
+        explanation: '`{print}`, `{is}`, `{ask}`, `{play}`, `{turn}`, `{forward}`, `{sleep}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
 4:
     1:
         name: '{print}'
-        explanation: Tırnak işaretlerini kullanarak tam olarak yazdırın.
-        demo_code: '{print} "Merhaba, Hedy''ye hoş geldiniz."'
+        explanation: Tırnak işareti kullanarak yazdır.
+        demo_code: '{print} "Merhaba, Hedy''ye hoş geldin."'
     2:
         name: '{is}'
-        explanation: Bir metne bir isim verin ve `{print}` ile tırnak işaretleri olmadan yazdırın.
+        explanation: Bir değişken kullan. Değişkeni tırnak dışında bırak.
         demo_code: |-
             isim {is} Hedy
             {print} 'benim adım ' isim
+    3:
+        demo_code: |-
+            spor {is} {ask} 'En sevdiğin spor nedir?'
+            {print} 'Ben de ' spor ' severim!'
+        explanation: '`{ask}` komutuyla bir şey sor.'
+        name: '{ask}'
+    4:
+        demo_code: "{print} \"Merhaba! Ben Hedy'yim!\""
+        explanation: Bazen yazdırmak istediğin metinde kesme işareti kullanman gerekir. O zaman çift tırnak işareti kullanabilirsin.
+        name: Çift tırnak işaretiyle {print}
+    5:
+        demo_code: '{clear}'
+        explanation: '`{clear}` komutuyla ekranı temizle.'
+        name: '{clear}'
+    6:
+        demo_code: |-
+            {color} kırmızı
+            {forward} 100
+        explanation: Kaplumbağanın başka bir renkle çizmesi için `{color}` komutunu kullan.
+        name: '{color} kırmızı'
+    7:
+        demo_code: |-
+            # liste
+            hayvanlar {is} ördek, köpek, gergedan
+            # rastgele seçme
+            {print} hayvanlar {at} {random}
+            # listeye ekleme
+            {add} kedi {to_list} hayvanlar
+            # listeden kaldırma
+            {remove} köpek {from} hayvanlar
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # uyu
+            {sleep} 3
+        explanation: '`{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
 9:
     1:
-        name: '{if} ile çoklu satırlar'
-        explanation: '`{ask}` ile bir toplama sorusunun cevabını alın ve doğru olup olmadığına bakın. Şimdi iki satır yazdırıyoruz.'
+        name: '{if} komutuyla birden çok satır'
+        explanation: 'Artık `{if}` ve `{else}` komutlarından sonra birden çok kod satırı kullanabilirsin.'
         demo_code: |-
             cevap = {ask} '10 artı 10 kaç eder?'
             {if} cevap {is} 20
@@ -78,101 +170,912 @@
                 {print} 'Cevap gerçekten de ' cevap
             {else}
                 {print} 'Yanlış'
-                {print} 'Cevap 20 olacaktı'
+                {print} 'Cevap 20'
     2:
-        name: '{repeat} ile çoklu satırlar'
-        explanation: Birden fazla satırı tekrarlayın.
+        name: '{repeat} komutuyla birden çok satır'
+        explanation: Tekrarlarken girinti kullan.
         demo_code: |-
-            {repeat} 4 {times}
-                {print} 'Hello!'
+            {repeat} 3 {times}
+                {print} 'Merhaba!'
+    3:
+        demo_code: |-
+            # eşittir
+            güzel_renkler = yeşil, sarı
+            favori_renk = turuncu
+            # eğer şunda
+            {if} favori_renk {in} güzel_renkler
+                {print} 'güzel!'
+            # değileğer
+            {elif} favori_renk {is} pembe
+                {print} 'fena değil!'
+            # değilse
+            {else}
+                {print} 'eh işte'
+
+            # eşittir
+            isim = Hedy
+            # yazdır
+            {print} 'benim adım ' isim
+            # sor
+            spor = {ask} 'En sevdiğin spor nedir?'
+
+            # liste
+            hayvanlar = ördek, köpek, gergedan
+            # rastgele seçme
+            {print} hayvanlar {at} {random}
+            # listeye ekleme
+            {add} kedi {to_list} hayvanlar
+            # listeden kaldırma
+            {remove} köpek {from} hayvanlar
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} kırmızı
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+
+            # matematik
+            {print} '5 artı 5 eder ' 5 + 5
+            {print} '5 eksi 5 eder ' 5 - 5
+            {print} '5 çarpı 5 eder ' 5 * 5
+            {print} '5 bölü 5 eder ' 5 / 5
+        explanation: '`{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
 13:
     1:
         name: '{print}'
-        explanation: '`{print}` ifadesinden sonra parantez kullanmanız gerekir.'
+        explanation: 'Python''da metni böyle yazdır.'
         demo_code: '{print}(''Merhaba!'')'
     2:
-        name: '{print} ile değişken'
-        explanation: '`{print}` ile daha fazla öğe yazdırıyorsanız, parantezler ve virgüller kullanmanız gerekir.'
+        name: 'Değişkenle {print}'
+        explanation: '`{print}` komutuyla birden çok şey yazdırıyorsan parantez ve virgül kullanman gerekir.'
         demo_code: |-
             isim = 'Hedy'
-            {print}('Benim adım ', isim)
+            {print}('benim adım ', isim)
     3:
-        name: '{input} ile bir şey sorun'
-        explanation: Bir şey sormak için `{ask}` yerine `{input}` kullanın.
+        name: '{input} komutuyla bir şey sor'
+        explanation: Bir şey sormak için `{ask}` yerine `{input}` kullan.
         demo_code: |-
-            isim = {input}('Adın ne senin?')
+            isim = {input}('Adın ne?')
             {print}('Demek senin adın ', isim)
     4:
         name: '{if} {elif} {else}'
+        demo_code: |-
+            isim = {input}("Adın ne?")
+            {if} isim == 'Hedy':
+                {print} ('Merhaba Hedy!')
+            {elif} isim == 'Yahya':
+                {print} ('Haydi yola koyul, Yahya!')
+            {else}:
+                {print} ('Tanıştığımıza memnun oldum!')
+        explanation: '{if}, {elif} ve {else} anahtar kelimeleri aynı kalıyor, ama iki nokta üst üste işaretine ve karar yapısındaki yeni işaretlere dikkat et.'
     5:
         name: Daha küçük
         explanation: İlk sayının ikinci sayıdan küçük olup olmadığını kontrol etmek için `<` kullanırız.
         demo_code: |-
             yaş = {input}('Kaç yaşındasın?')
             {if} yaş < 13:
-                {print}('Sen benden daha gençsin!')
+                {print}('Sen benden küçüksün!')
     6:
         name: Daha büyük
         explanation: İlk sayının ikinci sayıdan büyük olup olmadığını kontrol etmek için `>` kullanırız.
         demo_code: |-
             yaş = {input}('Kaç yaşındasın?')
             {if} yaş > 13:
-                {print}('Sen benden daha yaşlısın!')
+                {print}('Sen benden büyüksün!')
     7:
         name: Eşit
-        explanation: İki şeyin aynı olduklarını kontrol etmek için `==` kullanırız.
+        explanation: İki şeyin aynı olup olmadığını kontrol etmek için `==` kullanırız.
         demo_code: |-
             cevap = {input}('5 * 5 kaç eder?')
             {if} cevap == 25:
                 {print}('Bu doğru!')
     8:
         name: Eşit değil
-        explanation: İki şeyin aynı olmadıklarını kontrol etmek için `!=` kullanırız.
+        explanation: İki şeyin farklı olup olmadığını kontrol etmek için `!=` kullanırız.
         demo_code: |-
             cevap = {input}('5 * 5 kaç eder?')
             {if} cevap != 25:
                 {print}('Bu doğru değil!')
     9:
-        name: Küçük veya eşit
-        explanation: İlk sayının ikinci sayıdan küçük veya ona eşit olduğunu kontrol etmek için `<=` kullanırız.
+        name: Küçük ya da eşit
+        explanation: İlk sayının ikinci sayıdan küçük ya da ona eşit olup olmadığını kontrol etmek için `<=` kullanırız.
         demo_code: |-
             yaş = {input}('Kaç yaşındasın?')
             {if} yaş <= 12:
-                {print}('Sen benden daha gençsin!')
+                {print}('Sen benden küçüksün!')
     10:
-        name: Büyük veya eşit
-        explanation: İlk sayının ikinci sayıdan büyük veya ona eşit olduğunu kontrol etmek için `>=` kullanırız.
+        name: Büyük ya da eşit
+        explanation: İlk sayının ikinci sayıdan büyük ya da ona eşit olup olmadığını kontrol etmek için `>=` kullanırız.
         demo_code: |-
             yaş = {input}('Kaç yaşındasın?')
             {if} yaş >= 14:
-                {print}('Sen benden daha yaşlısın!')
+                {print}('Sen benden büyüksün!')
+    11:
+        demo_code: |-
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} 'kırmızı'
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+
+            # matematik
+            {print}(5 + 5)
+            {print}(5 - 5)
+            {print}(5 * 5)
+            {print}(5 / 5)
+        explanation: Uyarı! Bu seviyeden itibaren söz dizimi Python'un söz dizimine benziyor. Yani önceki seviyelerde öğrendiğin anahtar kelimeler çalışmayabilir! Bunları Python'daki gibi nasıl yapacağını öğrenmek için sonraki seviyelere göz at!
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
 14:
     1:
-        name: 'creating a list'
-        explanation: Köşeli parantezler ile listeler.
+        name: 'Liste oluşturma'
+        explanation: Liste oluşturmak için köşeli parantez kullan, her elemanı da tırnak içine al.
         demo_code: |-
-            meyve = ['elma', 'muz', 'kiraz']
+            meyveler = ['elma', 'muz', 'kiraz']
     6:
         name: '{range}'
-        explanation: '`{range}` tan sonra parantez kullanmanız gerekir.'
+        explanation: 'Bir şeyi tekrarlamak için `{range}` ve i değişkeni kullanılır.'
         demo_code: |-
-            {for} i {in} {range} (1,10):
-                {print}('Merhaba, çarpı ', i)
+            {for} i {in} {range}(1,10):
+                {print}('Merhaba, ', i, '. kez')
+    2:
+        demo_code: |-
+            meyveler = ['elma', 'muz', 'kiraz']
+            {for} meyve {in} meyveler:
+              {print}('Sevdiğim meyve: ', meyve)
+        explanation: Listedeki her şeyi yazdır.
+        name: Listeyle {for} komutu
+    3:
+        demo_code: |-
+            meyveler = ['elma', 'muz', 'kiraz']
+            meyve = 'kivi'
+            {if} meyve {in} meyveler:
+              {print}('Ben de ', meyve, ' severim!')
+        explanation: Bir elemanın listede olup olmadığını kontrol et.
+        name: Listeyle {if} komutu
+    4:
+        demo_code: |-
+            meyveler = ['elma', 'muz', 'kiraz']
+            {print}(meyveler[1], ' listemdeki ilk şey')
+        explanation: Listeden bir eleman almak için [sayı] kullanırız. Yani meyveler[1], listeden ilk meyveyi al demek!
+        name: Listeden belirli bir eleman seçme
+    5:
+        demo_code: |-
+            meyveler = ['elma', 'muz', 'kiraz']
+            {print}(meyveler[{random}], ' benim favorim')
+        explanation: Listeden rastgele bir eleman seç.
+        name: Listeden rastgele bir eleman seçme
+    7:
+        demo_code: |-
+            meyveler = ['elma', 'muz', 'kiraz']
+            {for} i {in} {range} (1,3):
+                {print}(meyveler[i], ' listede ', i, '. sırada.')
+        explanation: i değişkenini listeyle de kullanabilirsin.
+        name: i değişkenini kullanma
+    8:
+        demo_code: |-
+            güzel_renkler = ['yeşil', 'sarı']
+            favori_renk = 'turuncu'
+            # eğer & şunda
+            {if} favori_renk {in} güzel_renkler:
+                {print}('güzel!')
+            # değileğer
+            {elif} favori_renk == 'pembe':
+                {print}('fena değil!')
+            # değilse
+            {else}:
+                {print}('eh işte')
+
+            # =, girdi, yazdır
+            yaş = {input}('Kaç yaşındasın?')
+            {print}('Demek ', yaş, ' yaşındasın')
+
+            # küçüktür
+            {if} yaş < 12:
+                {print}('12 yaşından küçüksün')
+            # büyüktür
+            {if} yaş > 12:
+                {print}('12 yaşından büyüksün')
+            # eşittir ==
+            {if} yaş == 12:
+                {print}('12 yaşındasın')
+            # eşit değildir
+            {if} yaş != 12:
+                {print}('12 yaşında değilsin')
+            # küçük ya da eşittir
+            {if} yaş <= 12:
+                {print}('12 yaşında ya da daha küçüksün')
+            # büyük ya da eşittir
+            {if} yaş >= 12:
+                {print}('12 yaşında ya da daha büyüksün')
+
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} 'kırmızı'
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+
+            # matematik
+            {print}(5 + 5)
+            {print}(5 - 5)
+            {print}(5 * 5)
+            {print}(5 / 5)
+        explanation: Uyarı! Bu seviyeden itibaren söz dizimi Python'un söz dizimine benziyor. Yani önceki seviyelerde öğrendiğin anahtar kelimeler çalışmayabilir! Bunları Python'daki gibi nasıl yapacağını öğrenmek için sonraki seviyelere göz at! `{if}`, `{elif}`, `{else}`, `{print}`, `{input}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
 16:
     1:
         name: '{while}'
-        explanation: Eşit değil ile `{while}` döngüsünü kullanabiliriz.
+        explanation: '`{while}` döngüsünü eşit değil işaretiyle kullanabiliriz.'
         demo_code: |-
             cevap = 0
             {while} cevap != 25:
                 cevap = {input}('5 kere 5 kaç eder?')
-            {print}('Doğru bir cevap verilmiştir')
+            {print}('Doğru cevap verildi')
     2:
-        name: '{while} with > and <'
-        explanation: Ayrıca `{while}` döngüsünü `<` ve `>` ile de kullanabiliriz.
+        name: '> ve < ile {while} döngüsü'
+        explanation: '`{while}` döngüsünü `<` ve `>` ile de kullanabiliriz.'
         demo_code: |-
             sayaç = 1
             {while} sayaç < 3:
                 {print}('Bunu ', 3 - sayaç, ' kere daha yapıyoruz')
                 sayaç = sayaç + 1
             {print}('İşimizi bitirdik')
+    3:
+        demo_code: |-
+            # tanı
+            {def} oda_al(sayı):
+                oda_numarası = 1000 + sayı
+                {return} oda_numarası
+
+            favori_sayı = 7
+            oda_numarası = oda_al(favori_sayı)
+
+            # liste
+            meyveler = ['elma', 'muz', 'kiraz']
+            # şunun için şunda
+            {for} meyve {in} meyveler:
+                {print}('Sevdiğim meyve: ', meyve)
+            # şunun için i şunda aralık
+            {for} i {in} {range} (1,3):
+                {print}(meyveler[i], ' listede ', i, '. sırada.')
+
+            güzel_renkler = ['yeşil', 'sarı']
+            favori_renk = 'turuncu'
+            # eğer & şunda
+            {if} favori_renk {in} güzel_renkler:
+                {print}('güzel!')
+            # değileğer
+            {elif} favori_renk == 'pembe':
+                {print}('fena değil!')
+            # değilse
+            {else}:
+                {print}('eh işte')
+
+            # =, girdi, yazdır
+            yaş = {input}('Kaç yaşındasın?')
+            {print}('Demek ', yaş, ' yaşındasın')
+
+            # küçüktür
+            {if} yaş < 12:
+                {print}('12 yaşından küçüksün')
+            # büyüktür
+            {if} yaş > 12:
+                {print}('12 yaşından büyüksün')
+            # eşittir ==
+            {if} yaş == 12:
+                {print}('12 yaşındasın')
+            # eşit değildir
+            {if} yaş != 12:
+                {print}('12 yaşında değilsin')
+            # küçük ya da eşittir
+            {if} yaş <= 12:
+                {print}('12 yaşında ya da daha küçüksün')
+            # büyük ya da eşittir
+            {if} yaş >= 12:
+                {print}('12 yaşında ya da daha büyüksün')
+
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} 'kırmızı'
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+
+            # matematik
+            {print}(5 + 5)
+            {print}(5 - 5)
+            {print}(5 * 5)
+            {print}(5 / 5)
+        explanation: '`{def}`, `{for}`, `{in}`, `{range}`, `{if}`, `{elif}`, `{else}`, `{print}`, `{input}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
+5:
+    3:
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
+        demo_code: |-
+            # eşittir
+            isim {is} Hedy
+            # yazdır
+            {print} 'benim adım ' isim
+            # sor
+            spor {is} {ask} 'En sevdiğin spor nedir?'
+
+
+            # liste
+            hayvanlar {is} ördek, köpek, gergedan
+            # rastgele seçme
+            {print} hayvanlar {at} {random}
+            # listeye ekleme
+            {add} kedi {to_list} hayvanlar
+            # listeden kaldırma
+            {remove} köpek {from} hayvanlar
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} kırmızı
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+        explanation: '`{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    1:
+        demo_code: |-
+            favori_renk {is} turuncu
+            {if} favori_renk {is} yeşil {print} 'güzel!'
+        explanation: '`{if}` komutuyla bir seçim yap.'
+        name: '{if}'
+    2:
+        demo_code: |-
+            favori_renk {is} turuncu
+            {if} favori_renk {is} yeşil {print} 'güzel!'
+            {else} {print} 'eh işte'
+        explanation: '`{else}` komutunu `{if}` komutuyla birlikte kullan.'
+        name: '{else}'
+11:
+    1:
+        name: Listeyle {for} komutu
+        demo_code: |-
+            hayvanlar = ördek, köpek, gergedan
+            {for} hayvan {in} hayvanlar
+              {print} 'Sevdiğim hayvan: ' hayvan
+        explanation: Listedeki her şeyi yazdır.
+    2:
+        demo_code: |-
+            # tekrarla
+            {repeat} 3 {times}
+                {print} 'Merhaba!'
+
+            # eşittir
+            güzel_renkler = yeşil, sarı
+            favori_renk = turuncu
+            # eğer şunda
+            {if} favori_renk {in} güzel_renkler
+                {print} 'güzel!'
+            # değileğer
+            {elif} favori_renk {is} pembe
+                {print} 'fena değil!'
+            # değilse
+            {else}
+                {print} 'eh işte'
+
+            # eşittir
+            isim = Hedy
+            # yazdır
+            {print} 'benim adım ' isim
+            # sor
+            spor = {ask} 'En sevdiğin spor nedir?'
+
+            # liste
+            hayvanlar = ördek, köpek, gergedan
+            # rastgele seçme
+            {print} hayvanlar {at} {random}
+            # listeye ekleme
+            {add} kedi {to_list} hayvanlar
+            # listeden kaldırma
+            {remove} köpek {from} hayvanlar
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} kırmızı
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+
+            # matematik
+            {print} '5 artı 5 eder ' 5 + 5
+            {print} '5 eksi 5 eder ' 5 - 5
+            {print} '5 çarpı 5 eder ' 5 * 5
+            {print} '5 bölü 5 eder ' 5 / 5
+        explanation: '`{repeat}`, `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
+6:
+    1:
+        demo_code: |-
+            favori_renk {is} turuncu
+            {if} favori_renk {is} yeşil
+            {print} 'güzel!'
+            {elif} favori_renk {is} pembe
+            {print} 'fena değil!'
+            {else}
+            {print} 'eh işte'
+        explanation: '`{elif}` komutuyla `{if}` ve `{else}` komutlarına üçüncü bir seçenek ekle.'
+        name: '{elif}'
+    2:
+        demo_code: |-
+            güzel_renkler {is} yeşil, sarı
+            favori_renk {is} turuncu
+            {if} favori_renk {in} güzel_renkler
+            {print} 'güzel!'
+            {else}
+            {print} 'eh işte'
+        explanation: Bir elemanın listede olup olmadığını kontrol et.
+        name: '{in}'
+    3:
+        demo_code: |-
+            # eğer
+            favori_renk {is} turuncu
+            {if} favori_renk {is} yeşil
+            {print} 'güzel!'
+            # değilse
+            {else}
+            {print} 'eh işte'
+
+            # eşittir
+            isim {is} Hedy
+            # yazdır
+            {print} 'benim adım ' isim
+            # sor
+            spor {is} {ask} 'En sevdiğin spor nedir?'
+
+            # liste
+            hayvanlar {is} ördek, köpek, gergedan
+            # rastgele seçme
+            {print} hayvanlar {at} {random}
+            # listeye ekleme
+            {add} kedi {to_list} hayvanlar
+            # listeden kaldırma
+            {remove} köpek {from} hayvanlar
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} kırmızı
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+        explanation: '`{if}`, `{else}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
+12:
+    1:
+        demo_code: |-
+            {define} müşteriyi_selamla
+                {print} 'Merhaba!'
+        explanation: Fonksiyon oluşturmak için `{define}` komutunu kullan ve fonksiyona bir isim ver. Sonra istediğin bütün satırları, fonksiyonu tanımladığın satırın altına girintili bir blok olarak yaz.
+        name: Fonksiyon oluşturma
+    2:
+        demo_code: |-
+            {define} müşteriyi_selamla
+                {print} 'Merhaba!'
+
+            {call} müşteriyi_selamla
+        explanation: Fonksiyonu çağırmak için `{call}` komutundan sonra fonksiyonun ismini yazman yeterli!
+        name: Fonksiyon çağırma
+    3:
+        demo_code: |-
+            # liste
+            hayvanlar = ördek, köpek, gergedan
+            # şunun için
+            {for} hayvan {in} hayvanlar
+                {print} 'Sevdiğim hayvan: ' hayvan
+
+            # tekrarla
+            {repeat} 3 {times}
+                {print} 'Merhaba!'
+
+            # eşittir
+            güzel_renkler = yeşil, sarı
+            favori_renk = 'turuncu'
+            # eğer şunda
+            {if} favori_renk {in} güzel_renkler
+                {print} 'güzel!'
+            # değileğer
+            {elif} favori_renk {is} pembe
+                {print} 'fena değil!'
+            # değilse
+            {else}
+                {print} 'eh işte'
+
+            # eşittir
+            isim = 'Hedy'
+            # yazdır
+            {print} 'benim adım ' isim
+            # sor
+            spor = {ask} 'En sevdiğin spor nedir?'
+
+            # rastgele seçme
+            {print} hayvanlar {at} {random}
+            # listeye ekleme
+            {add} kedi {to_list} hayvanlar
+            # listeden kaldırma
+            {remove} köpek {from} hayvanlar
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} kırmızı
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+
+            # matematik
+            {print} '5 artı 5 eder ' 5 + 5
+            {print} '5 eksi 5 eder ' 5 - 5
+            {print} '5 çarpı 5 eder ' 5 * 5
+            {print} '5 bölü 5 eder ' 5 / 5
+        explanation: '`{for}`, `{repeat}`, `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
+7:
+    1:
+        demo_code: |-
+            {print} '5 artı 5 eder ' 5 + 5
+            {print} '5 eksi 5 eder ' 5 - 5
+            {print} '5 çarpı 5 eder ' 5 * 5
+            {print} '5 bölü 5 eder ' 5 / 5
+        explanation: Hedy'de hesap yapmak için bu matematik işaretlerini kullanabilirsin
+        name: Matematik
+    2:
+        demo_code: |-
+            favori_renk = turuncu
+            {if} favori_renk {is} yeşil
+            {print} 'güzel!'
+        explanation: 'Bir değişkene değer atarken ya da liste oluştururken {is} yerine = işaretini kullanabilirsin. Not: Karar yapılarında = işaretini kullanmıyoruz.'
+        name: = işareti
+    3:
+        demo_code: '{print} 2.5 + 2.5'
+        explanation: Ondalık sayılarda nokta kullan
+        name: Ondalık sayılar
+    4:
+        demo_code: |-
+            güzel_renkler = yeşil, sarı
+            favori_renk = turuncu
+            # eğer & şunda
+            {if} favori_renk {in} güzel_renkler
+            {print} 'güzel!'
+            # değileğer
+            {elif} favori_renk {is} pembe
+            {print} 'fena değil!'
+            # değilse
+            {else}
+            {print} 'eh işte'
+
+            # eşittir
+            isim = Hedy
+            # yazdır
+            {print} 'benim adım ' isim
+            # sor
+            spor = {ask} 'En sevdiğin spor nedir?'
+
+            # liste
+            hayvanlar = ördek, köpek, gergedan
+            # rastgele seçme
+            {print} hayvanlar {at} {random}
+            # listeye ekleme
+            {add} kedi {to_list} hayvanlar
+            # listeden kaldırma
+            {remove} köpek {from} hayvanlar
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} kırmızı
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+        explanation: '`{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
+8:
+    1:
+        demo_code: "{repeat} 3 {times} {print} 'Merhaba!'"
+        explanation: Bir kod satırını birden çok kez tekrarla
+        name: '{repeat} 3 {times}'
+    2:
+        demo_code: |-
+            kişi_sayısı = 3
+            {repeat} kişi_sayısı {times} spor = {ask} 'En sevdiğin spor nedir?'
+        explanation: '{repeat} komutuyla bir değişken kullanabilirsin.'
+        name: Değişkenle {repeat}
+    3:
+        demo_code: |-
+            # eşittir
+            güzel_renkler = yeşil, sarı
+            favori_renk = turuncu
+            # eğer şunda
+            {if} favori_renk {in} güzel_renkler
+            {print} 'güzel!'
+            # değileğer
+            {elif} favori_renk {is} pembe
+            {print} 'fena değil!'
+            # değilse
+            {else}
+            {print} 'eh işte'
+
+            # eşittir
+            isim = Hedy
+            # yazdır
+            {print} 'benim adım ' isim
+            # sor
+            spor = {ask} 'En sevdiğin spor nedir?'
+
+            # liste
+            hayvanlar = ördek, köpek, gergedan
+            # rastgele seçme
+            {print} hayvanlar {at} {random}
+            # listeye ekleme
+            {add} kedi {to_list} hayvanlar
+            # listeden kaldırma
+            {remove} köpek {from} hayvanlar
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} kırmızı
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+
+            # matematik
+            {print} '5 artı 5 eder ' 5 + 5
+            {print} '5 eksi 5 eder ' 5 - 5
+            {print} '5 çarpı 5 eder ' 5 * 5
+            {print} '5 bölü 5 eder ' 5 / 5
+        explanation: '`{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
+15:
+    1:
+        demo_code: |-
+            {def} müşteriyi_selamla():
+                {print}('Merhaba!')
+
+            müşteriyi_selamla()
+        explanation: Fonksiyonu böyle kullanabilirsin. Doğru söz dizimine dikkatle bak.
+        name: Fonksiyon kullanma
+    2:
+        demo_code: |-
+            {def} müşteriyi_selamla(isim):
+                {print}('Merhaba ', isim, '!')
+
+            müşteri = 'Hedy'
+            müşteriyi_selamla(müşteri)
+        explanation: Fonksiyonda kullanmak istediğin argümanları parantezin içine yaz.
+        name: Argümanlı fonksiyon kullanma
+    3:
+        demo_code: |-
+            {def} oda_al(sayı):
+                oda_numarası = 1000 + sayı
+                {return} oda_numarası
+
+            favori_sayı = 7
+            oda_numarası = oda_al(favori_sayı)
+            {print}('Oda numaran ', oda_numarası)
+        explanation: Dönüş değerini fonksiyonun dışında kullanmak için `{return}` komutunu kullan.
+        name: Dönüş değeri olan fonksiyon kullanma
+    4:
+        demo_code: |-
+            # liste
+            meyveler = ['elma', 'muz', 'kiraz']
+            # şunun için şunda
+            {for} meyve {in} meyveler:
+                {print}('Sevdiğim meyve: ', meyve)
+            # şunun için i şunda aralık
+            {for} i {in} {range} (1,3):
+                {print}(meyveler[i], ' listede ', i, '. sırada.')
+
+            güzel_renkler = ['yeşil', 'sarı']
+            favori_renk = 'turuncu'
+            # eğer & şunda
+            {if} favori_renk {in} güzel_renkler:
+                {print}('güzel!')
+            # değileğer
+            {elif} favori_renk == 'pembe':
+                {print}('fena değil!')
+            # değilse
+            {else}:
+                {print}('eh işte')
+
+            # =, girdi, yazdır
+            yaş = {input}('Kaç yaşındasın?')
+            {print}('Demek ', yaş, ' yaşındasın')
+
+            # küçüktür
+            {if} yaş < 12:
+                {print}('12 yaşından küçüksün')
+            # büyüktür
+            {if} yaş > 12:
+                {print}('12 yaşından büyüksün')
+            # eşittir ==
+            {if} yaş == 12:
+                {print}('12 yaşındasın')
+            # eşit değildir
+            {if} yaş != 12:
+                {print}('12 yaşında değilsin')
+            # küçük ya da eşittir
+            {if} yaş <= 12:
+                {print}('12 yaşında ya da daha küçüksün')
+            # büyük ya da eşittir
+            {if} yaş >= 12:
+                {print}('12 yaşında ya da daha büyüksün')
+
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} 'kırmızı'
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+
+            # matematik
+            {print}(5 + 5)
+            {print}(5 - 5)
+            {print}(5 * 5)
+            {print}(5 / 5)
+        explanation: '`{for}`, `{in}`, `{range}`, `{if}`, `{elif}`, `{else}`, `{print}`, `{input}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler
+10:
+    1:
+        demo_code: |-
+            devam = {ask} 'Devam etmek istiyor musun?'
+            {if} devam {is} evet
+                emin = {ask} 'Emin misin?'
+                {if} emin {is} evet
+                    {print} 'Devam ediyoruz'
+                {else}
+                    {print} 'Emin değilsin'
+            {else}
+                {print} 'Devam etmek istemiyorsun'
+        explanation: Bir `{if}` komutunu başka bir `{if}` komutunun içine koymaya iç içe yerleştirme denir. Girintiye dikkat et!
+        name: İç içe karar yapıları
+    2:
+        demo_code: |-
+            {repeat} 3 {times}
+                sipariş = {ask} 'Ne sipariş etmek istersin?'
+                {if} sipariş {is} pizza
+                    {print} 'Nefis'
+                {else}
+                    {print} 'pizza daha iyi!'
+        explanation: Döngüleri de iç içe yerleştirebilir ya da karar yapısıyla birlikte kullanabilirsin. Girintiye dikkat et!
+        name: İç içe döngüler
+    3:
+        demo_code: |-
+            favori_renk = turuncu
+            favori_sayı = 7
+            {if} favori_renk {is} yeşil {and} favori_sayı {is} 7
+                {print} 'En iyi kombinasyon bu!'
+        explanation: İki şartın da doğru olup olmadığını kontrol etmek için `{and}` kullan.
+        name: '{and}'
+    4:
+        demo_code: |-
+            {print} 'Bu perili eve girmek için 14 yaşından büyük olman ya da yanında sana göz kulak olan bir yetişkin olması gerekir.'
+            yaş = {ask} '14 yaşında ya da daha büyük müsün?'
+            yetişkin = {ask} 'Yanında sana göz kulak olan bir yetişkin var mı?'
+            {if} yaş {is} evet {or} yetişkin {is} evet
+                {print} 'Perili evde iyi eğlenceler!'
+            {else}
+                {print} 'Üzgünüm, bu perili ev sana göre değil.'
+        explanation: Şartlardan en az birinin doğru olup olmadığını kontrol etmek için `{or}` kullan.
+        name: '{or}'
+    5:
+        demo_code: |-
+            # eşittir
+            güzel_renkler = yeşil, sarı
+            favori_renk = turuncu
+            # eğer şunda
+            {if} favori_renk {in} güzel_renkler
+                {print} 'güzel!'
+            # değileğer
+            {elif} favori_renk {is} pembe
+                {print} 'fena değil!'
+            # değilse
+            {else}
+                {print} 'eh işte'
+
+            # eşittir
+            isim = Hedy
+            # yazdır
+            {print} 'benim adım ' isim
+            # sor
+            spor = {ask} 'En sevdiğin spor nedir?'
+
+            # liste
+            hayvanlar = ördek, köpek, gergedan
+            # rastgele seçme
+            {print} hayvanlar {at} {random}
+            # listeye ekleme
+            {add} kedi {to_list} hayvanlar
+            # listeden kaldırma
+            {remove} köpek {from} hayvanlar
+
+            # çal
+            {play} C5
+            # döndür
+            {turn} 90
+            # ileri
+            {forward} 100
+            # renk
+            {color} kırmızı
+            # uyu
+            {sleep} 3
+            # temizle
+            {clear}
+
+            # matematik
+            {print} '5 artı 5 eder ' 5 + 5
+            {print} '5 eksi 5 eder ' 5 - 5
+            {print} '5 çarpı 5 eder ' 5 * 5
+            {print} '5 bölü 5 eder ' 5 / 5
+        explanation: '`{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        name: Bu seviyeden önce öğrendiğin anahtar kelimeler

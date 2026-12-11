@@ -1736,6 +1736,7 @@ function updatePageElements() {
 
     // Paper plane on "hand in" button is filled if program is already submitted, outlined otherwise
     const isSubmitted = !!saveInfo.submitted;
+    const isUnsubmitted = !isSubmitted && !!saveInfo.unsubmitted;
     // Remove once we get rid of the old version
     $('#hand_in_button')
       .toggleClass('active-bluebar-btn', isSubmitted);
@@ -1744,7 +1745,12 @@ function updatePageElements() {
     $('[data-view="if-submitted"]').toggle(isSubmitted);
     $('[data-view="if-not-submitted"]').toggle(!isSubmitted);
     const icon = document.querySelector(`*[data-tab="${adventure.short_name}"][data-level="${theLevel}"] > div > i[data-status-icon]`);
-    icon?.classList.toggle('fa-paper-plane', isSubmitted && !icon?.classList.contains('fa-circle-check'));
+    if (icon && !icon.classList.contains('fa-circle-check')) {
+      icon.classList.toggle('fa-regular', isSubmitted);
+      icon.classList.toggle('fa-paper-plane', isSubmitted);
+      icon.classList.toggle('fa-solid', isUnsubmitted);
+      icon.classList.toggle('fa-arrow-rotate-right', isUnsubmitted);
+    }
     const hand_in_btn = document.getElementById('hand_in');
     if (isSubmitted) {
       hand_in_btn?.setAttribute('disabled', 'disabled');
