@@ -1565,27 +1565,7 @@ adventures:
     dice:
         levels:
             3:
-                story_text: |
-                    U ovoj razini možemo birati s popisa. Time možemo pustiti računalo da odabere jednu stranu kocke.
-                    Pogledaj igre koje imaš u ormaru kod kuće.
-                    Ima li igara s (posebnom) kockom? I nju možeš kopirati ovim kodom.
-                    Na primjer, kocka igre Gliste s brojevima 1 do 5 i glistom na njoj.
-
-                    ![Kocka igre Gliste s brojevima 1 do 5 i glistom](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    izbori {is} 1, 2, 3, 4, 5, glista
-                    {print} Bacio si _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Vježba
-                    Kocka u gornjem primjeru kocka je za određenu igru. Možeš li napraviti običnu kocku?
-                    Ili neku drugu posebnu kocku iz neke druge igre?
-                example_code_2: |
-                    ```
-                    izbori {is} _
-                    ```
-                answer_code: |
                     ```
                     izbori {is} 1, 2, 3, 4, 5, 6
                     {print} Bacaš... izbori {at} {random}

@@ -801,27 +801,6 @@ adventures:
         default_save_name: Würfel
         description: Erstelle deinen eigenen Würfel
         levels:
-            3:
-                story_text: |
-                    In diesem Level können wir von einer Liste wählen. Damit können wir den Computer eine Seite des Würfels wählen lassen.
-                    Schaut mal in die Brettspiele in eurem Schrank zu Hause.
-                    Haben einige davon (besondere) Würfel? Die kannst du auch mit diesem Code nachbauen.
-                    Zum Beispiel den Würfel aus "Heckmeck am Bratwurmeck" mit den Zahlen 1 bis 5 und einem Regenwurm darauf.
-
-                    ![Würfel aus "Heckmeck am Bratwurmeck" mit den Zahlen 1 bis 5 und einem Regenwurm darauf](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    Würfelseiten {is} 1, 2, 3, 4, 5, Regenwurm
-                    {print} Du warfst _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Übung
-                    Die Würfel im Beispiel oben sind die Würfel für ein bestimmtes Spiel. Kannst du normale Würfel machen?
-                    Oder andere Spezialwürfel von einem anderen Spiel?
-                example_code_2: |
-                    ```
-                    Auswahlmöglichkeiten {is} _
-                    ```
             5:
                 story_text: |
                     Wir werden die `{if}` und `{else}` Befehle zu unseren Würfeln hinzufügen!

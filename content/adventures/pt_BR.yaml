@@ -937,27 +937,7 @@ adventures:
         description: Faça seu próprio dado
         levels:
             3:
-                story_text: |
-                    Neste nível, podemos escolher algo de uma lista. Com isso, podemos deixar o computador escolher uma face do dado.
-                    Dê uma olhada nos jogos que você tem guardados em casa.
-                    Há algum jogo que usa um dado especial? Você também pode copiá-lo com esse código.
-                    Por exemplo, os dados do jogo Earthworms (Minhocas) têm faces numeradas de 1 a 5 e uma minhoca na sexta face.
-
-                    ![Dado de Earthworms com faces numeradas de 1 a 5 e uma minhoca na sexta face](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    escolhas {is} 1, 2, 3, 4, 5, minhoca
-                    {print} Você tirou _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Exercício
-                    Os dados no exemplo acima são para um jogo específico. Você consegue fazer dados normais?
-                    Ou outros dados especiais para um jogo diferente?
-                example_code_2: |
-                    ```
-                    escolhas {is} _
-                    ```
-                answer_code: |
                     ```
                     escolhas {is} 1, 2, 3, 4, 5, 6
                     {print} Você jogou um... escolhas {at} {random}

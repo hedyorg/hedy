@@ -140,25 +140,6 @@ adventures:
         default_save_name: Kocka
         description: Készítsd el a saját kockádat
         levels:
-            3:
-                story_text: |
-                    A 2. szinten választhatunk egy listából. Ezzel hagyhatjuk, hogy a számítógép válassza ki
-                    a kocka egyik oldalát.
-                    Vess egy pillantást azokra a játékokra, amelyek otthon vannak a szekrényedben.
-                    Vannak (speciális) kockával játszott játékok? Ezzel a kóddal másolhatod is.
-                    Például a Giliszta játék kockája a 1–5-ig számokkal és egy gilisztával.
-                    ! [Giliszta játék kockája a 1–5-ig számokkal és egy gilisztával]
-                    Véletlenül megpróbáltál olyan mondatot megfogalmazni, amely tartalmazza a
-                    dobásokat?
-                    Például. `{print} Választottam a dobasok közül`. Próbáld ki, ha még nem tetted meg.
-                    Például. `{print} Választottam a dobasok közül`. Próbáld ki, ha még nem tetted meg.
-                    Ez nem működik megfelelően! Aztán megkapod: Az [1, 2, 3, 4, 5, földigiliszta] közül
-                    választottam. Ezt meg tudod majd oldani a 3. szinten.
-                example_code: |-
-                    ```
-                    dobasok {is} 1, 2, 3, 4, 5, giliszta
-                    {print} dobasok {at} {random}
-                    ```
             5:
                 story_text: |
                     Ismét készíthetsz egy kockát a 4. szinten az `if` használatával.

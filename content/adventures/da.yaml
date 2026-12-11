@@ -136,27 +136,6 @@ adventures:
         default_save_name: Terninger
         description: Lav din egen terning
         levels:
-            3:
-                story_text: |
-                    På dette niveau kan vi vælge fra en liste. På denne måde kan vi lade computeren vælge en side på en terning.
-                    Se på de brætspil du har i skabet derhjemme.
-                    Er der spil med en (speciel) terning? Du kan også lave sådan en med denne kode.
-                    For eksempel, terningerne til spillet Earthworms med tallene 1 til 5 og en regnorm på.
-
-                    ![Terning fra Earthworms med 1 til 5 og en regnorm på](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    muligheder {is} 1, 2, 3, 4, 5, regnorm
-                    {print} muligheder {at} {random}
-                    ```
-                story_text_2: |
-                    ### Opgave
-                    Terningerne fra eksemplet ovenfor er terninger til et specifikt spil. Kan du lave en normal terning?
-                    Eller en anden speciel terning fra et andet spil?
-                example_code_2: |
-                    ```
-                    muligheder {is} _
-                    ```
             5:
                 story_text: |
                     Du kan også lave en terning igen på dette niveau ved at bruge `{if}`.

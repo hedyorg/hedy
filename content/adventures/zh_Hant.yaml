@@ -1642,27 +1642,7 @@ adventures:
     dice:
         levels:
             3:
-                story_text: |
-                    在這一關，我們可以從清單中選擇項目，讓電腦選出骰子的其中一面。
-                    看看你家裡的櫃子中有哪些遊戲。
-                    裡面有使用（特殊）骰子的遊戲嗎？你也可以用這段程式碼做出一樣的骰子。
-                    例如，遊戲 Earthworms 使用的骰子，上面有 1 到 5 的數字和一隻蚯蚓。
-
-                    ![骰子上有 1 到 5 和一隻蚯蚓](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    choices {is} 1, 2, 3, 4, 5, 蚯蚓
-                    {print} 你擲出了 _ {at} {random}！
-                    ```
-                story_text_2: |
-                    ### 練習
-                    上面範例中的骰子是某個特定遊戲使用的骰子。你能製作一般的骰子嗎？
-                    或是製作其他遊戲使用的特殊骰子？
-                example_code_2: |
-                    ```
-                    choices {is} _
-                    ```
-                answer_code: |
                     ```
                     choices {is} 1, 2, 3, 4, 5, 6
                     {print} 你擲出了…… choices {at} {random}

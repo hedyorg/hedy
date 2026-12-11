@@ -472,27 +472,6 @@ adventures:
         default_save_name: Dé
         description: Fais ton propre dé
         levels:
-            3:
-                story_text: |
-                    À ce niveau, nous pouvons choisir dans une liste. Avec ça, nous pouvons demander à l'ordinateur de choisir une face d'un dé.
-                    Regarde dans les jeux que tu as dans ton placard à la maison.
-                    Y a-t-il des jeux avec un dé (spécial) ? Tu peux refaire ce dé avec ce code.
-                    Par exemple, le dé du jeu Earthworms avec les chiffres de 1 à 5 et un ver de terre sur la dernière face.
-
-                    ![Die of earthworms with 1 to 5 and an earthworm on it](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    choix {is} 1, 2, 3, 4, 5, ver de terre
-                    {print} Tu as obtenu un _ {at} {random}
-                    ```
-                story_text_2: |
-                    ### Exercice
-                    Le dé de l'exemple ci-dessus est le dé d'un jeu en particulier. Peux-tu faire un dé normal ?
-                    Ou le dé spécial d'un autre jeu ?
-                example_code_2: |
-                    ```
-                    choix {is} _
-                    ```
             5:
                 story_text: |
                     Nous allons ajouter les commandes `{if}` et le `{else}` à notre dé !

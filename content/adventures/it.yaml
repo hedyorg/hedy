@@ -975,27 +975,7 @@ adventures:
                     {print} 'fanno ' punti ' punti'
                     ```
             3:
-                story_text: |
-                    In questo livello possiamo scegliere da una lista. Così possiamo far scegliere al computer una faccia del dado.
-                    Dai un'occhiata ai giochi che hai nell'armadio di casa.
-                    Ci sono giochi con un dado (speciale)? Puoi copiarlo con questo codice.
-                    Per esempio il dado del gioco Lombrichi (Heckmeck), con i numeri da 1 a 5 e un lombrico.
-
-                    ![Dado di Lombrichi con i numeri da 1 a 5 e un lombrico](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
                 example_code: |
-                    ```
-                    scelte {is} 1, 2, 3, 4, 5, lombrico
-                    {print} Hai lanciato _ {at} {random} !
-                    ```
-                story_text_2: |
-                    ### Esercizio
-                    Il dado dell'esempio qui sopra è il dado di un gioco specifico. Riesci a creare un dado normale?
-                    Oppure un altro dado speciale di un gioco diverso?
-                example_code_2: |
-                    ```
-                    scelte {is} _
-                    ```
-                answer_code: |
                     ```
                     scelte {is} 1, 2, 3, 4, 5, 6
                     {print} Hai lanciato... scelte {at} {random}

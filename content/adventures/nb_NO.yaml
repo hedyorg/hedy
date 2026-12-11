@@ -237,19 +237,6 @@ adventures:
         default_save_name: Terninger
         description: Lag din egen terning
         levels:
-            3:
-                story_text: |
-                    På dette nivået kan vi velge fra en liste. Med det kan vi la datamaskinen velge en side av en terning.
-                    Ta en titt på spillene du har i skapet hjemme.
-                    Er det spill der med en (spesiell) terning? Du kan også kopiere den med denne koden.
-                    For eksempel, en terning fra spillet Earthworms med tallene 1 til 5 og en makk på
-
-                    ![Terning fra Earthworms med 1 til 5 og en makk på](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    valgene {is} 1, 2, 3, 4, 5, makk
-                    {print} valgene {at} {random}
-                    ```
             5:
                 story_text: |
                     Du ha også lage en terning igjen på dette nivået ved å bruke `{if}`.

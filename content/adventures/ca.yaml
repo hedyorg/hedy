@@ -708,24 +708,6 @@ adventures:
         default_save_name: Dau
         description: Fes el teu dau
         levels:
-            3:
-                story_text: |
-                    En aquest nivell podem escollir des d'una llista. D'aquesta manera podem fer que l'ordinador tiri un dau.
-                    Busca i dona una ullada als jocs que tens a l'armari a casa.
-                    Tens jocs amb un algun dau normal? (o algun amb un dau especial?) Pots recrear-los amb el següent programa.
-                    Per exemple, el dau del joc del Pikomino té els números de l'1 al 5 i en lloc del 6 un cuc de terra dibuixat.
-
-                    ![Dau del Pikomino amb cares de l'1 al 5 més un cuc](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    opcions {is} 1, 2, 3, 4, 5, cuc
-                    {print} opcions {at} {random} !
-                    ```
-                story_text_2: "### Exercici\nEls daus de l'exemple anterior són per a un joc específic. Pots fer daus normals?\nO altres daus especials d'un joc diferent?\n"
-                example_code_2: |
-                    ```
-                    opcions {is} _
-                    ```
             5:
                 story_text: |
                     Afegirem les comandes `{if}` i `{else}` als nostres daus!

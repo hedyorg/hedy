@@ -503,27 +503,6 @@ adventures:
         default_save_name: Dados
         description: Crea tu propio juego de dados
         levels:
-            3:
-                story_text: |
-                    En el nivel 2 puedes elegir elementos de una lista. De esa manera podemos hacer que se tiren los dados.
-                    Dale una mirada a los juegos de mesa que tienes en tu casa.
-                    Hay en tu casa juegos que usen un dado normal (¿o un dado especial)? Puedes crear los mismos dados con el siguiente programa.
-                    Por ejemplo, los dados del juego Gusanitos, que tienen los números del 1 al 5, y en lugar de 6, un gusanito.
-
-                    ![Dado con números del 1 al 5 y un gusanito en lugar del 6](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    opciones {is} 1, 2, 3, 4, 5, lombriz de tierra
-                    {print} ¡Lanzaste _ {at} {random}!
-                    ```
-                story_text_2: |
-                    ### Ejercicio
-                    Los dados en el ejemplo de arriba son dados para un juego en específico. ¿Puedes hacer un dado normal?
-                    ¿U otro dado especial para un juego diferente?
-                example_code_2: |
-                    ```
-                    opciones {is} _
-                    ```
             5:
                 story_text: |
                     Vamos a añadir los comandos `{if}` y `{else}` a nuestros dados!

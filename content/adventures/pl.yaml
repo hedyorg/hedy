@@ -425,27 +425,6 @@ adventures:
         default_save_name: Kostka do gry
         description: Stwórz własną kostkę do gry
         levels:
-            3:
-                story_text: |
-                    Na tym poziomie posiadamy możliwość wyboru z listy. Dzięki temu możemy pozwolić komputerowi wybrać jedną ze stron kostki.
-                    Zerknij na gry, które masz w swojej szafie w domu.
-                    Czy są tam gry z (specjalną) kostką? Możesz ją również skopiować przy pomocy tego kodu.
-                    Na przykład kostka do gry Gąsienice z liczbami od 1 do 5 i wężem na niej.
-
-                    ![Kostka do gry Gąsienice z liczbami od 1 do 5 i gąsienicą na niej](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    wybory {is} 1, 2, 3, 4, 5, dżdżownica
-                    {print} Wyrzucono _ {at} {random}!
-                    ```
-                story_text_2: |
-                    ### Ćwiczenie
-                    Kości w przykładzie powyżej są kośćmi do specjalnej gry. Czy możesz zrobić normalną kość do gry?
-                    Lub inne specjalne kości z innej gry?
-                example_code_2: |
-                    ```
-                    wybór {is} _
-                    ```
             5:
                 story_text: |
                     Teraz dodamy polecenia `{if}` oraz `{else}` do naszych kości!

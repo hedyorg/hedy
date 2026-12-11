@@ -381,27 +381,6 @@ adventures:
         default_save_name: Tärning
         description: Gör din egen tärning
         levels:
-            3:
-                story_text: |
-                    På den här nivån kan vi välja från en lista. I och med det kan vi låta datorn kasta tärning åt oss.
-                    Ta en titt på de spel du har i garderoben hemma.
-                    Finns det spel med en (speciell) tärning? Du kan också kopiera den med den här koden.
-                    Till exempel tärningen i spelet Earthworms som har siffrorna 1 till 5 och en daggmask.
-
-                    ![Tärning av daggmaskar med 1 till 5 och en daggmask på den](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    val {is} 1, 2, 3, 4, 5, earthworm
-                    {print} Du kastade _ {at} {random}
-                    ```
-                story_text_2: |
-                    ### Övning
-                    Tärningarna i exemplet ovan är för ett visst spel. Kan du göra vanliga tärningar?
-                    Eller andra specialtärningar från ett annat spel?
-                example_code_2: |
-                    ```
-                    val {is} _
-                    ```
             5:
                 story_text: |
                     Vi ska lägga till kommandona `{if}` och `{else}` till vår tärning!

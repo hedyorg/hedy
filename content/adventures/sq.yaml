@@ -330,26 +330,6 @@ adventures:
         default_save_name: Zare
         description: Bëjeni zarin tuaj
         levels:
-            3:
-                story_text: |
-                    Në këtë nivel mund të zgjedhim nga një listë. Me këtë mund ta lëmë që kompjuteri të zgjedhë një anë nga zari.
-                    Shikoni tek lojërat që keni në dollap në shtëpinë tuaj.
-                    A janë këto loja me një zar (special)? Gjithashtu mund ta kopjoni me këtë kod.
-                    Si për shembull, the dice of the game Earthworms with the numbers 1 to 5 and an earthworm on it.
-
-                    ![Kërmilli i tokës me 1 deri 5 dhe me një kërmill mbi të](https://cdn.jsdelivr.net/gh/felienne/hedy@24f19e9ac16c981517e7243120bc714912407eb5/coursedata/img/dobbelsteen.jpeg)
-                example_code: |
-                    ```
-                    zgjedhjet {is} 1, 2, 3, 4, 5, kërmilli
-                    {print} zgjedhjet {at} {random}
-                    ```
-                story_text_2: |
-                    Zarat në shembullin e mësipërm janë zare për një lojë specifike. Mund të bëni zare normale?
-                    Apo zare të tjerë të veçantë nga një lojë tjetër?
-                example_code_2: |
-                    ```
-                    zgjedhjet {is} _
-                    ```
             5:
                 story_text: |
                     Mund ta bëni prapë zarin në këtë nivel me komandën `{if}`.
