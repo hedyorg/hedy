@@ -6,7 +6,7 @@ adventures:
         levels:
             1:
                 story_text: |
-                    1. seviyede ana karakterini her seferinde kendi belirlediğin bir hikaye yazabilirsin.
+                    1\. seviyede ana karakterini her seferinde kendi belirlediğin bir hikaye yazabilirsin.
 
                     İlk satırda `{ask}` ile hikayenin ana karakterinin kim olacağını sor. Karakterin adını kullanmak istediğinde `{answer}` yaz.
                 example_code: |
@@ -36,7 +36,7 @@ adventures:
                     ```
             2:
                 story_text: |
-                    2. seviyede hikayeni daha eğlenceli hale getirebilirsin. Ana karakterinin adı artık cümlenin herhangi bir yerinde olabilir.
+                    2\. seviyede hikayeni daha eğlenceli hale getirebilirsin. Ana karakterinin adı artık cümlenin herhangi bir yerinde olabilir.
 
                     Bunun için biraz daha programlaman gerekiyor. Önce ana karakterine bir ad vermelisin.
 
@@ -519,6 +519,14 @@ adventures:
                     {print} Hobilerin neler?
                     {print} Hobilerin:
                     ```
+                answer_code: |
+                    ```
+                    {print} Programlamayı seviyorum
+                    {ask} Programlamayı sen de seviyor musun?
+                    {print} {answer}
+                    {ask} Hobilerin neler?
+                    {print} Hobilerin: {answer}
+                    ```
             2:
                 story_text: |-
                     Hata ayıklama macerasına hoş geldin. Bir kodda hata ayıklamak, koddaki hatalardan kurtulmak demektir.
@@ -782,11 +790,11 @@ adventures:
         levels:
             1:
                 story_text: |
-                    Hiç bir karnavala gittiniz ve bir falcı tarafından geleceğinizin tahmin edildiğini gördünüz mü? Ya da hiç sihirli sekiz topla oynadınız mı? Ya da bunları bir filmde gördünüz mü?
-                    O zaman muhtemelen geleceğinizi gerçekten tahmin edemeyeceklerini biliyorsunuzdur, ama yine de oynamak eğlenceli!
+                    Hiç karnavala gidip bir falcıya fal baktırdın mı? Ya da hiç sihirli sekiz topuyla oynadın mı?
+                    O zaman muhtemelen geleceğini gerçekten tahmin edemediklerini biliyorsundur, ama yine de oynaması eğlenceli!
 
-                    İlerleyen seviyelerde kendi fal makinenizi nasıl yaratacağınızı öğrenebilirsiniz!
-                    1. seviyede, Hedy'nin kendini falcı olarak tanıtmasını ve oyuncuların cevaplarını `{answer}` ile yankılamasını sağlayarak kolay bir başlangıç yapabilirsiniz.
+                    İlerleyen seviyelerde kendi fal makineni yapmayı öğrenebilirsin!
+                    Kolay bir başlangıç için 1. seviyede Hedy'nin kendini falcı olarak tanıtmasını ve oyuncuların cevaplarını tekrar etmesini sağlayabilirsin.
                     Bunun gibi:
                 example_code: |
                     ```
@@ -800,6 +808,21 @@ adventures:
                     ### Alıştırma
                     Örnek kodu girdi ekranına kopyala ve kodun çalışması için boşlukları doldur.
                     **Ek Görev** Kodu değiştir ve falcının sadece senin adını değil, yaşını, tuttuğun spor takımını ya da kendinle ilgili başka bir şeyi de tahmin etmesini sağla.
+                answer_code: |
+                    ```
+                    {print} Merhaba, ben falcı Hedy!
+                    {ask} Peki sen kimsin?
+                    {print} Kristal küreme bir göz atayım
+                    {print} Görüyorum... Evet görüyorum...
+                    {print} Senin adın {answer}
+                    {ask} Kaç yaşındasın?
+                    {print} İlginç
+                    {print} Kristal kürem bana yaşını söylüyor: {answer}
+                    {ask} Hangi sporu yapıyorsun?
+                    {print} Kürem... kürem...
+                    {print} Bana en sevdiğin sporu söylüyor...
+                    {print} Bana yaptığın sporun {answer} olduğunu söylüyor
+                    ```
             3:
                 story_text: |
                     Önceki seviyelerde ilk fal makineni yaptın, ama Hedy aslında hiçbir şey tahmin edemiyordu.
@@ -972,7 +995,7 @@ adventures:
                     Bu macerada adım adım bir kaçış oyunu yapacaksın. Oyunda perili bir evden çıkmak için doğru kapıyı bulman gerekiyor.
                     Doğru kapıyı seçersen kurtulursun, yoksa korkunç bir canavar seni...
 
-                    1. seviyede oyuna ürkütücü bir hikaye uydurarak başlıyoruz ve oyuncuya hangi kapıyı seçeceğini soruyoruz.
+                    1\. seviyede oyuna ürkütücü bir hikaye uydurarak başlıyoruz ve oyuncuya hangi kapıyı seçeceğini soruyoruz.
                 example_code: |
                     ```
                     {print} Buraya nasıl geldim?
@@ -1176,6 +1199,20 @@ adventures:
                     * Randevusunun hangi doktorla olduğunu sormak
                     * Kaydını başarıyla yaptığı için hastaya teşekkür etmek
                     * Hastaya bekleme salonunda oturmasını söylemek
+                answer_code: |
+                    ```
+                    {print} Merhaba, hastaneye hoş geldiniz
+                    {ask} Adınız nedir?
+                    {print} Adınız {answer}
+                    {ask} Doğum tarihiniz nedir?
+                    {print} Doğum tarihiniz {answer}
+                    {ask} Randevunuz hangi bölümde?
+                    {print} Randevunuz şu bölümde: {answer}
+                    {ask} Randevunuz hangi doktorla?
+                    {print} Doktorunuz: {answer}
+                    {print} Teşekkürler. Kaydınız başarıyla tamamlandı!
+                    {print} Lütfen bekleme salonunda oturun.
+                    ```
         name: hastane
         default_save_name: hastane
     hotel:
@@ -1369,6 +1406,31 @@ adventures:
         levels:
             7:
                 story_text: "Instead of playing notes, you can also play numbers now. Simply type `{play} 1` for the lowest note, `{play} 70` for the highest note, or anything in between.\n\n### Exercise\n This calls for musical maths! Try out the example code a couple of times with different starting numbers. \nThen, see if you can compose a song using the numbers.\n"
+            1:
+                story_text: |-
+                    Bu seviyede `{play}` komutuyla melodi çalmayı öğreneceksin!
+
+                    Önce `{play}` komutunu, sonra da çalmak istediğin notayı yaz. Notaların sırası şöyle: C-D-E-F-G-A-B, yani do-re-mi-fa-sol-la-si.
+                    Gördüğün gibi 7 farklı harf var, ama 7'den fazla nota çalabilirsin.
+                    Notanın ne kadar kalın ya da ince olacağını seçmek için harfin yanına 0 ile 9 arasında bir sayı yaz. Örneğin B4'ten sonra C5 gelir.
+                    C0 çalabileceğin en kalın nota, B9 ise en incesi.
+
+                    ### Alıştırma
+                    Örnek kodu dene, sonra da biraz kurcala! Kendi melodini yapabilir misin?
+                    Bir sonraki seviyede bilinen birkaç şarkıyı çalmayı öğreneceksin.
+                example_code: |-
+                    ```
+                    {play} C4
+                    {play} D4
+                    {play} E4
+                    {play} F4
+                    {play} G4
+                    {play} A4
+                    {play} B4
+                    {play} C5
+                    ```
+                answer_code: |
+                    Cevap öğrenciye göre değişir
         name: müzik
         default_save_name: müzik
     parrot:
@@ -1726,7 +1788,7 @@ adventures:
         levels:
             1:
                 story_text: |
-                    1. seviyede kendi sanal restoranını kurabilir ve konuklarının siparişlerini alabilirsin.
+                    1\. seviyede kendi sanal restoranını kurabilir ve konuklarının siparişlerini alabilirsin.
                 story_text_2: |
                     ### Alıştırma
                     Sarı düğmeye basarak örnek kodu girdi ekranına kopyala.
@@ -1742,9 +1804,22 @@ adventures:
                     {print} Siparişiniz için teşekkür ederiz!
                     {print} Şimdi hazırlıyoruz!
                     ```
+                answer_code: |
+                    ```
+                    {print} Hedy'nin restoranına hoş geldiniz 🍟
+                    {ask} Ne sipariş etmek istersiniz?
+                    {print} Yani siparişiniz {answer}
+                    {ask} Ne içmek istersiniz?
+                    {print} Yani içeceğiniz {answer}
+                    {ask} Ödemeyi nakit mi yoksa kartla mı yapmak istersiniz?
+                    {print} Ödeme şekliniz: {answer}
+                    {print} Siparişiniz için teşekkür ederiz!
+                    {print} Şimdi hazırlıyoruz!
+                    {print} Güle güle!
+                    ```
             2:
                 story_text: |
-                    2. seviyede değişken kullanarak restoranını geliştirebilirsin. 1. seviyede Hedy sadece sipariş edilen son şeyi hatırlayabiliyordu.
+                    2\. seviyede değişken kullanarak restoranını geliştirebilirsin. 1. seviyede Hedy sadece sipariş edilen son şeyi hatırlayabiliyordu.
                     Artık değişken kullanabilirsin ve Hedy hem yemeği hem de üstüne konacak malzemeyi hatırlayabilir!
                 example_code: |
                     ```
@@ -1981,7 +2056,7 @@ adventures:
         levels:
             1:
                 story_text: |
-                    1. seviyede taş, kağıt, makas oyunu yapmaya başlayabilirsin.
+                    1\. seviyede taş, kağıt, makas oyunu yapmaya başlayabilirsin.
 
                     `{ask}` ile bir seçim yapabilir, `{answer}` ile de bu seçimi ekrana yazdırabilirsin.
 
@@ -2337,8 +2412,8 @@ adventures:
                     ```
             2:
                 story_text: |
-                    1. seviyede kaplumbağa sadece sola ya da sağa dönebiliyordu. Bu biraz sıkıcı!
-                    2. seviyede burnunu her yöne çevirebilir.
+                    1\. seviyede kaplumbağa sadece sola ya da sağa dönebiliyordu. Bu biraz sıkıcı!
+                    2\. seviyede burnunu her yöne çevirebilir.
 
                     Çeyrek tur dönmek için 90 derece, yarım tur için 180 derece kullan; tam tur 360 derecedir.
 
@@ -2758,6 +2833,11 @@ adventures:
     free_play:
         name: serbest oyun
         default_save_name: serbest oyun
+        levels:
+            1:
+                story_text: |
+                    ### Alıştırma
+                    Bu bir serbest oyun macerası. Burayı karalama defteri gibi kullan, biraz kod dene ya da kendi maceranı uydur!
     house:
         name: ev dekoratörü
         default_save_name: ev_dekoratörü
