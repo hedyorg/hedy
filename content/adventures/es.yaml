@@ -50,6 +50,15 @@ adventures:
                     {sleep}
                     {print} nombre tiene miedo de que éste sea un bosque encantado
                     ```
+                story_text_2: |
+                    ### Ejercicio
+                    Ahora es el momento de añadir variables a tu propia historia que has creado en el nivel anterior.
+                    Ve a tu aventura de historia del nivel 1 y copia el código. Pega el código en tu pantalla de entrada en este nivel.
+
+                    Este código no funcionará en este nivel, porque aún no has utilizado variables.
+                    Corrige el código utilizando variables y el comando `{is}` con el comando `{ask}`, como has aprendido en este nivel.
+
+                    **Extra** Añade un comando `{sleep}` a tu código para aumentar la tensión en tu historia.
             3:
                 story_text: |
                     En el nivel 3 puedes hacer tu historia más divertida. Puedes usar aleatoriedad para cualquier monstruo, animal, o cualquier otro obstáculo, como este:
@@ -204,6 +213,12 @@ adventures:
                     nombre = _
                     {print}('Bienvenido a esta historia!')
                     ```
+                story_text: |
+                    Vamos a imprimir una historia, y tenemos que usar corchetes con `{print}`.
+
+                    ### Ejercicio
+                    Crea una historia de al menos 5 oraciones. Primero, usa la variable `nombre` en tu historia. Luego crea dos otras variables y usa también.
+                    Consejo: Recuerda las comas en un `{print} entre texto y variables!
             8:
                 example_code: |
                     ```
@@ -211,6 +226,19 @@ adventures:
                     {repeat} 5 {times} {print} '¡Ayuda!'
                     {print} '¿Por qué nadie me ayuda?'
                     ```
+            4:
+                story_text: |
+                    ### Ejercicio
+                    Recrea esta historia interactiva!
+                    Recuerda usar las comillas y siempre ejecutar el programa varias veces para ver qué ocurre.
+                example_code: |
+                    nombre {is} {ask} '¿Cuál es tu nombre?'
+                    {print} 'El personaje principal se llama ' nombre
+                    {print} nombre  ' ahora va a caminar por el bosque'
+                    {print} nombre ' está un poco asustado'
+                    animales {is} 🦔, 🐿, 🦉, 🦇
+                    {print} 'Oyen el sonido de un ' animales {at} {random}
+                    {print} nombre ' piensa que este es un bosque encantado'
     add_remove_command:
         name: '{add} {to_list} y {remove} {from}'
         default_save_name: comando_añadir_borrar
@@ -263,6 +291,16 @@ adventures:
                     {print} ¡Hola!
                     {ask} ¿Cómo te llamas?
                     ```
+                story_text_2: |
+                    ## El comando `{answer}`
+                    Si quieres imprimir la respuesta, puedes hacerlo así:
+                story_text_3: |
+                    ### Ejercicio
+                    Prueba el comando `{ask}` y el comando `{answer}`. Primero, rellena los espacios en blanco para hacer que este programa funcione.
+                    Luego, pregunta otras dos preguntas utilizando el comando `{ask}`, después de cada `{ask}` usa un `{answer}` para imprimir la respuesta en la pantalla.
+                example_code_3: |
+                    _ ¿Cómo estás?
+                    _ Estás
             2:
                 example_code: |
                     ```
@@ -271,6 +309,19 @@ adventures:
                     edad {is} {ask} ¿Cuántos años tienes?
                     {print} nombre tiene edad años.
                     ```
+                story_text: |
+                    ## Usando variables
+                    En los niveles anteriores has aprendido a usar `{answer}` para imprimir la respuesta a una pregunta, pero ¿y si quieres usar más de una respuesta?
+                    En este nivel aprenderás a usar múltiples **variables**. Una variable es un lugar para almacenar una respuesta (o *input*) de los usuarios. Ya has estado utilizando la variable `{answer}`, pero ahora aprenderás a usar más variables!
+                    Este ejemplo te muestra cómo puedes usar las variables 'nombre' y 'edad'.
+
+                    ## {ask}
+                    ¿Ves cómo ha cambiado también el comando `{ask}`?
+                    Para indicarle al ordenador en qué variable quieres almacenar tu respuesta, empiezas tu línea con el nombre de la variable, luego `{is}` y luego el `{ask}`.
+                story_text_2: |
+                    ### Ejercicio
+                    Es hora de crear tus propias variables! Pregunta al jugador qué es su bebida favorita y su libro favorito y imprime las respuestas.
+                    Completa el programa imprimiendo en una línea todas las cosas que le gustan al jugador.
             13:
                 story_text: El último cambio que tenemos que hacer para conseguir el código en Python es cambiar `{ask}` por `{input}`.
                 example_code: |
@@ -352,6 +403,32 @@ adventures:
                         _
                     {print} '¡Ganaste!'
                     ```
+            10:
+                story_text: |
+                    En un nivel anterior, creaste un calculador. En este nivel, puedes expandir ese código para que pregunte múltiples preguntas.
+
+                    ### Ejercicio 1
+                    ¿Puedes completar la línea 10 para que el código funcione?
+
+                    ### Ejercicio 2
+                    Da al jugador retroalimentación cuando ingrese una respuesta, como `{print} 'Correcto!'` o `{print} 'Incorrecto! La respuesta correcta es ' correct_answer`.
+                example_code: |
+                    puntuación = 0
+                    #Preguntando 10 preguntas matemáticas:
+                    {repeat} 10 {times}
+                        #Elegir una pregunta aleatoria:
+                        números = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                        número_1 = números {at} {random}
+                        número_2 = números {at} {random}
+                        respuesta_correcta = número_1 * número_2
+                        #Preguntando la pregunta:
+                        {print} '¿Qué es ' número_1 ' por ' número_2 '?'
+                        respuesta = {ask} 'Escribe tu respuesta aquí...'
+                        {print} 'Tu respuesta es ' respuesta
+                        #Contando los puntos
+                        {if} _ {is} _
+                            puntuación = puntuación + 1
+                    {print} '¡Buen trabajo! Tu puntuación es... ' puntuación ' de 10!'
     clear_command:
         default_save_name: comando_limpiar
         description: Comando {clear}
@@ -471,6 +548,88 @@ adventures:
                     Son 5,50
                     {print} '¡Buen baño!'
                     ```
+            6:
+                story_text: |
+                    ### Ejercicio
+                    Depura este código. ¡Buena suerte!
+                example_code: |
+                    **Advertencia! Este código necesita ser depurado!**
+
+                    comidas {in} palomitas, golosinas, nachos
+                    elección_comida {ask} '¿Qué quieres comer?'
+                    {if} elección_comida {is} comidas
+                    {print} 'Tenemos eso. Lo traigo.'
+                    {else} elección_comida {is} 'nada' 
+                    {print} 'Entonces no tienes nada para comer.'
+                    {else} elección_comida {is} "" {print} "Lamento decir que no tenemos eso.'
+            7:
+                story_text: |-
+                    ### Ejercicio
+                    Depura este código. ¡Buena suerte!
+                example_code: |
+                    **Advertencia! Este código necesita ser depurado!**
+
+                    maquinilla_de_expensas {print}
+                    producto_elegido = {ask} 'Por favor, selecciona un producto'
+                    productos_un_dólar = refresco naranja, jugo de naranja, agua
+                    dos_dólares_productos = chocolate, galleta, barra de avena
+                    tres_dólares_productos = papas fritas, carne de buey salada, pan con plátano
+                    {if} producto_elegido {is} {in} productos_un_dólar
+                    precio = 1
+                    {elif} producto_elegido {is} dos_dólares_productos
+                    precio = 2
+                    {elif} producto_elegido {in} tres_dólares_productos
+                    precio = 3
+                    {else}
+                    precio
+                    número_de_productos = '{ask} ¿Cuántos ' producto_elegido ' quieres?' 
+                    total {is} precio * número_de_productos
+                    {print} 'Eso será $' total ' por favor'
+            8:
+                story_text: |-
+                    ### Ejercicio
+                    Depure este código. ¡Buena suerte!
+                example_code: |-
+                    **Advertencia! Este código necesita depurarse!**
+
+                    {print} 'Bienvenido a Manicures y Pedicures por Hedy'
+                    bodyparts {is} {ask} '¿Estás recibiendo un corte de uñas o uñas de los pies hoy? ¿O ambas?'
+                    {if} body {is} 'ambas'
+                    price = 25
+                    {else}
+                    18
+                    {print} 'Eso será $' price
+                    color = {ask} '¿Qué color te gustaría?'
+                    sparkles = {ask} '¿Quieres que le echemos un poco de brillo a eso? Cobramos $3 extra por eso.'
+                    {if} sparkles {is} yes
+                    price = price + 3
+                    {else} {print} 'Así que no hay cargo adicional'
+                    {repeat} 3 {print} 'Un momento más...'
+                    {print} 'Listo. Eso será $' price ' por favor!'
+                    'Gracias! ¡Hasta luego!'
+            9:
+                story_text: |-
+                    ### Ejercicio
+                    Depure este código. ¡Buena suerte!
+                example_code: |
+                    **Advertencia! Este código necesita depurarse!**
+
+                    answer = 'Bienvenido a nuestra pizzería. ¿Quieres hacer un pedido?'
+                    {if} answer
+                    amount '¿Cuántas pizzas quieres comprar?'
+                    else
+                    {print} 'Estás comprando una de todas formas!'
+                    amount = 1
+                    'Ofrecemos pizzas de Margherita y Pepperoni.'
+                    {repeat} amount
+                    chosen_pizza = {ask} '¿Qué tipo de pizza te gustaría?'
+                    {print} 'Una ' chosen_pizza '.'
+                    price = amount * 10
+                    Eso será ' price ' dólares por favor.'
+            10:
+                story_text: |-
+                    ### Ejercicio
+                    Depure este código. ¡Buena suerte!
     dice:
         name: Dados
         default_save_name: Dados
@@ -533,6 +692,14 @@ adventures:
             16:
                 example_code: "```\nopciones = 1, 2, 3, 4, 5, 6\n{print} '¡Saca un 6 tan rápido como puedas!'\nlanzamientos = 0\nintentos = 0\n_\n_\n_\n_\n_\n{print} '¡Sí! Has sacado un 6 en ' intentos ' intentos.'\n```\n"
                 story_text: "### Ejercicio\nEn este nivel puedes crear un pequeño juego en el que tienes que lanzar un 6 tan rápido como sea posible.\nHemos comenzado el código, ¡de ti depende que el juego funcione!\n\nLo primero, añade un bucle `{while}` que compruebe si se ha lanzado un 6 o no.\nSiempre y cuando no hayas tirado ya 6, lanza el dado en un número aleatorio.\nImprime lo que el jugador haya lanzado.\nAñade un intento a la cantidad de intentos.\nEspera un segundo antes de lanzar otra vez, o - en el caso de lanzar un 6 - antes de que termine el juego.\n"
+            3:
+                story_text: |
+                    Recrea estos dados digitales!
+
+                    Consejo: Ejecuta el programa 10 veces para ver qué ocurre primero!
+                example_code: |
+                    opciones {is} 1, 2, 3, 4, 5, 6
+                    {print} Has lanzado... opciones {at} {random}
     dishes:
         name: ¿Platos?
         default_save_name: Platos
@@ -563,6 +730,18 @@ adventures:
                     El Lunes y el Martes ya están listos. ¿Puedes añadir el resto de la semana?
                     Y... ¿se te ocurre alguna solución para cuando tu lista esté vacía?
                 example_code_2: "```\npersonas = mamá, papá, Emma, Sofía\nlavavajillas = personas {at} {random}\n{print} 'El lunes los platos serán lavados por ' lavavajillas \n{remove} lavavajillas {from} personas\nlavavajillas = personas {at} {random}\n{print} 'El martes los platos serán lavados por ' lavavajillas \n{remove} lavavajillas {from} personas\n```\n"
+                example_code: |
+                    personas = madre, padre, Emma, Sophie
+                    lavado_emma = 0
+                    dishwasher = personas {at} {random}
+                    {print} 'La lavadora está ' dishwasher
+                    {if} dishwasher {is} Emma
+                    lavado_emma = lavado_emma + 1
+                    {print} 'Emma hará los platos esta semana ' lavado_emma ' veces'
+
+
+                    Ahora puedes copiar las líneas 3 a 5 varias veces (por ejemplo, 7 veces para toda la semana) para calcular para toda la semana.
+                    ¿Haces el código para toda la semana?
             8:
                 story_text: |
                     Con `{repeat}` puedes repetir partes del código. Puedes usarlo para calcular quién va a lavar los platos por varios días!
@@ -574,6 +753,15 @@ adventures:
                     gente = mamá, papá, Emma, Sofía
                     {repeat} _ _ {print} 'el lavaplatos es ' _
                     ```
+            5:
+                story_text: |
+                    ### Ejercicio
+                    Recrea este programa que decide quién hace los platos. ¿Será la madre, el padre, Emma o Sophie hoy?
+                example_code: |
+                    personas {is} madre, padre, Emma, Sophie
+                    dishwasher {is} personas {at} {random}
+                    {if} dishwasher {is} Sophie {print} 'lo siento, debo hacer los platos'
+                    {else} {print} 'afortunadamente no hay platos porque ' dishwasher ' ya está lavando los platos'
     for_command:
         default_save_name: para
         description: comando {for}
@@ -1101,6 +1289,12 @@ adventures:
                     edad {is} 15
                     {print} nombre tiene edad años
                     ```
+                story_text: |
+                    ## Estableciendo variables
+                    Has aprendido a establecer variables utilizando el input del jugador con `{ask}`, pero ¿sabías que también puedes establecer las variables tú mismo?
+                story_text_2: |
+                    ### Ejercicio
+                    Completa el programa estableciendo las 6 variables.
             7:
                 story_text: |
                     ¡También hacemos un cambio al almacenar una palabra en una variable! Ahora se puede utilizar `=` en lugar de `{is}` cuando almacenamos un nombre o un número en una variable, así:
@@ -1633,6 +1827,12 @@ adventures:
                     edad = {ask} '¿Cuántos años tienes?'
                     {repeat} edad {times} {print} '¡Hip Hip Hurra!'
                     ```
+                example_code: |
+                    {repeat} 2 {times} respuesta = {ask} '¿Sabías que podías hacer una pregunta varias veces?'
+                    {if} respuesta {is} sí
+                    {repeat} 2 {times} {print} 'Ya lo sabías!'
+                    {else}
+                    {repeat} 3 {times} {print} 'Has aprendido algo nuevo!'
             9:
                 story_text: |
                     ### ¿En el bloque o no?
@@ -1687,6 +1887,17 @@ adventures:
                     cobertura {is} {ask} ¿Te gustaría carne o verduras en eso?
                     {print} ¡La comida con cobertura está en camino!
                     ```
+                story_text_2: |
+                    ### Ejercicio
+                    Copia el código del restaurante propio que obtuviste en el nivel anterior en la pantalla de entrada inferior.
+                    Corrige el código utilizando variables y `{is}` con el comando `{ask}`, como se ha aprendido en este nivel.
+
+                    Ahora que tu código funciona de nuevo, es hora de añadir algo más.
+                    Mira la última línea del código de ejemplo: `{print} plato con topping está en camino!`
+                    En esta sola línea se han utilizado 2 variables para crear una resumen del pedido.
+                    Ahora añade tu propio resumen del plato y las bebidas pedidas por el cliente.
+
+                    **Extra** Ahora que has aprendido a usar variables, puedes utilizar tantas variables en una línea como desees. ¿Puedes añadir más variables a tu código, como comer en el restaurante o llevar, efectivo o tarjeta, con o sin pajita, etc.?
             3:
                 story_text: |
                     ¿Tienes problemas para decidir qué quieres cenar? ¡Puedes dejar que Hedy elija por ti!
@@ -1767,6 +1978,26 @@ adventures:
                     - ¿hacer un descuento cuando introduzcan un cupón de descuento (secreto)?
                     - ¿añadir un menú infantil?
                     - ¿piensa en otras cosas divertidas para añadir?
+                example_code: |
+                    Puedes crear un código simple para un restaurante, como este:
+
+                    #Dar la bienvenida al cliente:
+                    {print} 'Bienvenido/a al Restaurante Chez Hedy'
+                    {print} 'Este es nuestro menú:'
+                    {print} 'Nuestros platos principales son pizza, lasaña o espaguetis'
+                    dish = {ask} '¿Qué plato principal te gustaría?'
+                    #Calculando el precio:
+                    price = 0
+                    {if} dish {is} pizza
+                    price = 10
+                    {if} dish {is} lasagne
+                    price = 12
+                    {if} dish {is} spaghetti
+                    price = 8
+                    #Informando el precio al cliente:
+                    {print} 'Has pedido ' dish
+                    {print} 'Eso será ' price ' dólares, por favor'
+                    {print} 'Gracias, disfruta de tu comida!'
             8:
                 story_text: |
                     En este nivel aprendiste a usar el comando `{repeat}` para repetir una línea de código un número de veces
@@ -1804,6 +2035,26 @@ adventures:
                     {print} 'Serán ' precio ' dólares'
                     {print} '¡Disfruta tu comida!'
                     ```
+                story_text_2: |
+                    En este nivel aprenderás nuevos comandos para expandir aún más tu código.
+
+                    ### Ejercicio 1
+                    Coloca un `{and}` y un `{or}` en el lugar lógico en el programa.
+
+                    ### Ejercicio 2
+                    Expande tu restaurante con al menos un `{and}` y un `{or}` adicional.
+                    Por ejemplo, crea un descuento especial que solo se aplica a la pizza, o regala a tu cliente una bebida
+                    con patatas fritas y pancakes. O algo completamente diferente, por supuesto!
+                example_code_2: |
+                    precio = 10
+                    comida = {ask} '¿Qué te gustaría comer?'
+                    bebidas = {ask} '¿Qué te gustaría beber?'
+                    {if} comida {is} sándwich _ bebidas {is} jugo
+                        {print} 'Eso es nuestro menú de descuentos'
+                        precio = precio - 3
+                    {if} bebidas {is} agua _ bebidas {is} jugo
+                        {print} 'Eso es una elección saludable'
+                    {print} 'Eso será ' precio ' dólares'
             11:
                 story_text: |
                     En este nivel aprenderás cómo preguntar los pedidos fácilmente para los diferentes platos.
@@ -1841,6 +2092,23 @@ adventures:
                         más = {input}('¿Te gustaría pedir algo más?')
                     {print}('¡Gracias!')
                     ```
+            9:
+                story_text: |
+                    ### Ejercicio
+                    Recrea este programa de restaurante.
+                example_code: |
+                    {print} 'Bienvenido/a a Restaurant Chez Hedy!'
+                    people = {ask} '¿Cuántas personas nos acompañarán hoy?'
+                    {print} 'Genial!'
+                    {repeat} people {times}
+                        starter = {ask} '¿Qué les gustaría ordenar como entrante?'
+                        {print} starter
+                        main = {ask} '¿Qué les gustaría para su plato principal?'
+                        {print} main
+                        dessert = {ask} '¿Qué les gustaría para su postre?'
+                        {print} dessert
+                    {print} 'Gracias por su pedido!'
+                    {print} 'Disfruten de su comida!'
     rock:
         name: Piedra, papel o tijera
         default_save_name: Piedra_2
@@ -1950,6 +2218,30 @@ adventures:
                     opción {is} {ask} piedra, papel o tijera?
                     {print} Yo elijo opción
                     ```
+            10:
+                story_text: |
+                    ### Ejercicio
+                    Recrea este programa de piedra, papel y tijeras usando `{and}`.
+                example_code: |
+                    opciones = piedra, papel, tijera
+                    your_choice = {ask} '¿Qué eliges?'
+                    computer_choice = opciones {at} {random}
+                    {print} 'Elegiste ' your_choice
+                    {print} 'La computadora elige ' computer_choice
+                    {if} computer_choice {is} your_choice
+                        {print} 'Empate'
+                    {elif} computer_choice {is} piedra {and} your_choice {is} papel
+                        {print} 'Ganaste!'
+                    {elif} computer_choice {is} piedra {and} your_choice {is} tijera
+                        {print} 'La computadora ganó!'
+                    {elif} computer_choice {is} papel {and} your_choice {is} tijera
+                        {print} 'Ganaste!'
+                    {elif} computer_choice {is} papel {and} your_choice {is} piedra
+                        {print} 'La computadora ganó!'
+                    {elif} computer_choice {is} tijera {and} your_choice {is} piedra
+                        {print} 'Ganaste!'
+                    {elif} computer_choice {is} tijera {and} your_choice {is} papel
+                        {print} 'La computadora ganó!'
     secret:
         name: Super Espía
         default_save_name: Super Espía
@@ -2565,3 +2857,23 @@ adventures:
             15:
                 example_code: "```\n# Utiliza tu propio código de la aventura anterior.\n```\n"
                 story_text: "### Ejercicio 2\n**Esta es la segunda parte de esta aventura.** La aventura comienza en la aventura anterior.\nPor supuesto, no quieres calcular la media de 4 pruebas. Podrías querer calcular la media de 10 pruebas, o solo 2...\nPodemos solucionar este problema añadiendo el argumento y la variable 'candidad_de_pruebas'.\n* Empieza una nueva línea en la línea 3. Establece el argumento candidad_de_pruebas preguntando al alumno cuántas pruebas ha realizado.\n* Cambia el 4 de la línea 4 por el nuevo argumento candidad_de_pruebas.\n* Por último, cambia el 4 en la línea 6 a candidad_de_pruebas\n\nPrueba el nuevo programa. ¿Funciona?\n\n### Ejercicio 3\n¿Querías mejorar aún más el programa? ¡Genial! En el programa anterior solo podías calcular la nota media de una asignatura, pero sería mejor si pudieras calcular la nota media de todas las asignaturas que quisieras!\nNo te diremos cómo hacerlo, pero te daremos un consejo: Empieza tu código en la línea con: {define} calcular_nota_media {with} asignatura.\n"
+    quizmaster:
+        name: quizmaster
+        description: Crea tu propio cuestionario!
+        default_save_name: quizmaster
+    years:
+        name: año nuevo
+        description: Conteo regresivo para el Año Nuevo!
+        default_save_name: Conteo regresivo para el Año Nuevo
+    and_or_command:
+        name: '{and} y {or}'
+        description: y, o
+        default_save_name: y_o_comando
+    elif_command:
+        name: '{elif}'
+        description: '{elif}'
+        default_save_name: en caso contrario
+    guess_my_number:
+        name: adivina mi número
+        default_save_name: adivina mi número
+        description: adivina mi número
