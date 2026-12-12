@@ -170,6 +170,8 @@ teacher-guide:
             Con una cuenta de profesor, puede crear cuentas anónimas para los alumnos, por ejemplo, rainbow-alumno1, rainbow-alumno2, etc (consulte el manual "Preparativos para la enseñanza"). De esta manera usted puede utilizar todas las funcionalidades de Hedy, incluyendo guardar el progreso, sin compartir datos personales suyos o de sus alumnos.
 
             Si lo anterior no es suficiente para su contexto, podemos firmar un acuerdo de procesamiento para el tratamiento de sus datos personales.
+    -   title: Donar a Hedy
+        text: Podríamos necesitar tu ayuda para mantener a Hedy en funcionamiento. Utilizamos el dinero para mantener el servidor en funcionamiento, mantener y mejorar el sitio web de Hedy. Agradecemos cualquier donación que llegue a Hedy. <a href="https://donate.stripe.com/28EcMZ1xJ5O747V8gR1Jm00" target="_blank">Haga clic aquí para donar en euros </a> o <a href="https://donate.stripe.com/00w7sF2BNgsLawjfJj1Jm02" target="_blank">haga clic aquí para donar en dólares estadounidenses</a>. Gracias!
 -   title: Errores frecuentes
     key: common_mistakes
     intro: |-
@@ -200,6 +202,7 @@ teacher-guide:
                 solution_code: |-
                     {ask} ¿Cómo te llamas?
                     {print} Tu nombre es {answer}
+                error_text: La respuesta se realiza para repetir una respuesta después de un comando ask. Sin ask, la respuesta no hará nada.
         -   title: 'Tortuga: los alumnos hacen que la tortuga se salga de la pantalla'
             example:
                 error_text: A menudo, a los alumnos les encanta probar números grandes cuando usan la tortuga, lo que hace que la flecha se salga de la pantalla.
@@ -216,6 +219,16 @@ teacher-guide:
                 error_code: retroceder 100
                 solution_text: 'Para que la tortuga retroceda, debes utilizar el comando adelante y un número negativo. Por ejemplo:'
                 solution_code: '{forward} -100'
+        concepts_and_changes: |-
+            Nivel 1 es donde los estudiantes escriben y ejecutan sus primeras líneas de código. Aún no hay
+            puntuación que preocuparse: cada línea comienza con un comando y el resto de la línea es texto en blanco. La lección realmente trata de una idea, que un ordenador hace exactamente lo que se le dice, nada más y nada menos.
+
+            Nuevas características en este nivel:
+
+            * Mostrar texto en la pantalla con `{print}`
+            * Pedir una pregunta con `{ask}` y usar la respuesta con `{answer}`
+            * Dibujar con la tortuga usando `{forward}` y `{turn}`
+            * Reproducir una nota musical con `{play}`
     -   level: '2'
         sections:
         -   title: Los alumnos cometen errores tipográficos en sus comandos
@@ -266,6 +279,18 @@ teacher-guide:
                 solution_code: |-
                     nombre {is} {ask} Cómo se llama tu caballo
                     {print} Tu caballo se llama nombre
+        concepts_and_changes: |-
+            En el nivel 1, los estudiantes han aprendido a usar la variable `{answer}`. En este nivel, aprenderán a usar múltiples variables.
+            Esta es la primera idea abstracta de programación que encontrarán: un nombre que representa un valor que puede cambiar.
+            Porque los estudiantes pueden usar múltiples variables, necesitan aprender a definirlas también.
+            Esto significa que el `{ask}` ha cambiado y necesita precederse por la variable que quieren almacenar la respuesta.
+
+            Nuevas características en este nivel:
+
+            * Almacenar un valor en una variable con `{is}`
+            * Guardar la respuesta a una pregunta en una variable de su elección: `{is}` `{ask}` ¿Cuál es tu nombre?
+            * Pausar el programa con `{sleep}`
+            * Girar la tortuga dibujante con un número de grados: `{turn}` 90
     -   level: '3'
         sections:
         -   title: Los alumnos intentan imprimir listas enteras
@@ -372,6 +397,14 @@ teacher-guide:
                     {add} opción {to_list} aventuras
                     {remove} dado {from} aventuras
                     {print} Me encanta aventuras {at} {random}
+        concepts_and_changes: |-
+            Nivel 3 añade listas y aleatoriedad. Este es el primer nivel donde ejecutar el mismo programa dos veces puede dar un resultado diferente, lo que sorprende a los estudiantes que suponen que un programa es una receta fija. Es un buen momento para que los estudiantes ejecuten varias veces su código antes de decidir si funciona.
+
+            Nuevas características en este nivel:
+
+            * Crear una lista con `{is}` y seleccionar de ella con `{at} {random}`
+            * Añadir un elemento a una lista con `{add} {to_list}`
+            * Eliminar un elemento de una lista con `{remove} {from}`
     -   level: '4'
         sections:
         -   title: Los alumnos olvidan utilizar las comillas en ambos lados del texto
@@ -483,6 +516,11 @@ teacher-guide:
                     contraseña_secreta {is} {ask} 'Cuál es la contraseña'
                     {if} contraseña_secreta {is} contraseña {print} '¡Acceso permitido!'
                     {else} {print} '¡Acceso denegado!'
+        concepts_and_changes: |-
+            Se introducen `{if}` y `{else}` en este nivel.
+
+            Nuevas características en este nivel:
+            * Hacer una elección con `{if}` y `{else}`
     -   level: '6'
         sections:
         -   title: Los alumnos tienen problemas con las comillas
@@ -506,6 +544,24 @@ teacher-guide:
                     bebida = {ask} '¿Quieres una bebida?'
                     {if} bebida = sí precio = precio + 4
                     {print} 'Serán ' precio ' euros por favor'
+        -   title: Los estudiantes utilizan `{in}` sin una lista
+            example:
+                error_text: Los estudiantes olvidan que necesitan una lista
+                error_code: |-
+                    {if} color_elegido {in} colores_bonitos
+                    {print} 'Excelente elección!'
+                solution_text: Añade una lista
+                solution_code: |-
+                    colores_bonitos {is} azul, verde, morado
+                    {if} color_elegido {in} colores_bonitos
+                    {print} 'Excelente elección!'
+        concepts_and_changes: |-
+            Este nivel se basa en las nuevas características `{if}` y `{else}` del nivel anterior. Con `{if}` y `{else}`, se añaden dos opciones a su código. En este nivel, los estudiantes aprenden a añadir más opciones con `{elif}`. Es importante que los estudiantes aprendan a colocar `{if}`, `{elif}` y `{else}` en líneas separadas. Además, los estudiantes aprenden a usar `{in}` para comprobar si una respuesta está en una lista.
+
+            Nuevas características en este nivel:
+
+            * Añadir múltiples opciones con `{elif}`
+            * Comprobar si algo está en una lista con `{in}`
     -   level: '7'
         sections:
         -   title: Los alumnos olvidan una de las palabras en el comando repetir, u olvidan el comando imprimir
@@ -538,6 +594,20 @@ teacher-guide:
                 error_code: "{repeat} 100 {times} {print} '¿Cuántas veces puedo repetir esto?'"
                 solution_text: Asegúrate que el código no tarda mucho en ejecutarse
                 solution_code: "{repeat} 20 {times} {print} 'Esto es suficiente'"
+        -   title: Los estudiantes utilizan una coma en lugar de un punto en los números decimales
+            example:
+                error_text: En algunas lenguas es costumbre usar la coma para los números decimales. En los lenguajes de programación se utiliza un punto, así que también en Hedy.
+                error_code: '{print} 2,5 + 2,5'
+                solution_text: Utilice puntos en los números decimales
+                solution_code: '{print} 2.5 + 2.5'
+        concepts_and_changes: |-
+            En este nivel, los estudiantes aprenderán a incorporar matemáticas en sus programas. A partir de ahora podrán calcular con variables y decimales.
+
+            Novedades en este nivel:
+            * Usar símbolos matemáticos: + - * y /
+            * Usar decimales con un punto
+            * Usar variables en matemáticas
+            * Usar el símbolo = en lugar de {is}
     -   level: '8'
         sections:
         -   title: Los alumnos usan la sangría mal
@@ -581,6 +651,12 @@ teacher-guide:
                     	{print} '¡Hip Hip Hurra!'
                     	{print} '¡Hip Hip Hurra!'
                     	{print} '¡Hip Hip Hurra!'
+        concepts_and_changes: |-
+            En este último nivel de Hedy Basic, tus estudiantes aprenderán a usar la repetición en sus programas! Solo pueden repetir una línea múltiples veces. La repetición de múltiples líneas se enseñará en los niveles venideros.
+
+            Novedades en este nivel:
+            * Repetir una línea con `{repeat} 3 {times}`
+            * Repetir una línea 'variable' veces
     -   level: '9'
         sections:
         -   title: Los alumnos cometen errores con la sangría
@@ -613,6 +689,42 @@ teacher-guide:
                             {print} 'Robin sale de la tienda y se va a casa'
                     {else}
                         {print} 'Robin se va a casa'
+        -   title: Los estudiantes solo repiten una línea cuando quieren repetir múltiples líneas
+            example:
+                error_text: Por ejemplo, en el código siguiente, el estudiante quería tomar el pedido de bebidas de 3 personas. Pero en cambio, el programa preguntó 3 veces, pero solo anotó un pedido.
+                error_code: |-
+                    {repeat} 3 {times}
+                        beber = {ask} '¿Qué te gustaría beber?'{print} beber
+                solution_text: En el código correcto, la tercera línea también debe estar identada. De esta manera pertenece al bloque de repetición y, por lo tanto, se repetirá tres veces.
+                solution_code: |-
+                    {repeat} 3 {times}
+                        beber = {ask} '¿Qué te gustaría beber?'
+                        {print} beber
+        -   example:
+                solution_text: 'Este es el código correcto para este nivel:'
+                error_text: |-
+                    En este nivel, los estudiantes aún no están permitidos a colocar declaraciones `{if}` dentro de otras declaraciones `{if}` o dentro de bucles de repetición.
+                    En el siguiente nivel esto será permitido.
+                error_code: |-
+                    cumpleaños = {ask} '¿Es tu cumpleaños?'⟧
+                    {if} cumpleaños = sí
+                        {repeat} 3 {times}
+                            {print} '¡Felicidades!'
+            title: Los estudiantes quieren anidar {if} sentencias, o colocar {if} sentencias dentro de un bucle
+        -   title: Los estudiantes crean programas que tardan demasiado en ejecutarse
+            example:
+                error_text: En este nivel es muy fácil crear programas que llevan mucho tiempo en completarse. Si el programa tarda demasiado, se detendrá, con la intención de prevenir sobrecargar la máquina del estudiante.
+                solution_text: Asegúrate de que el código no tarde demasiado en ejecutarse
+                solution_code: |-
+                    {repeat} 20 {times}
+                        {print} 'Esto es suficiente'
+        concepts_and_changes: |-
+            En este primer nivel de Hedy Advanced, los estudiantes aprenden a usar la indentación. Esto les permite usar múltiples líneas en una declaración `if` o repetir múltiples líneas. Los estudiantes a menudo disfrutan mucho este nivel, porque les permite crear programas más intrincados.
+            Por otro lado, algunos estudiantes tendrán dificultades para entender cuándo usar la indentación y cómo hacerlo.
+
+            Novedades en este nivel:
+            * Varios líneas después de un `{if}`, `{elif}` o `{else}` mediante la indentación
+            * Varios líneas después de un `{repeat}` mediante la indentación
     -   level: '10'
         sections:
         -   title: Los alumnos no utilizan correctamente el comando `{for}`
@@ -639,6 +751,22 @@ teacher-guide:
                     animales {is} perro, gato, pez globo
                     {for} animal {in} animales
                       {print} 'Amo ' animal
+        -   title: Los estudiantes crean líneas incompletas con '{or}'
+            example:
+                error_text: Después de un '{or}' la condición debe ser completa.
+                solution_text: 'Completa la línea así:'
+                solution_code: |-
+                    color = {ask} '¿Qué color te gusta?'
+                    {if} color {is} azul {or} color {is} verde
+                        {print} '¡Bonito!'
+        concepts_and_changes: |-
+            En este nivel se profundiza en el uso de '{if}' y '{repeat}' nuevamente. En el nivel anterior, los estudiantes aprendieron a usar múltiples líneas después de '{repeat}', '{if}', '{elif}' o '{else}'.
+            Ahora también aprenderán sobre la *nesting*, colocar un '{if}' o '{repeat}' dentro de un '{if}' o '{repeat}'. También aprenderán dos nuevos comandos: '{and}' y '{or}'.
+            Esto les dará a los estudiantes muchas más posibilidades para crear programas más versátiles.
+
+            Nuevas en este nivel:
+            * La nesting de '{if}' y '{repeat}'
+            * Usar '{and}' y '{or}' después de un '{if}',
     -   level: '11'
         sections:
         -   title: Los alumnos olvidan usar sangría
@@ -663,6 +791,11 @@ teacher-guide:
                 solution_code: |-
                     {for} plátano {in} {range} 1 {to} 5
                         {print} plátano
+        concepts_and_changes: |-
+            En este nivel los estudiantes se introducirán a los bucles con `{for}`.
+
+            Novedades en este nivel:
+            * Bucles con `{for}`
     -   level: '12'
         sections:
         -   title: Los alumnos usan las comillas en los números que quieren usar para cálculos
@@ -689,6 +822,11 @@ teacher-guide:
                 error_code: '{print} 2,5 + 2,5'
                 solution_text: 'Este es el código correcto:'
                 solution_code: '{print} 2.5 + 2.5'
+        concepts_and_changes: |-
+            En este último nivel de Hedy Advanced los estudiantes aprenderán a usar funciones básicas.
+
+            Novedades en este nivel:
+            * Usar funciones básicas con `{define}` y `{call}`
     -   level: '13'
         sections:
         -   title: Los alumnos confunden `{and}` con `{or}`
@@ -705,6 +843,52 @@ teacher-guide:
                     tiempo {is} {ask} '¿Tienes tiempo para jugar?'
                     {if} juego {is} 'sí' {and} tiempo {is} 'sí'
                         {print} '¡Juguemos!'
+        -   title: Los estudiantes confunden los signos < y >
+            example:
+                error_text: A menudo, los estudiantes ya están familiarizados con estos signos desde clase de matemáticas. Pero si tus estudiantes no conocen aún estos signos, podrían tener un desafío con ellos.
+                solution_text: 'Este es el código correcto:'
+        -   title: Los estudiantes usan los signos incorrectos para `!=` `<=` y `>=`
+            example:
+                error_text: Estos signos probablemente sean nuevos para la mayoría de los estudiantes. Asegúrate de explicar estos signos a tus estudiantes.
+                error_code: |-
+                    nombre = {ask} ¿Cuál es tu nombre?
+                    {if} nombre =  'Hedy'
+                        {print} No eres Hedy
+                solution_text: 'Este es el código correcto:'
+                solution_code: |-
+                    name = {ask} ¿Cuál es tu nombre?
+                    {if} name != 'Hedy'
+                        {print} 'No eres Hedy'
+        -   title: Los estudiantes olvidan usar el signo ==
+            example:
+                error_text: En este nivel, los estudiantes aún pueden usar = o is. Pero en otros niveles, o en python, podrían tener problemas por eso. Por lo tanto, es mejor entrenarles para que lo usen correctamente.
+                error_code: |-
+                    name = {ask} ¿Cuál es tu nombre?
+                    {if} name = 'Hedy'
+                        {print} 'Eres genial!'
+                solution_text: 'Este es el código correcto:'
+        -   title: Los estudiantes probarán funcionalidades que han aprendido en los niveles anteriores, que no están en la sintaxis de Python.
+            example:
+                error_text: Los estudiantes probarán usar la repetición, funciones o listas, por ejemplo.
+                solution_text: Aprenderán a hacer esas cosas en los niveles siguientes.
+                solution_code: '#Cuando lo estés listo, echa un vistazo a los niveles venideros. O practica primero los fundamentos en este nivel.'
+        concepts_and_changes: |-
+            En este primer nivel de Hedy Expert, los estudiantes se adentrarán cada vez más en los conceptos y sintaxis de lenguajes de programación reales.
+            Se recomienda trabajar solo en los niveles de Hedy Expert con tus estudiantes si tu objetivo es que trabajen con otros lenguajes de programación 'reales' (como Python) más adelante.
+            Si este objetivo de aprendizaje no se ajusta a tus estudiantes, se recomienda trabajar solo en Hedy Basic y Hedy Advanced, donde los estudiantes aprenderán los principios básicos de la programación, pero no se verán perturbados por reglas de sintaxis específicas.
+
+            **Nota:** A partir de este nivel, la sintaxis de Hedy es (casi) la misma que la sintaxis de Python. Esto significa que la sintaxis de Hedy previamente aprendida puede no funcionar aquí. Explicaremos toda la nueva sintaxis Pythoniana en los niveles siguientes, pero para no abrumar a los estudiantes, la hemos distribuido a lo largo de varios niveles.
+            Esto resulta en el hecho de que algunas funcionalidades, funciones y listas, por ejemplo, no funcionarán de la manera Hedy, pero aún no habrán sido explicadas de la nueva manera Pythoniana. Por lo tanto, un poco de paciencia es necesaria de los estudiantes; estamos retrocediendo un poco de los niveles anteriores para obtener la sintaxis correcta, y luego seguiremos para aprender todas las funcionalidades de la manera Pythoniana.
+
+            En este nivel, los estudiantes también aprenderán a trabajar con operadores, lo que les dará más oportunidades de usar matemáticas en sus programas.
+
+
+            Nuevas en este nivel:
+            * Impresión con sintaxis Python: `{print}('¡Hola mundo!')`
+            * Impresión de texto de cadena y variables juntos así: `{print}('¡Hola, ', nombre, '!')`
+            * Preguntar con `{input}`
+            * Usar dos puntos después de las declaraciones `{if}`
+            * Usar estos operadores: < > == != <= >=,
     -   level: '14'
         sections:
         -   title: Los alumnos confunden los signos < y >
@@ -743,6 +927,23 @@ teacher-guide:
                     nombre = {ask} '¿Cómo te llamas?'
                     {if} nombre == 'Hedy'
                         {print} '¡Eres genial!'
+        -   example:
+                error_text: '{random} ha cambiado este nivel'
+                error_code: |-
+                    helado = [fresa, chocolate]
+                    {print} 'Amo ' helado al azar ' helado'
+                solution_text: 'Este es el código correcto:'
+                solution_code: |-
+                    icecream = ['fresa', 'chocolate']
+                    {print} 'Me encanta ' icecream[{random}] ' helado'
+            title: Los estudiantes siguen utilizar el antiguo comando al azar
+        concepts_and_changes: |-
+            Este nivel se centra en trabajar con listas. Los estudiantes también aprenderán a usar la repetición de la manera de Python.
+
+            Novedades en este nivel:
+            * Trabajar con listas
+            * Combinar listas con `{for}` `{if}` y `{random}`
+            * Repetición con `{for} i {in} {range}(1,10)
     -   level: '15'
         sections:
         -   title: Los alumnos olvidan la sangría en el bucle mientras
@@ -759,6 +960,25 @@ teacher-guide:
                     {while} respuesta != 25
                         respuesta = {ask} '¿Cuánto es 5 veces 5?'
                     {print} 'Se ha dado una respuesta correcta'
+        -   title: Los estudiantes olvidan usar {return} en la función
+            example:
+                error_text: Los estudiantes olvidan usar return en la función
+                solution_text: 'Este es el código correcto:'
+                solution_code: |-
+                    def get_a_room(number):
+                        número_de_habitación = 1000 + number
+                        return número_de_habitación
+
+                    número_favorito = 7
+                    número_de_habitación = get_a_room(número_favorito)
+                    print('Su número de habitación es ', número_de_habitación)
+        concepts_and_changes: |-
+            Este nivel se centra en las funciones. En Hedy avanzado, los estudiantes han aprendido a usar una función básica. En este nivel no solo aprenderán la sintaxis de Python para usar una función, sino que también aprenderán a usar argumentos en funciones y `{return} {value}`.
+
+            Nuevas características en este nivel:
+            * Usar una función de la manera de Python
+            * Usar argumentos en una función
+            * Usar `{return} {value}`
     -   level: '16'
         sections:
         -   title: Los alumnos olvidan los corchetes
@@ -781,3 +1001,80 @@ teacher-guide:
                 solution_code: |-
                     helado = ['fresa', 'chocolate']
                     {print} 'Me encanta el helado de ' helado[{random}]
+        concepts_and_changes: |-
+            En este último nivel de Hedy, los estudiantes aprenderán a usar un `{while}` y practicarán más con la nueva sintaxis.
+            Después de este nivel, los estudiantes están listos para continuar programando en compiladores de Python 'reales'.
+
+            Novedades en este nivel:
+            * El `{while}`
+-   title: Cómo...
+    key: manual
+    subsections:
+    -   title: Cómo crear una clase
+    -   title: Cómo crear cuentas de estudiantes y añadirlos a tu clase
+    -   title: Cómo seguir el progreso de tus estudiantes con el gráfico de rendimiento
+        text: |-
+            El gráfico de rendimiento puede proporcionarte información sobre cómo están realizando tus estudiantes en tu clase. Puedes encontrar el gráfico de rendimiento en tu página de clase.
+            Selecciona el nivel en el que tus estudiantes están trabajando actualmente. Ahora verás un gráfico donde todos tus estudiantes son un punto. En el eje x verás cuántas aventuras han trabajado, por lo que más a la derecha, más aventuras han trabajado.
+            En el eje y puedes ver la cantidad de errores que han cometido. Cuanto más arriba, más programas han ejecutado con un error.
+            Pasando el cursor sobre el punto te proporcionará más información: el nombre de usuario también aparecerá, así como la cantidad de aventuras, errores y ejecuciones exitosas que han tenido en este nivel.
+    -   title: Cómo calificar el trabajo de tus estudiantes
+        text: |-
+            Ve a tu página de clase y ve a 'Calificación'. Aquí encontrarás una tabla con todos los programas enviados por tus estudiantes.
+            Utiliza los filtros para seleccionar el nivel, estudiante o aventura que deseas calificar. Ten en cuenta que debes presionar el botón 'Filtrar' para que los filtros funcionen.
+            ¿Estás listo para empezar a calificar? Haz clic en la aventura en la tabla para revisar el trabajo del estudiante. ¿Estás satisfecho con el trabajo del estudiante? Haz clic en la marca de verificación en la columna 'Aceptado'.
+            El estudiante recibirá una marca de verificación en su menú de aventuras, así que sabrá que su trabajo ha sido aceptado.
+            ¿Quieres un mejor vistazo al programa o quieres ejecutarlo? Haz clic en 'Ver programa' y se abrirá una nueva pestaña con el programa.
+            Si estás satisfecho con el trabajo del estudiante, puedes aceptar el programa. Si no, puedes enviarlo de nuevo al estudiante presionando 'Permitir resubmisión'.
+            ¿Has terminado de calificar un programa? Puedes presionar 'Siguiente aventura' y pasar al siguiente programa en la tabla.
+    -   title: Cómo enviar retroalimentación a mi estudiante
+        text: |-
+            En Hedy, puedes aceptar un programa enviado por un estudiante o devolverlo a él o ella. No hay opciones para enviar mensajes o retroalimentación a tus estudiantes.
+            Tendrás que usar el sistema de comunicación de tu institución para ello, o dar la retroalimentación verbalmente, por supuesto!
+    -   title: Cómo cambiar los niveles disponibles para mis estudiantes
+        text: Diríjase a la página de su clase y haga clic en 'Configurar'. En la parte superior de esta página, verá interruptores donde puede abrir los niveles para sus estudiantes o cerrarlos.
+    -   title: Cómo cambiar cuáles aventuras están disponibles para mis estudiantes
+        text: |-
+            Diríjase a la página de su clase y haga clic en 'Configurar'. Diríjase al encabezado 'Personalizar niveles' y seleccione el nivel que desea personalizar.
+            Aquí verá una lista de las aventuras que están actualmente disponibles para sus estudiantes en este nivel. Aquí puede agregar aventuras (también sus propias aventuras!), eliminarlas para sus estudiantes o reordenarlas.
+            Insatisfecho con los cambios que ha realizado? Puede hacer clic en 'restablecer a las aventuras predeterminadas' para volver a los ajustes estándar.
+            ¿Le gustaría ver qué significan los cambios para sus estudiantes? Haga clic en 'previsualizar como estudiante' y podrá ver cómo se ve el nivel para sus estudiantes.
+    -   title: Cómo añadir o eliminar profesores adicionales a mi clase
+        text: Dirígete a la página de la clase y haz clic en 'Configurar'. Bajo el encabezado 'profesores adicionales', puedes añadir o eliminar profesores adicionales para tu clase.
+    -   title: Cómo archivar o eliminar una clase
+        text: Dirígete a la página de la clase, desciende hasta la zona de riesgo y archiva o elimina la clase.
+    -   title: Cómo prepararte para tu lección
+        text: |-
+            Diríjase a la página 'Para profesores' y haga clic en 'Materiales didácticos'. Diríjase al encabezado 'Preparar un nivel' y seleccione el nivel que va a enseñar.
+            Aquí encontrará una visión general de los objetivos de aprendizaje para este nivel, acceso a las diapositivas y cuadernos de trabajo, y una lista de los errores comunes para ese nivel.
+    -   title: Cómo usar las diapositivas
+        text: Diríjase a la página 'Para profesores' y haga clic en 'Materiales didácticos'. Aquí encontrará las diapositivas. Para cada nivel de Hedy, hemos creado diapositivas para ayudarle a enseñar. Las diapositivas contienen explicaciones de cada nivel y ejemplos de código Hedy que puede ejecutar dentro de las diapositivas. Las diapositivas de introducción son una explicación general de Hedy. Solo haga clic en 'Presentar' y comience! Mientras presenta, puede presionar 'S' para iniciar las notas del presentador. Estas notas le guiarán a través de su lección y le ofrecerán consejos didácticos.
+    -   title: Cómo crear sus propias aventuras
+        text: Diríjase a la página 'Para profesores' y haga clic en 'Aventuras'. Si hace clic en 'crear aventura', puede crear su propia aventura personalizada.
+    -   title: Cómo activar tus propias aventuras en tu clase
+        text: Cuando hayas creado una aventura, necesitas activarla para que tus estudiantes puedan usarla. Ve a Docentes > Página de la clase > Configurar > Personalizar niveles para añadir la aventura a un nivel para tus estudiantes.
+    -   title: Cómo compartir tus propias aventuras con otros profesores
+        text: Ve a la aventura que quieras compartir, ve a las opciones de configuración y activa 'hacer pública' para que otros profesores puedan usar tu aventura.
+    -   title: Cómo usar una aventura que otro profesor ha creado
+        text: |-
+            Dirígete a la página 'Para profesores', haz clic en 'Aventuras' y luego en 'Navegar por las aventuras públicas'. Aquí puedes encontrar todas las aventuras públicas. ¿Te gustaría usar una de estas aventuras para tus propios estudiantes?
+            Haz clic en 'Clonar' y se añadirá una copia de la aventura a tus propias aventuras. Puedes usar esta copia como cualquier aventura que hayas creado tú mismo.
+    -   title: ¿Qué son las Aventuras Especiales de Hedy?
+        text: |-
+            Las Aventuras Especiales de Hedy son aventuras temáticas públicas creadas por el equipo de Hedy. Hay aventuras para diferentes temas como Halloween, las Fiestas o el Cumpleaños de Hedy.
+            Ya que no querrías una aventura de Halloween en verano, estas aventuras no están programadas para aparecer en la lista por defecto de aventuras de tus estudiantes, pero por supuesto puedes añadir estas aventuras públicas a las disponibles para tus estudiantes en cualquier momento.
+            Puedes encontrar las Aventuras Especiales de Hedy en 'Para profesores > Aventuras > Aventuras públicas' y busca 'Aventuras Especiales'. Haz clic en 'Clonar' y se añadirá una copia de la aventura a tus propias aventuras. Puedes usar esta copia como si la hubieras creado tú mismo.
+            ostros Aventuras Especiales están disponibles en holandés e inglés, pero por favor no dudes en traducirlos a tu propio idioma.
+            Te mantendremos informado sobre las Aventuras Especiales actuales a través de nuestro boletín de noticias <a href="https://hedy.org/subscribe" target="_blank"> </a>.
+    -   title: Cómo donar dinero a Hedy
+        text: |-
+            Podríamos necesitar tu ayuda para mantener a Hedy en funcionamiento. Usamos el dinero para mantener el servidor en funcionamiento, mantener y mejorar el sitio web de Hedy. Agradecemos cualquier donación que llegue a Hedy.
+             <a href="https://donate.stripe.com/28EcMZ1xJ5O747V8gR1Jm00" target="_blank">Haz clic aquí para donar en euros </a> o <a href="https://donate.stripe.com/00w7sF2BNgsLawjfJj1Jm02" target="_blank">haz clic aquí para donar en dólares estadounidenses </a>. Gracias!
+    -   title: Cómo reportar un error o ofrecer una sugerencia al equipo de Hedy
+        text: Siempre estamos encantados de recibir sugerencias o reportes de errores. Por favor, póngase en contacto con nosotros en [hello@hedy.org](mailto:hello@hedy.org) o únete a nuestro servidor <a href="https://discord.gg/8yY7dEme9r" target="_blank">Discord⟧</a>.
+    -   title: Cómo ayudar a traducir Hedy
+        text: Un gran modo de ayudar a Hedy es mediante <a href="https://github.com/hedyorg/hedy/wiki/Hedy-Translation-Tutorial" target="_blank">la traducción de palabras clave, mensajes de error, aventuras y otros contenidos</a>.
+    -   title: Cómo mantenerte al día con Hedy
+        text: Puedes mantenerte al día con Hedy mediante <a href="https://hedy.org/subscribe" target="_blank">la suscripción a nuestro boletín informativo</a> o unirte a nuestro servidor <a href="https://discord.gg/8yY7dEme9r" target="_blank">Discord</a>.
+    -   title: Cómo ponerte en contacto con otros profesores de Hedy
+        text: En nuestro <a href="https://discord.gg/8yY7dEme9r" target="_blank">servidor Discord</a> hay muchos profesores trabajando con Hedy dispuestos a compartir consejos y trucos de enseñanza y responder a tus preguntas.
