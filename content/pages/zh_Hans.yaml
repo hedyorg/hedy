@@ -780,6 +780,10 @@ teacher-guide:
                     {if}颜色{is}蓝色{or}绿色
                         {print}'真漂亮!'
                 solution_text: '像这样完成代码行:'
+                solution_code: |-
+                    颜色={ask}'你喜欢什么颜色?'
+                    {if}颜色{is}蓝色{or}颜色{is}绿色
+                        {print}'真漂亮!'
         concepts_and_changes: |-
             在这一关卡中我们将再次深入了解`{if}`和`{repeat}`.在先前的关卡中学生们已经学习了如何在`{repeat}`,`{if}`,`{elif}`或`{else}`后使用多行代码.
             现在学生们还将学习*嵌套*,将一个`{if}`或`{repeat}`套进一个`{if}`或`{repeat}`中.他们还将学习两个新命令:`{and}`和`{or}`.
@@ -812,6 +816,11 @@ teacher-guide:
                 solution_code: |-
                     取香蕉在 1 到 5 的范围内
                         打印香蕉
+        concepts_and_changes: |-
+            在这一关卡中将要向学生们介绍带有`{for}`的循环.
+
+            本关卡的新知识:
+            *带有`{for}`的循环
     -   level: '12'
         sections:
         -   title: 学生在他们想要用于计算的数字上使用引号
@@ -838,6 +847,11 @@ teacher-guide:
                 error_code: 打印 2,5 + 2,5
                 solution_text: '这是正确的代码:'
                 solution_code: 打印 2.5 + 2.5
+        concepts_and_changes: |-
+            在海蒂编程进阶的最后一关中,学生们将学习如何使用基础函数.
+
+            本关卡的新知识:
+            *使用带有`{define}`和`{call}`的基础函数
     -   level: '13'
         sections:
         -   title: 学生搞混了 `和` 与 `或`
