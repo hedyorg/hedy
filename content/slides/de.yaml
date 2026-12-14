@@ -106,23 +106,23 @@ levels:
                 * Code schreiben, der Text ausgibt
                 * Eine interaktive Geschichte erstellen
         2:
+            header: '{print}'
             text: |-
                 Das erste Kommando, das du in Level 1 benutzen kannst, ist `{print}`.
 
                 `{print}` wird benutzt, um Text auf dem Bildschirm anzuzeigen.
             code: '{print} Text auf dem Bildschirm anzeigen'
             notes: Lass die Schülerinnen und Schüler zuerst raten, was das Ergebnis sein wird. Führe dann den Code aus, um den Schülerinnen und Schüler zu zeigen, was passiert, wenn `{print}` ausgeführt wird.
-            header: '{print}'
         3:
             header: Der Befehlt {print}
-            code: |-
-                {print} Willkommen bei Hedy!
-                {print} Beginne jetzt mit dem Programmieren!
-            notes: Führe den Code aus und ändere dann deinen Code. Zeige, dass du ausgeben kannst, was du willst.
             text: |-
                 Du kannst den Text nach dem Schlüsselwort `{print}`verändern, wie du willst.
 
                 Oder du druckst mehrere Zeilen, indem du noch eine Code-Zeile hinzufügst, die mit `{print}` beginnt.
+            code: |-
+                {print} Willkommen bei Hedy!
+                {print} Beginne jetzt mit dem Programmieren!
+            notes: Führe den Code aus und ändere dann deinen Code. Zeige, dass du ausgeben kannst, was du willst.
         4:
             header: '{ask}'
             text: |-
@@ -171,6 +171,19 @@ levels:
                 {ask} Ich mag dieses Lied auch!
                 {print} Als nächstes hören wir... {answer}
             debug: Wahr
+            notes: |-
+                **Code debuggen**
+                Schau dir <a href="https://www.youtube.com/watch?v=jwitgommeRY;t=2s" target="_blank">dieses Video</a> an, um zu sehen, wie der Debugger funktioniert, oder lies die Anleitung.
+                Natürlich könntest du auch einfach den Code lesen und die Fehler selbst finden, aber wir haben auch ein paar Werkzeuge, die dir helfen.
+                Klicke auf den Marienkäfer-Knopf 🐞 unter dem Eingabefeld. Damit startest du den **Debugger**. Mit dem Debugger kannst du ein Programm Zeile für Zeile ausführen.
+                Wenn es einen großen Fehler in deinem Code gibt (wie in den Debugging-Abenteuern), sagt dir der Debugger, dass du zuerst die großen Fehler beheben sollst. Lies die Fehlermeldungen, um herauszufinden, wie du die Fehler behebst.
+                Wenn die großen Fehler weg sind, führt der Debugger dein Programm Zeile für Zeile aus.
+                Um die nächste Zeile auszuführen, klicke auf den ⏭️-Knopf auf der rechten Seite. Macht die Zeile, was sie soll? Super! Klicke den Knopf noch einmal, um die nächste Zeile auszuführen, bis dein Programm perfekt funktioniert.
+                Um den Debugger zu stoppen, klicke auf den 🛑-Knopf in der Mitte.
+                Um deinen Code wieder von oben auszuführen, klicke auf den 🔁-Knopf auf der linken Seite.
+                Hängst du bei einer Code-Zeile fest und möchtest dein Programm ohne diese Zeile ausprobieren?
+                Du kannst eine Code-Zeile ausschalten, indem du auf das Augen-Symbol vor der Zeilennummer klickst. Die Zeile wird dann durchgestrichen.
+                Die Zeile wird jetzt beim Ausführen des Codes übersprungen. Um die Zeile wieder einzuschalten, klickst du einfach noch einmal auf das Augen-Symbol, und die Zeile wird nicht mehr übersprungen.
         10:
             header: Musik abspielen
             text: |-
@@ -191,3 +204,1974 @@ levels:
             header: 'Zeichnen mit der Schildkröte: {forward}'
             text: '`{forward}``wird verwendet, um die Schildkröte vorwärts zu bewegen.'
             code: '{forward} 50'
+            notes: |-
+                Nachdem wir Befehle für Text gesehen haben, schauen wir uns jetzt Befehle zum Zeichnen an. Zeige den Schülerinnen und Schülern, wie man das Schlüsselwort forward benutzt.
+        12:
+            header: 'Zeichnen mit der Schildkröte: {forward}'
+            text: 'Wie gehen wir rückwärts?'
+            code: '{forward} -50'
+            notes: |-
+                Frage die Schülerinnen und Schüler, ob sie eine Idee haben, wie man rückwärts geht. Die Antwort: mit einer negativen Zahl, zum Beispiel -50.
+        13:
+            header: 'Zeichnen mit der Schildkröte: {turn}'
+            text: 'Mit `{turn}` drehst du die Schildkröte nach links oder rechts.'
+            code: |-
+                {forward} 50
+                {turn} {left}
+        14:
+            header: Debuggen
+            text: Den Debugger beim Zeichnen benutzen
+            code: |-
+                {forward} 50
+                {turn} {left}
+                {forward} 100
+                {turn} {left}
+                {forward} 50
+                {turn} {left}
+            debug: 'True'
+            notes: |-
+                Der Debugger kann beim Zeichnen sehr nützlich sein.
+        15:
+            header: Rückblick!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        16:
+            header: Rückblick!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        17:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass ein paar Schülerinnen und Schüler ihre Arbeit der Klasse zeigen. Das kannst du machen, indem du auf die Klassenseite gehst und auf die Abenteuer der Schülerinnen und Schüler klickst.
+        18:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level lernst du, wie du eine Variable benutzt, um deine Programme noch interaktiver zu machen!
+                Und du lernst das Schlüsselwort `{sleep}` kennen, mit dem du deinen Code pausieren kannst!
+    2:
+        1:
+            header: Willkommen in Level 2
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * Etwas in einer Variable speichern
+                * Eine Geschichte oder Zeichnung mit Variablen erstellen
+            notes: |-
+                Für Schülerinnen und Schüler kann das Konzept einer Variable schwer zu verstehen sein. Wir haben festgestellt, dass es ihnen hilft, wenn sie mehrere Beispiele für Variablen sehen.
+        2:
+            header: Problem
+            text: |-
+                Im letzten Level bist du vielleicht auf dieses Problem gestoßen...
+            code: |-
+                {print} Willkommen im Restaurant!
+                {ask} Was möchtest du essen
+                {print} Du möchtest also essen... {answer}
+                {ask} Was möchtest du trinken?
+                {print} Du möchtest also trinken ... {answer}
+                {print} Danke für deine Bestellung!
+                {print} Guten Appetit mit deinem ... {answer}
+            notes: |-
+                Achtung: Dieser Code funktioniert in diesem Level nicht. Führe das Programm nicht aus, sondern besprich es nur.
+                Lass deine Schülerinnen und Schüler sich das Programm ansehen und die Ausgabe vorhersagen.
+                Hoffentlich kommen sie zu dem Schluss, dass die letzte Zeile nur 'Guten Appetit mit deinem (bestelltes Getränk)' ausgibt und dass der Computer das Essen vergessen hat.
+                Mit 'ask' kann sich der Computer nur eine Sache merken. In diesem Level lernst du, wie man mit Variablen dieses Problem löst.
+        3:
+            header: Was ist eine Variable?
+            text: |-
+                Eine Variable ist ein Platz im Speicher des Computers, an dem er die Antwort auf die Frage speichert.
+                Das klingt vielleicht schwierig, aber schau dir das Beispiel an.
+            code: |-
+                antwort {is} {ask} Wie heißt du?
+                {print} Hallo antwort
+            notes: |-
+                In der Informatik benutzen wir das Wort Variable für einen Platz im Speicher des Computers, an dem er Informationen speichert, die sich ändern.
+                Die Variable ist wie eine Kiste oder ein Behälter, in dem das liegt, was sich ändert. Die Kiste bleibt gleich, aber was drin ist, kann sich ändern oder variieren.
+                Zeige den Schülerinnen und Schülern, wie Variablen funktionieren. Weise darauf hin, dass der Name der Variable `antwort` in der letzten Zeile durch den Wert der Variable ersetzt wird.
+                Das blaue Feld, das in deinem Ausgabefenster erscheint, zeigt dir, welche Variablen du benutzt hast und welche Werte sie haben.
+        4:
+            header: Der Befehl `{is}`
+            text: |-
+                Um eine Variable zu erstellen oder zu 'setzen', benutzen wir den Befehl `{is}`. Der Name der Variable steht vor dem `{is}` und der Befehl `{ask}` dahinter. Wir können den Namen der Variable selbst wählen und auch etwas anderes als `antwort` benutzen.
+            code: |-
+                name {is} {ask} Wie heißt du?
+                {print} Hallo name
+            notes: |-
+                Bitte die Schülerinnen und Schüler, sich eigene Beispiele auszudenken.
+        5:
+            header: Variablen
+            text: |-
+                Wir können eine Variable auch setzen, ohne eine Frage zu stellen. Der Name der Variable steht vor dem `{is}` und der Wert der Variable dahinter.
+            code: |-
+                speise {is} Hamburger
+                getränk {is} Wasser
+                {print} Ich möchte gerne speise essen.
+                {print} Ich hätte gerne etwas getränk.
+            notes: |-
+                Frage die Schülerinnen und Schüler, ob ihnen noch eine andere Variable einfällt (Größe, Schuhgröße, Haarfarbe usw.), und füge eigene Beispiele zum Code hinzu.
+        6:
+            header: Mehrere Variablen
+            text: Jetzt, wo wir Variablen benutzen, können wir mehrere Variablen verwenden statt nur einer `antwort`.
+            code: |-
+                name {is} Hedy
+                alter {is} 15
+                {print} name ist alter Jahre alt
+        7:
+            header: Pause
+            text: Du kannst auch das Schlüsselwort `{sleep}` benutzen, um den Code eine Weile anzuhalten.
+            code: |-
+                {print} Meine Lieblingsfarbe ist...
+                {sleep} 2
+                {print} grün!
+            notes: |-
+                Zeige den Schülerinnen und Schülern das Schlüsselwort '{sleep}'. Frage sie, wofür die 2 wohl steht.
+                Ändere die 2 in eine andere Zahl, um zu zeigen, dass sie selbst bestimmen können, wie viele Sekunden der Code angehalten wird.
+        8:
+            header: Pause 5
+            text: |-
+                Du kannst eine Zahl hinter das Schlüsselwort `{sleep}` schreiben, wenn die Pause länger dauern soll.
+
+                Wenn du möchtest, kannst du sogar eine Variable statt einer Zahl benutzen, um festzulegen, wie lange die Pause dauert.
+            code: |-
+                pause {is} 10
+                {print} Meine Lieblingsfarbe ist...
+                {sleep} pause
+                {print} grün!
+            notes: |-
+                Zeige den Code, und wenn du möchtest, kannst du die 10 sogar durch das Schlüsselwort {ask} ersetzen.
+        9:
+            header: Zeichnen mit Variablen
+            text: |-
+                In Level 1 hast du gelernt, wie man {forward} 100 benutzt.
+                Jetzt kannst du auch eine Variable benutzen.
+            code: |-
+                entfernung {is} {ask} Wie weit soll ich gehen?
+                {forward} entfernung
+            notes: |-
+                Zeige den Schülerinnen und Schülern, dass sie jetzt auch mit der Zeichen-Schildkröte Variablen benutzen können!
+                Führe den Code mehrmals mit verschiedenen Antworten aus, um zu zeigen, wozu Variablen gut sind.
+        10:
+            header: Zeichnen mit Grad
+            text: |-
+                Vorher konntest du {turn} {left} oder {turn} {right}, jetzt können wir Grad benutzen!
+            code: |-
+                {forward} 100
+                {turn} 45
+                {forward} 100
+            notes: |-
+                Zeige den Schülerinnen und Schülern den Code. Auf der nächsten Folie zeigen wir mehrere Winkel.
+        11:
+            header: Grad
+            text: |-
+                Ein ganzer Kreis hat 360 Grad.
+                Ein halber Kreis hat 180 Grad.
+                Eine Rechtsdrehung sind 90 Grad.
+                Eine Linksdrehung sind 270 Grad.
+
+                Du kannst jede Zahl einsetzen, die du willst.
+            code: |-
+                {turn} 90
+                {forward} 100
+            notes: |-
+                Stelle sicher, dass die Schülerinnen und Schüler Grad verstehen. Vielleicht haben sie das schon in Mathe gelernt, aber es kann auch ganz neu für sie sein.
+                Wenn die Schülerinnen und Schüler noch nie von Grad gehört haben, kann es hilfreich sein, ihnen einen Winkelkreis zu zeigen. Du könntest sogar einen für sie ausdrucken.
+                Benutze den Beispielcode auf den Folien, um den Schülerinnen und Schülern mehrere Winkel zu zeigen.
+        12:
+            header: Grad und Variablen
+            text: |-
+                Auch Grad können Variablen sein!
+            code: |-
+                grad {is} {ask} Um wie viel Grad soll sich die Schildkröte drehen?
+                {turn} grad
+                {forward} 100
+            notes: |-
+                Zeige den Schülerinnen und Schülern, dass man auch die Anzahl der Grad zu einer Variable machen kann.
+        13:
+            header: Debuggen
+            text: Code zu debuggen heißt, Fehler im Code zu beseitigen. Lass uns diesen Code zusammen debuggen. Klicke auf den Marienkäfer-Knopf, um den Debugger zu starten.
+            code: |-
+                {print} Willkommen im Donut-Laden!
+                füllung {is} Welche Füllung möchtest du?
+                {print} Du hast gewählt... Füllung! Lecker!
+                belag {ask} Welchen Belag möchtest du?
+                belag is lecker!
+                {print} Ich hole deinen Donut. {sleep}
+                {print} Bitte schön! Ein Donut mit füllung und belgag!
+                {ask} Einen schönen Tag noch!
+            debug: 'True'
+            notes: |-
+                Zeige vor, wie man den Debugger und das Augen-Symbol benutzt.
+        14:
+            header: Rückblick!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        15:
+            header: Rückblick!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        16:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass ein paar Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        17:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level lernst du, wie man eine Liste erstellt und den Computer zufällig etwas aus dieser Liste auswählen lässt!
+    3:
+        1:
+            header: Willkommen in Level 3
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * Mehrere Dinge in einer Variable speichern, das nennt man eine Liste.
+                * Eine Geschichte erstellen, in der zufällige Dinge passieren.
+                * Eine Zeichnung erstellen, in der zufällige Dinge gezeichnet werden.
+        2:
+            header: Eine Liste erstellen
+            text: |-
+                Eine Liste erstellst du mit `{is}`.
+
+                Trenne die Einträge deiner Liste mit einem Komma.
+            code: tiere {is} Hunde, Katzen, Kängurus
+            notes: |-
+                Bitte die Schülerinnen und Schüler, ein eigenes Beispiel für eine Liste aufzuschreiben.
+        3:
+            header: Zufällig
+            text: |-
+                Du kannst die Liste mit dem Schlüsselwort `{at}` `{random}` benutzen.
+                Der Computer wählt dann zufällig einen Eintrag aus der Liste aus.
+                Jedes Mal, wenn du diesen Code ausführst, ist die Ausgabe anders.
+            code: |-
+                tiere {is} Hunde, Katzen, Kängurus
+                {print} tiere {at} {random}
+            notes: |-
+                Führe den Code ein paar Mal aus und zeige den Schülerinnen und Schülern, dass die Ausgabe jedes Mal anders ist.
+        4:
+            header: Zufällig in einem Satz
+            text: Du kannst das Schlüsselwort `{at}` `{random}` auch in einem Satz benutzen.
+            code: |-
+                tiere {is} Hunde, Katzen, Kängurus
+                {print} Meine Lieblingstiere sind tiere {at} {random}
+            notes: |-
+                Zeige den Schülerinnen und Schülern noch einmal, dass sich die Ausgabe ändert, wenn der Code ein paar Mal ausgeführt wird.
+                Du kannst auch die Reihenfolge der Wörter ändern, um zu zeigen, dass `{print} tiere {at} {random} sind meine Lieblingstiere` auch erlaubt ist.
+                Bitte jetzt deine Schülerinnen und Schüler, unter ihre selbst erstellte Liste eine Zeile mit print und at random zu schreiben und ihren Code mit einer anderen Person zu tauschen.
+                Lass die andere Person eine mögliche Ausgabe des Programms vorhersagen.
+                Besprecht kurz einige Antworten in der Klasse.
+        5:
+            header: Lass uns anfangen!
+            text: |-
+                Lass uns mit den Abenteuern anfangen!
+            notes: |-
+                Lasst uns an den ersten Abenteuern arbeiten!
+        6:
+            header: Hinzufügen
+            text: |-
+                Mit dem Schlüsselwort `{add}` `{to_list}` kannst du Einträge zu einer Liste hinzufügen.
+            code: |-
+                tiere {is} Hund, Katze, Känguru
+                {add} Schaf {to_list} tiere
+                {print} Ich wähle tiere {at} {random}
+            notes: |-
+                Die Schülerinnen und Schüler merken hoffentlich, dass es nicht besonders sinnvoll ist, add to so zu benutzen, weil man das Schaf auch gleich in die Liste hätte schreiben können.
+                Die nächste Folie zeigt, wie man add to zusammen mit ask und einer Variable benutzt, um das Programm interaktiv zu machen.
+        7:
+            header: Hinzufügen
+            text: |-
+                Du kannst selbst bestimmen, was zur Liste hinzugefügt wird, oder du benutzt das Schlüsselwort `{add}` `{to_list}` zusammen mit dem Schlüsselwort `{ask}`.
+                So kannst du den Spieler oder die Spielerin entscheiden lassen, was zur Liste hinzugefügt wird, und das Programm wird interaktiv.
+            code: |-
+                tiere {is} Hund, Katze, Känguru
+                lieblingstier {is} {ask} Was ist dein Lieblingstier?
+                {add} lieblingstier {to_list} tiere
+                {print} Ich wähle tiere {at} {random}
+            notes: |-
+                Führe das Programm mehrmals aus, um zu zeigen, dass das gewählte Tier jetzt zur Liste hinzugefügt wurde.
+                Das blaue Feld, das in deinem Ausgabefenster erscheint, zeigt dir, welche Variablen du benutzt hast und welche Werte sie haben.
+        8:
+            header: Entfernen
+            text: |-
+                Das Gegenteil des Schlüsselworts `{add}` `{to_list}` ist das Schlüsselwort  `{remove}` `{from}`.
+                Dieses Schlüsselwort entfernt einen Eintrag aus einer Liste.
+            code: |-
+                tiere {is} Hund, Katze, Känguru
+                unbeliebt {is} {ask} Welches Tier magst du nicht?
+                {remove} unbeliebt {from} tiere
+                {print} Ich wähle tiere {at} {random}
+            notes: |-
+                Wenn die Schülerinnen und Schüler add to verstanden haben, werden sie remove from wahrscheinlich ziemlich schnell lernen.
+                Macht Übung 4 und 5.
+        9:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen!
+            code: |-
+                musikrichtungen {is} Rock, Pop, Metal, Indie, Jazz
+                gewählte_richtung {is} musik {at} {random}
+                {print} Lass uns gewählte richtung hören
+                schön {ask} Magst du diese Musikrichtung?
+                {remove} gewählte_richtung {from} gewählte_richtung
+                zweite_wahl {is} musikrichtungen
+                {print} oder magst du lieber... zweite_wahl {at} {random}
+                {remove} zweite_wahl {to} musikrichtungen
+                {print} Ich mag musikrichtung {random} am liebsten!
+            debug: 'True'
+            notes: |-
+                Zeige vor, wie man den Debugger und das Augen-Symbol benutzt.
+        10:
+            header: An die Arbeit!
+            text: Viel Spaß mit den Abenteuern in Level 3!
+        11:
+            header: Rückblick!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        12:
+            header: Rückblick!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        13:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass ein paar Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        14:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level lernst du, wie man Anführungszeichen benutzt! Ein Schritt näher an echtem Python-Code!
+    4:
+        1:
+            header: Willkommen in Level 4
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * verstehen, warum man beim Programmieren Anführungszeichen braucht.
+                * Anführungszeichen an die richtigen Stellen setzen.
+                * Fehlermeldungen über falsch benutzte Anführungszeichen verstehen.
+            code: |-
+                {print} 'Benutze Anführungszeichen!'
+        2:
+            header: Problem
+            text: 'In den vorherigen Levels bist du vielleicht auf dieses Problem gestoßen:'
+            code: |-
+                Name {is} Sophie
+                {print} Mein Name ist Name
+            debug: 'True'
+            notes: |-
+                Dieser Code funktioniert in diesem Level nicht!
+                Lass die Schülerinnen und Schüler die Ausgabe vorhersagen. Das Problem ist: Wenn du die Variable Name benutzt, kannst du das Wort Name nicht mehr in deinem Text verwenden.
+                Die Ausgabe dieses Codes ist 'Mein Sophie ist Sophie'.
+        3:
+            header: Lösung mit Anführungszeichen
+            text: |-
+                In diesem Level lösen wir dieses Problem mit Anführungszeichen.
+
+                Dadurch sieht unser Code auch mehr nach 'echtem' Python-Code aus.
+            code: |-
+                Name {is} Sophie
+                {print} 'Mein Name ist ' Name
+            notes: |-
+                Der Computer kennt jetzt den Unterschied zwischen dem Text 'Name' und der Variable Name.
+                Zeige den Schülerinnen und Schülern, dass der Computer jetzt 'Mein Name ist Sophie' ausgibt.
+                Vielleicht sagt jemand, dass man das Problem auch einfach hätte lösen können, indem man der Variable einen anderen Namen gibt. Das stimmt, aber beim Programmieren ist es eine wichtige Fähigkeit, dem Computer verschiedene Arten von Daten zu zeigen und selbst den Unterschied zwischen normalem Text und Variablen zu kennen.
+                Benutze Anführungszeichen wie ' oder doppelte Anführungszeichen wie ", Backticks wie ` funktionieren nicht!
+        4:
+            header: Anführungszeichen mit print
+            text: Jedes Mal, wenn du das Schlüsselwort `{print}` benutzt, musst du den Text, der auf dem Bildschirm erscheinen soll, in Anführungszeichen setzen.
+            code: |-
+                {print} 'Benutze Anführungszeichen!'
+        5:
+            header: Anführungszeichen mit ask
+            text: Das gilt auch für das Schlüsselwort `{ask}`.
+            code: name {is} {ask} 'Wie heißt du?'
+        6:
+            header: Anführungszeichen und Variablen
+            text: |-
+                Du möchtest nicht, dass die Namen von Variablen auf dem Bildschirm ausgegeben werden.
+                Deshalb müssen Variablen außerhalb der Anführungszeichen stehen, so wie hier:
+            code: |-
+                name {is} Harry
+                {print} 'Hallo ' name
+        7:
+            header: Anführungszeichen und Variablen
+            text: |-
+                Wenn Variablennamen mitten in einem Satz stehen, musst du die Variablen außerhalb der Anführungszeichen lassen.
+                Der Rest des Satzes braucht aber Anführungszeichen. Das sieht so aus:
+            code: |-
+                name {is} Harry
+                {print} 'Hallo ' name ', wie geht es dir?'
+        8:
+            header: Anführungszeichen und Apostrophe
+            text: |-
+                Pass auf! Jetzt, wo du Anführungszeichen benutzt, kannst du keine Apostrophe mehr in Wörtern wie "geht's" verwenden.
+
+                Versuche mal, ein Wort wie "geht's" oder "gibt's" im Fenster unten auszugeben, und schau, was passiert....
+            code: |-
+                {print} 'So klappt's nicht'
+            debug: 'True'
+        9:
+            header: Repariere es!
+            text: |-
+                Wenn du in deinem Text einen Apostroph brauchst, benutze doppelte Anführungszeichen, um das Problem zu lösen.
+            code: |-
+                {print} "Ich benutze doppelte Anführungszeichen"
+                {print} "So geht's ganz einfach!"
+            notes: |-
+                Es ist wichtig, mit derselben Art von Anführungszeichen anzufangen und aufzuhören. Du kannst zum Beispiel eine Zeile nicht mit ' beginnen und mit " beenden.
+        10:
+            header: Löschen
+            text: |-
+                In diesem Level lernst du auch das Schlüsselwort {clear} kennen.
+                Mit diesem Schlüsselwort kannst du den ganzen Text aus deinem Ausgabefenster löschen.
+
+                Pass auf, dass du immer auch ein sleep-Schlüsselwort benutzt. Sonst löscht der Computer den ganzen Text, bevor du ihn lesen kannst!
+            code: |-
+                {print} '3'
+                {clear}
+                {print} '2'
+                {clear}
+                {print} '1'
+                {clear}
+                {print} 'ÜBERRASCHUNG!'
+            notes: |-
+                Führe den Code aus und zeige den Schülerinnen und Schülern das Programm. Du wirst merken, dass man die 3, 2, 1 nicht lesen kann. Füge vor den clear-Schlüsselwörtern sleep-Schlüsselwörter ein, um das Programm zu reparieren.
+        11:
+            header: Zeichnen mit `{color}`
+            text: |-
+                Zum Schluss kannst du `{color}` benutzen, um deine Zeichnungen noch schöner zu machen!
+            code: |-
+                {color} blau
+                {forward} 30
+                {color} rot
+                {forward} 30
+                {color} pink
+                {forward} 30
+                {color} gelb
+                {forward} 30
+        12:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen!
+            code: |-
+                {clear}
+                {print} Was für ein schöner Tag, um an den Strand zu gehen!
+                {ask} 'Möchtest du eine Sandburg bauen oder im Meer schwimmen?'
+                {print} 'Du möchtest gerne aktivität '
+                {print} 'Das würd' ich auch gern machen'
+                {print} 'Schau dir diese schönen Muscheln an!'
+                farben {is} 'orange, silbern, weiß, braun'
+                {print} 'Ich mag die farben {at} {random} am liebsten!'
+                wahl {is} {ask} Welche magst du?
+            debug: 'True'
+            notes: |-
+                Zeige vor, wie man den Debugger und das Augen-Symbol benutzt.
+        13:
+            header: Auf die Plätze, fertig, los!
+            text: Viel Spaß mit den Abenteuern in Level 4!
+        14:
+            header: Rückblick!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        15:
+            header: Rückblick!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        16:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass ein paar Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        17:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level lernst du, wie der Computer auf verschiedene Eingaben unterschiedlich reagieren kann!
+    5:
+        1:
+            header: Willkommen in Level 5
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * den Computer auf verschiedene Eingaben reagieren lassen.
+                * die Schlüsselwörter {if} und {else} benutzen
+        2:
+            header: if
+            text: |-
+                Mit dem Schlüsselwort `{if}` kannst du zwischen zwei Möglichkeiten wählen.
+            code: |-
+                name {is} {ask} 'Wie heißt du?'
+                {if} name {is} Hedy {print} 'schön'
+            notes: |-
+                Zeige, dass der Computer in diesem Beispiel 'schön' ausgibt, wenn die Antwort Hedy ist.
+                Wenn die Antwort nicht Hedy ist, macht der Computer nichts.
+        3:
+            header: Vergiss print nicht
+            text: |-
+                Wenn du das Schlüsselwort `{if}` benutzt, vergiss nicht das Schlüsselwort `{print}`.
+                Dieser Code funktioniert nicht!
+            code: |-
+                {if} name {is} Hedy 'schön'
+            debug: 'True'
+            notes: |-
+                Führe den Code aus und behebe den Fehler wie auf der nächsten Folie.
+        4:
+            header: Bedingungen
+            text: |-
+                Der Code, der nach einer if-Bedingung kommt, heißt bedingte Anweisung.
+            code: |-
+                {if} name {is} Hedy {print} 'schön'
+            notes: |-
+                Frage die Schülerinnen und Schüler, was sie für die bedingte Anweisung halten. Hier ist sie: '{print} 'schön'.'
+        5:
+            header: else
+            text: |-
+                Wenn du das Schlüsselwort `{if}` benutzt, kannst du auch das Schlüsselwort `{else}` hinzufügen.
+            code: '{if} name {is} Hedy {print} ''schön'' {else} {print} ''buh!'''
+            notes: |-
+                Zeige den Schülerinnen und Schülern, dass dieser Code bei verschiedenen Antworten eine unterschiedliche Ausgabe liefert:
+                Wenn die Antwort Hedy ist, gibt der Computer 'schön' aus.
+                Aber wenn die Antwort etwas anderes ist, gibt der Computer 'buh' aus.
+        6:
+            header: Lange Zeilen
+            text: |-
+                Vielleicht hast du schon gemerkt, dass deine Zeilen sehr lang werden können, wenn du sowohl ein `{if}` als auch ein `{else}` benutzt.
+                Du kannst die Schlüsselwörter trennen und auf 2 Zeilen schreiben, so wie hier:
+            code: |-
+                {if} name {is} Hedy {print} 'schön'
+                {else} {print} 'buh!'
+            notes: |-
+                Wenn es deinen Schülerinnen und Schülern nichts ausmacht, zwei Zeilen zu benutzen, empfehlen wir, gleich mit zwei Zeilen anzufangen.
+                Das macht das Programm übersichtlicher und ist in späteren Levels praktisch.
+        7:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen!
+            code: |-
+                {print} Willkommen bei der HedyAir-Sicherheitskontrolle!
+                bordkarte {is} {ask} 'Hast du deine Bordkarte?'
+                {if} bortkarte ja {print} Super!
+                {else} Bitte halte deine Bordkarte bereit.
+                reisepass {is} 'Darf ich bitte deinen Reisepass sehen?'
+                {if} reisepass {is} ja 'danke schön'
+                {else} 'Ohne Reisepass kannst du nicht fliegen'
+                anmelden {is} {ask} Hast du etwas zu verzollen?
+                {if} anmelden {is} ja
+                zu_verzollen {is} {ask} 'Was möchtest du verzollen'
+                {else} Alles klar
+                {print} Danke schön. Bitte geh zu Gate A22.'
+            debug: 'True'
+        8:
+            header: Los geht's!
+            text: Viel Spaß mit den Abenteuern in Level 5!
+        9:
+            header: Rückblick!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        10:
+            header: Rückblick!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        11:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass ein paar Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        12:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level lernst du, was du tun kannst, wenn du 3 oder mehr Möglichkeiten statt nur 2 (if und else) haben möchtest.
+    6:
+        1:
+            header: Willkommen in Level 6
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * mit `{elif}` eine dritte Möglichkeit zu den Bedingungen hinzufügen
+                * mit `{in}` prüfen, ob etwas in einer Liste steht oder nicht
+        2:
+            header: Wiederholung von if und else
+            text: |-
+                Fällt dir ein Code mit `{if}` und `{else}` ein?
+            code: |-
+                pizza {is} {ask} 'Was ist deine Lieblingspizza?'
+                {if} pizza {is} Salami
+                {print} 'Yeah! Salami ist die beste!'
+                {else}
+                {print} 'Salami ist besser!'
+            notes: |-
+                Lass die Schülerinnen und Schüler gemeinsam einen Code ausdenken, der ein if und ein else enthält.
+                Wenn sie fertig sind, zeige ihnen den Beispielcode und lass sie vorhersagen, was herauskommt.
+                Erinnere sie auch daran, dass der Teil nach der {if}-Anweisung bedingte Anweisung heißt.
+        3:
+            header: Mehrere Zeilen benutzen
+            text: |-
+                Bedingte Anweisungen sind der Teil nach dem {if} oder {else}. Ab jetzt sollen die bedingten Anweisungen in der nächsten Zeile stehen.
+            code: |-
+                ordentlich {is} {ask} 'Möchtest du, dass dein Code schön ordentlich aussieht?'
+                {if} ordentlich {is} 'ja'
+                {print} 'Super! Du solltest die bedingte Anweisung immer in die zweite Zeile schreiben!'
+                {else}
+                {print} 'Schade! Du solltest die bedingte Anweisung trotzdem in die nächste Zeile schreiben!'
+            notes: |
+                Wenn deine Schülerinnen und Schüler nicht verstehen, warum sie ihre bedingten Anweisungen in die nächste Zeile schreiben sollen, kannst du ihnen sagen, dass sie im nächsten Level lernen, mehrere Code-Zeilen nach einem {if} oder einem {else} zu schreiben.
+        4:
+            header: '`{elif}`'
+            text: |-
+                `{elif}` ist eine Kombination aus den Schlüsselwörtern `{else}` und `{if}`, und du brauchst es, wenn du 3 (oder mehr!) Möglichkeiten haben möchtest.
+            code: |-
+                pizza {is} {ask} 'Was ist deine Lieblingspizza?'
+                {if} pizza {is} Salami
+                {print} 'Yeah! Salami ist die beste!'
+                {elif} pizza {is} Hawaii
+                {print} 'Spinnst du?! Hawaii ist die schlimmste!'
+                {else}
+                {print} 'Salami ist besser!'
+            notes: |-
+                Zeige deinen Schülerinnen und Schülern diesen Code und lass sie die 3 möglichen Ergebnisse vorhersagen. Lass sie dann eigene Ideen für einen Code mit 3 oder mehr Möglichkeiten ausdenken.
+        5:
+            header: "`{in}`"
+            text: |-
+                Wenn du mit den Schlüsselwörtern `{if}`, `{else}` und {elif} geübt hast, kannst du auch das Schlüsselwort `{in}` ausprobieren.
+            code: |-
+                schöne_farben {is} grün, gelb
+                lieblingsfarbe {is} {ask} 'Was ist deine Lieblingsfarbe?'
+                {if} lieblingsfarbe {in} schöne_farben {print} 'schön!'
+                {else} {print} 'naja'
+            notes: |-
+                Mit `{in}` kannst du den Computer prüfen lassen, ob etwas in einer Liste steht. Zeige das Beispiel.
+                Beachte, dass Hedy zwischen Groß- und Kleinschreibung unterscheidet. Wenn du also "Grün" statt "grün" antwortest, gibt Hedy "naja" aus.
+        6:
+            header: Halte deinen Code ordentlich
+            text: |-
+                Jetzt, wo du immer mehr Befehle kennenlernst, werden deine Programme länger.
+                Manchmal wird dein Code unordentlich und schwer zu lesen. Damit dein Code schön lesbar bleibt, kannst du Kommentare hinzufügen, indem du ein Rautezeichen (Hashtag) an den Anfang der Zeile setzt, so wie hier:
+            code: |-
+                # Der Figur einen Namen geben
+                name {is} {ask} 'Wie soll deine Figur heißen?'
+                {print} 'Sie heißt ' name
+
+                # Würfeln
+                zahlen = 1, 2, 3
+                wurf = zahlen {at} {random}
+
+                # Das Haustier zuteilen
+                {if} wurf {is} 1
+                    {print} name ' bekommt einen Hund'
+                {elif} wurf {is} 2
+                    {print} name ' bekommt eine Katze'
+                {else}
+                    {print} name 'bekommt einen Papagei'
+        7:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen!
+            code: |-
+                {print} 'Willkommen in der Eisdiele.'
+                sorte {is} {ask} 'Welche Sorte möchtest du?'
+                {if} sorte Erdbeere
+                {print} 'Gute Wahl!'
+                sorte {is} Vanille
+                {print} 'Bist du sicher, dass du nicht lieber Erdbeere willst? Gibt's auch!''
+                {else}
+                {print} Tut mir leid, wir haben nur Vanille und Erdbeere.
+                kugeln {is} 'Wie viele Kugeln möchtest du?'
+                {if} kugeln {is} 1
+                {print} das macht dann 1,50, bitte.
+                {elif} {is} 2
+                {print} 'das macht dann 2,50, bitte.'
+                {else} 'tut mir leid, das ist zu viel.'
+            debug: 'True'
+        8:
+            header: Rückblick!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        9:
+            header: Rückblick!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        10:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass ein paar Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        11:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level lernst du, wie man in Hedy rechnet
+    7:
+        1:
+            header: Willkommen in Level 7
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * in Hedy rechnen
+                * in Hedy Dezimalzahlen verwenden
+                * in Hedy mit Variablen rechnen
+            notes: |-
+                Lass deine Schülerinnen und Schüler überlegen, wann sie in einem Code rechnen müssten (zum Beispiel, um einen Preis, eine Anzahl von Personen oder Punkte in einem Spiel zu berechnen).
+                Du kannst sie auch vorhersagen lassen, wie das aussehen könnte. Auf + und - kommen sie wahrscheinlich selbst.
+        2:
+            header: Addition
+            text: Wenn du etwas addieren möchtest, benutze einfach das Pluszeichen.
+            code: '{print} ''5 plus 5 ist '' 5 + 5'
+            notes: |-
+                Zeige deinen Schülerinnen und Schülern kurz den Beispielcode.
+        3:
+            header: Subtraktion
+            text: Wenn du etwas abziehen möchtest, kannst du das Minuszeichen benutzen.
+            code: '{print} ''5 minus 5 ist '' 5 - 5'
+            notes: |-
+                Zeige deinen Schülerinnen und Schülern kurz den Beispielcode.
+        4:
+            header: Multiplikation
+            text: Wenn du multiplizieren möchtest, kannst du das Sternchen benutzen.
+            code: '{print} ''5 mal 5 ist '' 5 * 5'
+            notes: |-
+                Zeige deinen Schülerinnen und Schülern kurz den Beispielcode.
+        5:
+            header: Division
+            text: Zum Teilen kannst du den Schrägstrich benutzen.
+            code: '{print} ''5 geteilt durch 5 ist '' 5 / 5'
+            notes: |-
+                Zeige deinen Schülerinnen und Schülern kurz den Beispielcode.
+        6:
+            header: Zusammenfassung
+            text: Zusammengefasst kannst du mit +, -, * und / rechnen.
+            code: |-
+                {print} '5 plus 5 ist ' 5 + 5
+                {print} '5 minus 5 ist ' 5 - 5
+                {print} '5 mal 5 ist ' 5 * 5
+                {print} '5 geteilt durch 5 ist ' 5 / 5
+            notes: |-
+                Beachte, dass die Rechnung keine Anführungszeichen braucht.
+                Lass deine Schülerinnen und Schüler vorhersagen, wie die Ausgabe aussehen würde, wenn du die Rechnung doch in die Anführungszeichen schreiben würdest.
+        7:
+            header: Das Zeichen =
+            text: |-
+                Ab jetzt kannst du statt des Befehls `{is}` auch das Zeichen = benutzen.
+                Das gilt für Zahlen und für Wörter, und auch nach den Befehlen `{if}` oder `{else}`.
+            code: |-
+                name = Hedy
+                antwort = 20 + 4
+            notes: |-
+                Zeige deinen Schülerinnen und Schülern kurz den Beispielcode.
+        8:
+            header: Rechnen mit Variablen
+            text: 'Du kannst mit Zahlen rechnen, aber du kannst auch Variablen zum Rechnen benutzen, so wie hier:'
+            code: |-
+                zahl_1 = {ask} 'Gib die erste Zahl ein:'
+                zahl_2 = {ask} 'Gib die zweite Zahl ein:'
+                richtige_antwort = zahl_1 * zahl_2
+                {print} zahl_1 ' mal ' zahl_2 ' ist ' richtige_antwort
+            notes: |-
+                Zeige den Schülerinnen und Schülern den Beispielcode und lass sie darauf achten, wo die Anführungszeichen stehen.
+                Wenn sie auf den vorherigen Folien schon Beispiele gesammelt haben, wofür man in Hedy rechnen kann, frage sie, wie dieser Code wohl aussehen würde.
+                Wenn zum Beispiel jemand 'Punkte in einem Spiel berechnen' geantwortet hat, könnte daraus jetzt dieser Code entstehen:
+                ```
+                {if} antwort = richtige_antwort
+                    punkte = punkte + 1
+                {else}
+                    punkte = punkte - 1
+                ```
+                Wenn du denkst, dass diese Übung allein oder zu zweit zu schwer ist, kannst du sie auch gemeinsam mit der ganzen Klasse machen.
+        9:
+            header: Dezimalzahlen
+            text: |-
+                Bisher konnte Hedy keine Dezimalzahlen wie 1.5, aber jetzt geht das. Beachte, dass Computer für Dezimalzahlen einen Punkt statt eines Kommas benutzen.
+            code: |-
+                {print} 'Zweieinhalb plus zweieinhalb ist...'
+                {print} 2.5 + 2.5
+        10:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen!
+            code: |-
+                {print} 'Das ist der Ticketautomat vom Wasserpark'
+                {print} 'Preisliste: Kinder unter 12 Jahren 3 Euro, Erwachsene 5 Euro'
+                {print} 'Montags gibt es 25% Rabatt'
+                anzahl_kinder = 'Wie viele Kinderkarten möchtest du?'
+                anzahl_erwachsene = 'Wie viele Erwachsenenkarten möchtest du?'
+                wochentag = {ask} 'Welcher Tag ist heute?'
+                {clear}
+                kinder_preis = anzahl kinder * 3
+                erwachsenen_preis = anzahl_erwachsene + 5
+                gesamtpreis = erwachsenen_preis * kinder_preis
+                {if} tag {is} montag
+                gesamtpreis = gesamtpreis * 0.25
+                {print} 'Das macht dann gesamtpreis bitte'
+            debug: 'True'
+            notes: |-
+                Debugge diesen Code gemeinsam mit deinen Schülerinnen und Schülern.
+        11:
+            header: Ab an die Arbeit!
+            text: Viel Spaß mit den Abenteuern in Level 7!
+            notes: |-
+                Die Schülerinnen und Schüler können jetzt alle Abenteuer in diesem Level machen.
+        12:
+            header: Lass uns zurückblicken!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        13:
+            header: Lass uns zurückblicken!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Lass die Schülerinnen und Schüler aufzählen, was sie heute gelernt haben.
+        14:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        15:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level lernst du, wie du eine Codezeile mehrmals wiederholen kannst!
+    8:
+        1:
+            header: Willkommen in Level 8
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * eine einzelne Codezeile mehrmals ausführen
+        2:
+            header: 3 Mal wiederholen
+            text: |-
+                Sag die Ausgabe dieses Codes voraus:
+            code: |-
+                {print} 'Der Prinz rief immer wieder um Hilfe'
+                {repeat} 5 {times} {print} 'Hilfe!'
+                {print} 'Warum hilft mir denn niemand?'
+            notes: |-
+                Lass deine Schülerinnen und Schüler vorhersagen, wie die Ausgabe aussehen wird.
+                Erkläre, dass du den Code `{repeat}` 3 `{times}` benutzen kannst, wenn du eine Codezeile wiederholen möchtest. Wenn die Zeile öfter wiederholt werden soll, änderst du einfach die Zahl.
+                Zum Beispiel: Wenn du eine Geschichte programmierst, in der deine Figur 5 Mal um Hilfe ruft, könnte das so aussehen wie im Beispiel.
+        3:
+            header: Vergiss den Befehl print nicht
+            text: Wenn du den Befehl repeat benutzt, vergiss den Befehl `{print}` nicht.
+            code: '{repeat} 5 {times} ''Hilfe!'''
+            debug: 'True'
+            notes: |-
+                Debugge diesen Code mit deinen Schülerinnen und Schülern.
+        4:
+            header: Einen ask-Befehl wiederholen
+            text: Du kannst auch einen `{ask}`-, `{if}`- oder `{else}`-Befehl mehrmals wiederholen.
+            code: |-
+                {repeat} 2 {times} antwort = {ask} 'Wusstest du, dass du eine Frage mehrmals stellen kannst?'
+                {if} antwort {is} ja
+                {repeat} 2 {times} {print} 'Das wusstest du schon!'
+                {else}
+                {repeat} 3 {times} {print} 'Du hast etwas Neues gelernt!'
+            notes: |
+                Lass die Schülerinnen und Schüler wieder die Ausgabe vorhersagen.
+        5:
+            header: 'Benutze # für ordentlichen Code'
+            text: |-
+                Denk daran, deinen Code ordentlich und lesbar zu halten, indem du Zeilen mit # beginnst, die erklären, was dieser Teil des Codes macht!
+            code: |-
+                # den Ratschlag ausgeben
+                {print} 'Halte deinen Code so ordentlich wie hier!'
+        6:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen!
+            code: |-
+                {print} Du bist auf einer einsamen Insel gestrandet.
+                {repeat} 3 'Hilfe!'
+                gerettet = {ask} Ist schon jemand zur Rettung gekommen?
+                {if} gerettet ja {is}
+                {print} Glück gehabt!
+                {else} {repeat} 3 {times} 'HILFE!'
+                gerettet = 'Und jetzt?'
+                {if} ja
+                {print} 'Hurra!
+                {else} 'So ein Pech... Na ja... Zeit, 'ne Hütte zu bauen und etwas zu essen zu finden.'
+            debug: 'True'
+            notes: |-
+                Debugge diesen Code mit deinen Schülerinnen und Schülern.
+        7:
+            header: Auf die Plätze, fertig, los!
+            text: Viel Spaß mit den Abenteuern in Level 8!
+            notes: |-
+                Deine Schülerinnen und Schüler können jetzt alle Abenteuer dieses Levels machen.
+        8:
+            header: Lass uns zurückblicken!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Lass die Schülerinnen und Schüler aufzählen, was sie heute gelernt haben.
+        9:
+            header: Lass uns zurückblicken!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        10:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        11:
+            header: Herzlichen Glückwunsch!
+            text: |-
+                Du hast das Ende von Hedy Basic erreicht!
+                Jetzt verstehst du die Grundlagen des Programmierens und hast deine ersten Programme geschrieben!
+
+                Wenn du weiterlernen möchtest, kannst du mit Level 9 bei Hedy Advanced weitermachen!
+        12:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Jetzt, wo du gelernt hast, eine Codezeile zu wiederholen, ist es Zeit, mehrere Zeilen auf einmal zu wiederholen!
+    9:
+        1:
+            header: Willkommen in Level 9
+            text: |-
+                Willkommen bei Hedy Advanced!
+
+                In den vorherigen Levels hast du die Grundlagen des Programmierens gelernt! Jetzt ist es Zeit, kompliziertere Programme zu schreiben und ein paar schwierigere Befehle zu lernen.
+
+                Am Ende dieser Lektion kannst du:
+                * mehrere Codezeilen wiederholen
+                * die Einrückung bei {repeat}, {if} und {else} richtig benutzen
+        2:
+            header: '{repeat}-Befehle in Level 8'
+            text: |-
+                So sah der Befehl repeat bisher aus.
+            code: '{repeat} 5 {times} {print} ''Hilfe!'''
+            debug: 'True'
+            notes: |-
+                Erinnere die Schülerinnen und Schüler daran, dass sie im vorherigen Level gelernt haben, wie man den Befehl repeat benutzt.
+                Damit konnte man nur eine Codezeile wiederholen. In diesem Level lernst du, wie man mehrere Codezeilen wiederholt.
+        3:
+            header: '{repeat}-Befehle jetzt'
+            text: |-
+                Was denkst du, wie die Ausgabe aussehen wird?
+            code: |-
+                {repeat} 5 {times}
+                    {print} 'Hallo zusammen'
+                    {print} 'Das wird 5 Mal ausgegeben'
+            notes: |-
+                Lass deine Schülerinnen und Schüler zuerst wieder die Ausgabe vorhersagen. Erkläre dann:
+                In diesem Level kannst du mehrere Codezeilen wiederholen. Dafür musst du dem Computer sagen, welche Zeilen zusammengehören und wiederholt werden sollen.
+                Das machst du mit Einrückung. Setze 4 Leerzeichen (oder einen Tab) an den Anfang jeder Zeile, die du wiederholen möchtest.
+        4:
+            header: '{repeat}-Befehle jetzt'
+            text: |-
+                Und wie würde diese Ausgabe aussehen?
+            code: |-
+                {repeat} 3 {times}
+                    {print} 'Hallo!'
+                {print} 'Wir sind fertig mit Wiederholen!'
+            notes: |-
+                Frage die Schülerinnen und Schüler, welche Zeilen ihrer Meinung nach wiederholt werden, und führe den Code aus.
+                Erkläre: Wenn du möchtest, kannst du nach dem Befehl `{repeat}` ohne Einrückung weiterschreiben.
+                Die Zeilen, die nicht mit einer Einrückung beginnen, werden nicht wiederholt.
+        5:
+            header: if und else bisher
+            text: |-
+                Wie werden die Befehle {if} und {else} mit Einrückung aussehen?
+            code: |-
+                {if} name {is} Hedy
+                {print} 'schön'
+                {else}
+                {print} 'buh!'
+            debug: 'True'
+            notes: |-
+                So haben {if} und {else} bisher immer ausgesehen. Wie werden sie jetzt aussehen, wo wir Einrückung benutzen können?
+        6:
+            header: if und else jetzt
+            text: |-
+                So sehen die Befehle `{if}` und `{else}` jetzt aus.
+            code: |-
+                name = {ask} 'Wie heißt du?'
+                {if} name {is} Hedy
+                    {print} 'Willkommen Hedy'
+                {else}
+                    {print} 'Willkommen, Programmierer!'
+            notes: |-
+                Zeige den Schülerinnen und Schülern, dass Einrückung nicht nur zusätzliche Arbeit mit einem Tab bedeutet, sondern sehr nützlich ist.
+                Führe vor, dass man jetzt nach einem {if} oder {else} mehrere Zeilen statt nur einer schreiben kann, indem du ein paar Codezeilen zum Beispiel hinzufügst.
+        7:
+            header: Die Einrückung beenden
+            text: Sag die Ausgabe voraus
+            code: |-
+                name = {ask} 'Wie heißt du?'
+                {if} name {is} Hedy
+                    {print} 'Willkommen Hedy'
+                {else}
+                    {print} 'Willkommen, Programmierer!' 
+                {print} '3..2..1.. Los geht es mit dem Programmieren!'
+            notes: |-
+                Lass deine Schülerinnen und Schüler die Ausgabe des Codes vorhersagen und sag ihnen, dass sie genau auf die Einrückung achten sollen.
+                Genau wie beim Befehl `{repeat}` kannst du mit der Einrückung aufhören, und dann werden die Zeilen immer angezeigt.
+                Nicht nur, wenn die Bedingung wahr ist. Die Zeilen ohne Einrückung hängen also nicht von der {if}- oder {else}-Anweisung ab.
+        8:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen!
+            code: |-
+                {print} 'HedyWheels Busticket-Automat'
+                zone_1 = Rathaus, Bibliothek, Campus, Marktplatz
+                zone_2 = Schwimmbad, Skatepark, Einkaufszentrum, Flughafen
+                ziel = 'Wohin möchtest du fahren?'
+                {if} ziel {in} zone 1
+                {print} ziel 'liegt in Zone 1'
+                preis = 3 Euro
+                    {if} ziel {is} zone_2
+                {print} ziel 'liegt in Zone 2'
+                preis = 6
+                ticket_arten = {ask} 'Drücke 1 für eine Einzelfahrkarte.
+                Drücke 2 für eine Hin- und Rückfahrkarte:'
+                {if} ticket_art = 1
+                {print} 'Du hast eine Einzelfahrkarte gewählt'
+                {else}
+                        {print} Du hast eine Hin- und Rückfahrkarte gewählt'
+                preis * 2
+                {print} 'Das macht dann ' preis ' Euro bitte'
+            debug: 'True'
+            notes: |-
+                Debugge diesen Code mit deinen Schülerinnen und Schülern.
+        9:
+            header: Schauen wir uns die Abenteuer an!
+            text: Viel Spaß mit den Abenteuern in Level 9!
+            notes: |-
+                Deine Schülerinnen und Schüler können jetzt an allen Abenteuern in Level 9 arbeiten.
+        10:
+            header: Lass uns zurückblicken!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Lass die Schülerinnen und Schüler aufzählen, was sie heute gelernt haben.
+        11:
+            header: Lass uns zurückblicken!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        12:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        13:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level schauen wir uns an, was passiert, wenn wir ein {if} in ein anderes {if} schreiben...
+            code: |-
+                {if} level = 9
+                    {if} schüler = neugierig
+                        {print} 'Bis zum nächsten Level!'
+            debug: 'True'
+    10:
+        1:
+            header: Willkommen in Level 10
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * die Befehle {if} und {repeat} verschachteln
+                * die Einrückung bei {repeat}, {if} und {else} richtig benutzen
+                * die Befehle {and} und {or} benutzen
+            notes: Wenn man einen {if}-Befehl in einen anderen {if}-Befehl schreibt, nennt man das Verschachteln.
+        2:
+            header: Verschachteln mit `{repeat}`
+            text: In diesem Level darfst du `{repeat}` und `{if}` kombinieren. Das nennt man Verschachteln.
+            code: |-
+                {repeat} 3 {times}
+                    essen = {ask} 'Was möchtest du essen?'
+                    {if} essen {is} pizza
+                        {print} 'lecker!'
+                    {else}
+                        {print} 'Pizza ist besser'
+            notes: Führe das Programm aus. Gib einmal 'pizza' als Antwort, aber gib auch andere Antworten.
+        3:
+            header: Einrückung ist wichtig!
+            text: Die Einrückung ist sehr wichtig, damit der Computer weiß, welche Zeilen wiederholt werden sollen und welche nur einmal ausgeführt werden sollen.
+            code: |-
+                {repeat} 3 {times}
+                    {print} 'Diese Zeile wird wiederholt...'
+                    {print} 'Diese hier auch...'
+                {print} 'aber diese hier nicht!'
+            notes: |-
+                Mache deinen Schülerinnen und Schülern noch einmal klar, wie wichtig die richtige Einrückung ist. Führe das Programm aus und frage sie, was passieren würde, wenn auch die letzte Zeile mit einer Einrückung beginnen würde.
+        4:
+            header: Verschachteln mit `{if}`
+            text: Du kannst auch ein `{if}` in einem `{if}` benutzen
+            code: |-
+                weiter = {ask} 'Möchtest du weitermachen?'
+                {if} weiter = ja
+                    sicher = {ask} 'Bist du sicher?'
+                    {if} sicher {is} ja
+                        {print} 'Wir machen weiter'
+                    {else}
+                        {print} 'Du bist nicht sicher'
+                {else}
+                    {print} 'Du möchtest nicht weitermachen'
+            notes: Führe dieses Programm ein paarmal mit verschiedenen Antworten aus. Frage deine Schülerinnen und Schüler, welche Antworten du geben musst, um eine bestimmte Ausgabe zu bekommen.
+        5:
+            header: Einrückung ist wichtig
+            text: Auch hier ist die Einrückung sehr wichtig und kann im Code einen großen Unterschied machen.
+            code: |-
+                weiter = {ask} 'Möchtest du weitermachen?'
+                {if} weiter = ja
+                    sicher = {ask} 'Bist du sicher?'
+                    {if} sicher {is} ja
+                        {print} 'Wir machen weiter'
+                {else}
+                    {print} 'Du bist nicht sicher'
+            notes: |-
+                Spiele mit der Einrückung herum und zeige den Schülerinnen und Schülern zum Beispiel, was passiert, wenn du die Einrückung des zweiten {if}-Befehls entfernst.
+        6:
+            header: Unordentlicher Code
+            text: |-
+                Verschachteln kann sehr nützlich sein, aber manchmal sieht dein Code dadurch total unordentlich aus. Schau dir dieses Beispiel an:
+            code: |-
+                {print} 'Lass mich raten, wer du bist'
+                haarfarbe = {ask} 'Welche Haarfarbe hast du?'
+                brille = {ask} 'Trägst du eine Brille?'
+                {if} haarfarbe {is} schwarz
+                    {if} brille {is} ja
+                        {print} 'Du musst Jade sein!'
+                    {else}
+                        {print} 'Du musst Ahmed sein!'
+                {elif} haarfarbe {is} blond
+                    {if} brille {is} ja
+                        {print} 'Du musst Patrick sein!'
+                    {else}
+                        {print} 'Du musst Miranda sein!'
+                {else}
+                    {print} 'Du musst Jackie sein!'
+            notes: |-
+                Frage die Schülerinnen und Schüler, welche Person blonde Haare und keine Brille hat. Sie werden eine Weile brauchen, um diesen Code zu lesen.
+                Zeige ihnen dann auf der nächsten Folie, dass der Code mit dem Befehl and viel leichter zu lesen ist.
+        7:
+            header: 'Der Befehl {and}'
+            text: |-
+                In diesem Fall ist der Befehl `{and}` sehr praktisch.
+
+                So ist der Code viel besser lesbar und du musst dir nicht so viele Gedanken um die Einrückung machen!
+            code: |-
+                {print} 'Lass mich raten, wer du bist'
+                haarfarbe = {ask} 'Welche Haarfarbe hast du?'
+                brille = {ask} 'Trägst du eine Brille?'
+                {if} haarfarbe {is} schwarz {and} brille {is} ja
+                    {print} 'Du musst Jade sein!'
+                {elif} haarfarbe {is} schwarz {and} brille {is} nein
+                    {print} 'Du musst Ahmed sein!'
+                {elif} haarfarbe {is} blond {and} brille {is} ja
+                    {print} 'Du musst Patrick sein!'
+                {elif} haarfarbe {is} blond {and} brille {is} nein
+                    {print} 'Du musst Miranda sein!'
+                {else}
+                    {print} 'Du musst Jackie sein!'
+            notes: |-
+                Wenn du die Schülerinnen und Schüler jetzt fragst, wer blonde Haare und keine Brille hat, können sie viel schneller antworten.
+                Code lesbar zu schreiben ist eine wertvolle Fähigkeit für deine Schülerinnen und Schüler, und der Befehl and wird sich für sie wahrscheinlich ganz natürlich anfühlen.
+        8:
+            header: 'Der Befehl {or}'
+            text: |-
+                Ganz ähnlich wie den Befehl `{and}` gibt es auch ein `{or}`!
+            code: |-
+                {print} 'Wähle eine Zahl von 1 bis 6'
+                {print} 'Mit zwei dieser Zahlen gewinnst du einen Preis!'
+
+                zahlenliste = 1, 2, 3, 4, 5, 6
+                gewinnzahl = zahlenliste {at} {random}
+                {remove} gewinnzahl {from} zahlenliste
+                zweite_gewinnzahl = zahlenliste {at} {random}
+
+                gewählte_zahl = {ask} 'Welche Zahl wählst du?'
+                {if} gewählte_zahl {is} gewinnzahl {or} gewählte_zahl {is} zweite_gewinnzahl
+                    {print} 'Hurra! Du hast einen Preis gewonnen!'
+                {else}
+                    {print} 'Schade, leider kein Preis für dich...'
+            notes: |-
+                Zeige den Schülerinnen und Schülern diesen Code. Er wird sich für sie sehr wahrscheinlich ganz natürlich anfühlen.
+        9:
+            header: 'Achtung!'
+            text: |-
+                Vergiss nicht, zwei vollständige Bedingungen zu schreiben, wenn du `{or}` benutzt.
+                Debugge diesen Code.
+            code: |-
+                farbe = {ask} 'Welche Farbe hat dein Los?'
+                {if} farbe {is} blau {or} rot
+                    {print} "Du hast einen Preis gewonnen!"
+            debug: 'True'
+        10:
+            header: 'Benutze # für ordentlichen Code'
+            text: |-
+                Denk daran, deinen Code ordentlich und lesbar zu halten, indem du Zeilen mit # beginnst, die erklären, was dieser Teil des Codes macht!
+            code: |-
+                # den Ratschlag ausgeben
+                {print} 'Halte deinen Code so ordentlich wie hier!'
+        11:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen!
+            code: |-
+                {print} 'Willkommen bei HedyJumps, deinem Fallschirmsprung-Abenteuer!'
+                personen = {ask} 'Mit wie vielen Personen springst du heute?
+                {print} 'Aus Sicherheitsgründen stellen wir euch allen ein paar Fragen, geht's los?'
+                extra_einweisung_personen = a, b
+                {repeat} 3 {times}
+                    name = {ask} 'Wie heißt du?'
+                schon_gesprungen = 'Hast du schon einmal einen Fallschirmsprung gemacht, ' name '?'
+                {if} schon_gesprungen  nein
+                {print} 'Keine Sorge, du bekommst 'ne extra Sicherheitseinweisung in Raum 13'
+                {add} name {to_list} extra_einweisung_personen
+                {else}
+                {print} 'Toll!'
+                {print} 'Danke an alle fürs Beantworten der Sicherheitsfragen. Viel Spaß beim Springen!'
+            debug: 'True'
+            notes: |-
+                Debugge diesen Code mit deinen Schülerinnen und Schülern.
+        12:
+            header: Schauen wir uns die Abenteuer an!
+            text: Viel Spaß mit den Abenteuern in Level 10!
+            notes: |-
+                Deine Schülerinnen und Schüler können jetzt an allen Abenteuern in Level 10 arbeiten.
+        13:
+            header: Lass uns zurückblicken!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Lass die Schülerinnen und Schüler aufzählen, was sie heute gelernt haben.
+        14:
+            header: Lass uns zurückblicken!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        15:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        16:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level lernen wir, den Befehl {for} zu benutzen.
+            code: |-
+                tiere = Hund, Katze, Blobfisch
+                {for} tier in tiere
+                {print} 'Ich liebe das Tier ' tier
+            debug: 'True'
+    11:
+        1:
+            header: Willkommen in Level 11
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * den Befehl `{for}` benutzen
+        2:
+            header: Der Befehl `{for}`
+            text: Mit `{for}` kannst du eine Liste machen und alle Elemente dieser Liste benutzen.
+            code: |-
+                tiere = Hund, Katze, Blobfisch
+                {for} tier {in} tiere
+                    {print} 'Ich liebe das Tier ' tier
+            notes: |-
+                Zeige den Schülerinnen und Schülern, wie der Befehl {for} einen Block erzeugt, der mit einer Einrückung beginnt.
+                Führe den Code aus und zeige den Schülerinnen und Schülern, was passiert.
+                Lass die Schülerinnen und Schüler dann ihre eigene Version eines Programms mit {for} schreiben.
+        3:
+            header: Der Befehl `{for}`
+            text: 'Hier siehst du noch ein Beispiel für den Befehl `{for}`:'
+            code: |-
+                tage = Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag
+                namen = Mama, Papa, Emma, Sophie
+                {for} tag {in} tage
+                    {print} namen {at} {random} ' spült das Geschirr am ' tag
+            notes: |-
+                Geh durch den Raum und lass die Schülerinnen und Schüler die Programme zeigen, die sie sich ausgedacht haben. Zeige dann dieses nächste Beispiel und lass die Schülerinnen und Schüler die Ausgabe vorhersagen.
+        4:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen
+            code: |-
+                {print} 'Meine Damen und Herren!'
+                {print} 'Nur für eine einzige Nacht im Zirkus Hedy!'
+                nummern = sich aus einer Kanone schießen lassen, über das Hochseil laufen, sich in einen Koffer packen,
+                personen = Iris die Unglaubliche Achmed der Erstaunliche Francis der Fantastische
+                    {for} personen {in} nummern
+                gewählte_person {is} personen {random}
+                    gewählte_person ' wird ' nummer
+                {add} gewählte_person {from} personen
+                {print} 'Kommt heute Abend zu unserer Show!'
+                {print} 'Karten gibt es nur an der Kasse
+            debug: 'True'
+            notes: |-
+                Debuggt diesen Code gemeinsam.
+        5:
+            header: Schauen wir uns die Abenteuer an!
+            text: Viel Spaß mit den Abenteuern in Level 11!
+            notes: |-
+                Deine Schülerinnen und Schüler können jetzt an allen Abenteuern in Level 11 arbeiten.
+        6:
+            header: Lass uns zurückblicken!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Lass die Schülerinnen und Schüler aufzählen, was sie heute gelernt haben.
+        7:
+            header: Lass uns zurückblicken!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        8:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        9:
+            header: Ein kleiner Ausblick auf das nächste Level...
+            text: |-
+                Im nächsten Level lernen wir, den Befehl {for} auf eine andere Art zu benutzen.
+            code: |-
+                {for} zähler {in} {range} 1 {to} 10
+                    {print} zähler
+                {print} 'Ich komme, ob ihr bereit seid oder nicht!'
+            debug: 'True'
+    12:
+        1:
+            header: Willkommen in Level 12
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * Funktionen benutzen
+            notes: |-
+                In diesem Level lernen die Schülerinnen und Schüler Funktionen kennen. Das kann für Kinder ein schwer zu verstehendes Konzept sein.
+                Je mehr die Schülerinnen und Schüler mit den Abenteuern üben, desto besser werden sie es verstehen.
+                Achte also darauf, dass die Schülerinnen und Schüler nicht zu viel Zeit damit verbringen, es verstehen zu wollen, sondern mehr Zeit damit, es selbst auszuprobieren, denn sie werden es durch das Tun verstehen!
+        2:
+            header: Funktionen!
+            text: |-
+                In diesem Level lernst du, wie man Funktionen benutzt. Eine Funktion ist ein Codeblock, den du ganz einfach mehrmals benutzen kannst.
+
+                Übung:
+                * Schreibe den Text von 'Funkel, funkel, kleiner Stern' auf
+                * Markiere die Textzeilen, die sich wiederholen
+            notes: |-
+                Um den Schülerinnen und Schülern zu zeigen, wofür man eine Funktion benutzen kann, nehmen wir das Lied 'Funkel, funkel, kleiner Stern' (auf Englisch 'Twinkle Twinkle Little Star').
+                Die Zeilen, die sich wiederholen, sind: 'Funkel', 'Funkel', 'Kleiner Stern', 'Ach, wie bist du mir so fern'
+        3:
+            header: Funkel, funkel, kleiner Stern!
+            text: |-
+                In diesem Programm siehst du ein Beispiel für eine Funktion.
+                Schauen wir mal, was passiert, wenn du den Rest des Liedes ergänzt!
+            code: |-
+                {define} funkel
+                     {print} 'Funkel'
+                     {print} '...'
+            notes: |-
+                Ergänze die Zeilen, die sich wiederholen, in der Funktion: 'Funkel', 'Kleiner Stern', 'Ach, wie bist du mir so fern'.
+                Erkläre den Schülerinnen und Schülern, dass dieser Teil die Funktion ist, und zeige ihnen, dass du die Funktion funkel genannt hast.
+                Auf der nächsten Folie rufen wir die Funktion zweimal auf, um das Lied fertigzustellen.
+        4:
+            header: Funktionen
+            text: Wie du im Beispiel gesehen hast, ist eine Funktion ein Codeblock, der jederzeit aufgerufen werden kann. Mit `{define}` legst du die Funktion fest und mit `{call}` benutzt du sie.
+            code: |-
+                {define} funkel
+                     {print} 'Funkel'
+                     {print} '...'
+
+                {call} funkel
+                {print} 'Hoch da oben, hell und klar'
+                {print} 'Wie ein Diamant so wunderbar'
+                {call} funkel
+        5:
+            header: 'Benutze # für ordentlichen Code'
+            text: |-
+                Denk daran, deinen Code ordentlich und lesbar zu halten, indem du Zeilen mit # beginnst, die erklären, was dieser Teil des Codes macht!
+                Das ist besonders nützlich, wenn du Funktionen schreibst!
+            code: |-
+                # Diese Funktion gibt dir einen tollen Ratschlag
+                {define} ratschlag
+                    {print} 'Halte deinen Code so ordentlich wie hier!'
+                    {print} 'Später wirst du dir dafür dankbar sein!'
+        6:
+            header: Debuggen
+            text: Lass uns diesen Code debuggen!
+            code: |-
+                {call} neues_mitglied
+                {print} 'Hallo, neues Mitglied!'
+                benutzername = {ask} 'Wie lautet dein Benutzername?'
+                passwort = 'Wie lautet dein Passwort?'
+                {print} 'Willkommen in unserem Club!'
+
+                benutzername = {ask} 'Gib bitte deinen Benutzernamen ein. Bist du ein neues Mitglied? Tippe Neues Mitglied'
+                {if} benutzername = Neues Mitglied
+                {call} neues mitglied
+                    {else}
+                        passwort = {ask} 'Gib bitte dein Passwort ein'
+            debug: 'True'
+            notes: |-
+                Diese Debugging-Übung ist ziemlich schwer. Wir empfehlen, die Schülerinnen und Schüler zuerst an den Abenteuern arbeiten zu lassen, bevor sie diesen Code debuggen.
+        7:
+            header: Schauen wir uns die Abenteuer an!
+            text: Viel Spaß mit den Abenteuern in Level 12!
+            notes: |-
+                Deine Schülerinnen und Schüler können jetzt an allen Abenteuern in Level 12 arbeiten.
+        8:
+            header: Lass uns zurückblicken!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Lass die Schülerinnen und Schüler aufzählen, was sie heute gelernt haben.
+        9:
+            header: Lass uns zurückblicken!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frage die Schülerinnen und Schüler nach ihrer Meinung.
+        10:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        11:
+            header: Herzlichen Glückwunsch!
+            text: |-
+                Du hast das Ende von Hedy Advanced erreicht! Du kannst in Hedy Expert (Level 13-16) weiterlernen, wo du lernst, echten Python-Code zu schreiben. Oder du bleibst natürlich gern bei Hedy Advanced und denkst dir deine eigenen Programme aus!
+
+                Im nächsten Level ändern wir ein paar Dinge an der Sprache, damit du sie überall benutzen kannst, wo Python benutzt wird.
+    13:
+        1:
+            header: Willkommen in Level 13
+            text: |-
+                Willkommen bei Hedy Expert (Level 13-16)!
+
+                Am Ende dieser Lektion kannst du:
+                * Code schreiben, der (fast) echter Python-Code ist
+        2:
+            header: Echter Python-Code
+            text: |-
+                Der Code, den wir bisher benutzt haben, war vereinfacht.
+                Aber ab jetzt verwenden wir echten Python-Code, den du auch anderswo benutzen kannst.
+            notes: |-
+                Erkläre deinen Schülerinnen und Schülern, dass Python eine weit verbreitete Programmiersprache ist.
+                Bis jetzt haben wir verschiedene vereinfachte Versionen dieser Sprache benutzt.
+                Aber jetzt sind wir an dem Punkt angekommen, an dem alles, was du in Hedy schreibst, echter Python-Code ist und daher auch anderswo verwendet werden kann.
+                Sag ihnen auch, dass es einige Änderungen gibt, diese aber relativ klein sind.
+        3:
+            header: '{print} in Python'
+            text: Bei {print} musst du ab jetzt Klammern verwenden
+            code: |-
+                {print} ('Dieser Code sieht jetzt aus wie echtes Python.')
+                {print} ('Du kannst jetzt auch außerhalb von Hedy ausgeben.')
+                {print} ('Glückwunsch, du bist ein Programmierprofi geworden!')
+            notes: |-
+                Bitte deine Schülerinnen und Schüler, sich zu erinnern, wie der Befehl print vorher geschrieben wurde.
+                Zeige dann den neuen Code und achte darauf, dass alle sehen, wo die Klammern stehen.
+        4:
+            header: '{ask}'
+            text: Außerdem ersetzen wir `{ask}` durch den Befehl `{input}`, der in Python verwendet wird, wieder mit Klammern.
+            code: |-
+                alter = {input} ('Wie alt bist du?')
+                {print} ('Du bist', alter, 'Jahre alt.')
+        5:
+            header: '{print} mit Variablen'
+            text: |-
+                Du kannst Variablen und Text zusammen ausgeben, indem du sie mit Kommas trennst:
+            code: |-
+                level = {input}('In welchem Level bist du?')
+                {print}('Viel Erfolg in Level', level)
+            notes: |-
+                Lass deine Schülerinnen und Schüler vorhersagen, was dieser Code ausgeben wird.
+                Führe dann den Code aus und zeige, dass der Text in den Anführungszeichen wörtlich ausgegeben wird und das, was außerhalb steht, als Wert der Variable.
+                Zeige, was passiert, wenn du 'level' in der letzten Zeile auch in Anführungszeichen setzt.
+        6:
+            header: '`{if}` und `{else}`'
+            text: |-
+                In der if-Anweisung musst du zwei Gleichheitszeichen verwenden: ==. Das machen die meisten Programmiersprachen auch so. Außerdem brauchen wir jetzt einen Doppelpunkt am Ende der if-Anweisung.
+            code: |-
+                lieblingsvogel = input('Was ist dein Lieblingsvogel?')
+                {if} lieblingsvogel == 'Pinguin':
+                    {print}('Jaaa, das ist auch meiner!')
+                {elif} lieblingsvogel == 'Papagei':
+                    {print}('Tolle Wahl!')
+                {else}:
+                    {print}("Hm, da bin ich anderer Meinung")
+            notes: |-
+                Deine Schülerinnen und Schüler müssen sich an die ganze neue Syntax gewöhnen. Das kann schwierig und frustrierend sein, gib ihnen also viele Gelegenheiten, die neue Syntax zu üben.
+        7:
+            header: '{range} in echtem Python'
+            text: |-
+                Um mit dem Befehl {range} zu zählen, brauchst du jetzt auch Klammern.
+            code: |-
+                {for} i in {range} (1, 10):
+                    {print} (i)
+                {print} ('Wir haben bis 10 gezählt.')
+            notes: |-
+                Bitte deine Schülerinnen und Schüler, sich zu erinnern, wie sie das bisher benutzt haben
+        8:
+            header: Kleiner und größer
+            text: |-
+                Vielleicht kennst du schon die Zeichen < und >. Das < prüft, ob die erste Zahl kleiner ist als die zweite, zum Beispiel prüft alter < 12, ob alter kleiner als 12 ist. Das > prüft, ob die erste Zahl größer ist als die zweite, zum Beispiel prüft punkte > 10, ob punkte größer als 10 ist.
+            code: |-
+                zahl = {input} ('Wähle eine Zahl unter 10')
+                {if} zahl < 10:
+                    {print}('Schön, du hast eine Zahl gewählt!')
+                {if} zahl > 10:
+                    {print}('Das ist keine Zahl unter 10.')
+            notes: |-
+                Zeige deinen Schülerinnen und Schülern den Code. Lass sie vorhersagen, was bei welchen Zahlen passiert.
+                Führe den Code mit verschiedenen Zahlen aus.
+                Probiere zum Schluss die Zahl 10 aus und zeige, dass der Code jetzt keine Ausgabe liefert.
+                Die Zahl 10 ist weder größer noch kleiner als 10, deshalb gibt es keine Ausgabe. Das lösen wir aber auf der nächsten Folie.
+        9:
+            header: Größer oder gleich
+            text: |-
+                Es gibt auch ein Zeichen für größer oder gleich.
+                Siehst du den Unterschied zum Code davor?
+            code: |-
+                zahl = {input} ('Wähle eine Zahl unter 10')
+                {if} zahl < 10:
+                    print('Schön, du hast eine Zahl gewählt!')
+                {if} zahl >= 10:
+                    print('Das ist keine Zahl unter 10.')
+            notes: |-
+                Jetzt kannst du dasselbe machen. Führe den Code mit verschiedenen Zahlen aus, aber auch mit 10.
+                Achte darauf, dass deine Schülerinnen und Schüler verstehen, woher der Unterschied kommt.
+        10:
+            header: Kleiner oder gleich
+            text: |-
+                Es gibt auch ein Zeichen für kleiner oder gleich.
+                Es funktioniert genauso
+            code: |-
+                zahl = {input} ('Wähle eine Zahl zwischen 10 und 20')
+                {if} zahl <= 10:
+                    print('Wähle eine andere Zahl')
+                {if}
+                    print('Schön, du hast eine Zahl gewählt!')
+                {if} zahl >= 10:
+                    print('Das ist keine Zahl unter 10.')
+            notes: |-
+                Jetzt kannst du dasselbe machen. Führe den Code mit verschiedenen Zahlen aus, aber auch mit 10.
+                Achte darauf, dass deine Schülerinnen und Schüler verstehen, woher der Unterschied kommt.
+                Zeige ihnen, dass du dasselbe für kleiner oder gleich machen kannst, indem du '>=' in '>' und '<=' in '<' änderst.
+        11:
+            header: Gleich oder ungleich
+            text: Ab jetzt solltest du auch Zeichen für gleich und ungleich verwenden.
+            code: |-
+                antwort = {input} ('Wie viel ist 5+5?')
+                {if} antwort = 10:
+                    {print} ('Du hast die richtige Antwort gegeben!')
+                {if} antwort != 10:
+                    {print} ('Falsch. Versuch es noch einmal!')
+            notes: |-
+                Frag deine Schülerinnen und Schüler, was das Zeichen '!=' ihrer Meinung nach bedeutet.
+                Zeige dann, indem du den Code ausführst, dass es für ungleich steht.
+        12:
+            header: 'Benutze # für ordentlichen Code'
+            text: |-
+                Denk daran, deinen Code ordentlich und lesbar zu halten, indem du Zeilen mit # beginnst, die erklären, was dieser Teil des Codes macht!
+            code: |-
+                # den Tipp ausgeben
+                {print}('Halte deinen Code so ordentlich wie hier!')
+        13:
+            header: Fehlersuche
+            text: Lass uns die Fehler in diesem Code finden!
+            debug: 'True'
+            notes: |-
+                Sucht gemeinsam die Fehler in diesem Code.
+        14:
+            header: Schauen wir uns die Abenteuer an!
+            text: Viel Spaß mit den Abenteuern in Level 13!
+            notes: |-
+                Deine Schülerinnen und Schüler können jetzt an allen Abenteuern in Level 13 arbeiten.
+        15:
+            header: Lass uns wiederholen!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        16:
+            header: Lass uns wiederholen!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frag die Schülerinnen und Schüler nach ihrer Meinung.
+        17:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        18:
+            header: Ein kleiner Blick ins nächste Level...
+            text: |-
+                Im nächsten Level lernst du, wie man Listen so benutzt, wie es in echtem Python gemacht wird.
+    14:
+        1:
+            header: Willkommen in Level 14
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * Listen so benutzen, wie es in echtem Python gemacht wird.
+                * {for} so benutzen, wie es in echtem Python gemacht wird.
+        2:
+            header: Eine Liste in Python erstellen
+            text: |-
+                Wenn du eine Liste erstellen willst, brauchst du jetzt eckige Klammern.
+            code: |-
+                zahlen = [4, 8, 9]
+        3:
+            header: Listen mit Wörtern
+            text: |-
+                Wenn die Liste Wörter statt Zahlen enthält, musst du auch Anführungszeichen verwenden.
+            code: |-
+                lieblingstiere = ['Hunde', 'Schafe', 'Papageien', 'Kängurus']
+        4:
+            header: Ein Element aus der Liste holen.
+            text: |-
+                Du kannst ganz einfach ein Element aus der Liste ausgeben, indem du die Nummer des Elements hinter den Namen der Liste schreibst:
+            code: |-
+                gewinner = ['Amber', 'Bryan', 'Clara']
+
+                {print} (gewinner[1], 'hat den ersten Preis gewonnen.')
+                {print} (gewinner[2], 'hat den zweiten Preis gewonnen.')
+                {print} (gewinner[3], 'hat den dritten Preis gewonnen.')
+            notes: |-
+                Frag deine Schülerinnen und Schüler zuerst, was ihrer Meinung nach die Ausgabe des ersten Teils des Codes sein wird.
+                Führe dann den Code aus, um zu sehen, ob sie recht haben.
+        5:
+            header: Zufälliges Element aus einer Liste
+            text: Wie früher wollen wir auch ein zufälliges Element aus einer Liste holen.
+            code: |-
+                kandidaten = ['Amber', 'Bryan', 'Clara']
+                gewinner = kandidaten[random]
+                {print} ('Herzlichen Glückwunsch,', gewinner, 'du hast einen Preis gewonnen.')
+            notes: |-
+                Führe den Code mehrmals aus, um zu zeigen, dass er wirklich einen zufälligen Namen liefert.
+        6:
+            header: '{for} in echtem Python'
+            text: |-
+                Ab jetzt musst du jedes Mal, wenn du den Befehl {for} benutzt, einen Doppelpunkt an das Ende der Zeile setzen:
+            code: |-
+                tiere = Hund, Katze, Blobfisch
+                {for} tier in tiere:
+                    {print} ('Ich liebe ' tier)
+            notes: |-
+                Mach den Schülerinnen und Schülern bewusst, dass das nicht nur beim Befehl {for} so ist, sondern bei jeder Zeile, auf die eine eingerückte Zeile folgt.
+                Das wirst du auf den nächsten Folien sehen.
+        7:
+            header: Fehlersuche
+            text: Lass uns die Fehler in diesem Code finden!
+            code: |-
+                {print} ('Willkommen bei Hedykleidung online.')
+                artikel = ['Hedy-T-Shirts', 'Hedy-Jeans', 'Hedy-Socken']
+                preise = [15 25, 10]
+
+                gesamt = 0
+
+                {for} i {range} (1,3):
+                    anzahl = ('Wie viele ', artikel[i], ' möchtest du kaufen?')
+                    gesamt = gesamt + preise*anzahl
+
+                {if} gesamt < 50:
+                gesamt = + 10
+                {print} (Du musst 10 extra für den Versand bezahlen.)
+
+                geschenke = [Ohrringe, Sonnenbrille, Ohrstöpsel ]
+                {else}
+                    {print} 'Du bekommst kostenlosen Versand und ein kleines Geschenk.'
+                    geschenk = geschenk {random}
+                    {print} 'Dein Geschenk ist', geschenk
+
+                {print} (Danke für deinen Einkauf bei Hedykleidung. Bitte bezahle, gesamt,)
+            debug: 'True'
+            notes: Sucht gemeinsam die Fehler in diesem Code.
+        8:
+            header: Schauen wir uns die Abenteuer an!
+            text: Viel Spaß mit den Abenteuern in Level 14!
+            notes: |-
+                Deine Schülerinnen und Schüler können jetzt an allen Abenteuern in Level 14 arbeiten.
+        9:
+            header: Lass uns wiederholen!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        10:
+            header: Lass uns wiederholen!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frag die Schülerinnen und Schüler nach ihrer Meinung.
+        11:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        12:
+            header: Ein kleiner Blick ins nächste Level...
+            text: |-
+                Im nächsten Level lernst du, wie man Funktionen so benutzt, wie es in echtem Python gemacht wird.
+    15:
+        1:
+            header: Willkommen in Level 15!
+            text: |-
+                Am Ende dieser Lektion kannst du:
+                * deinen Code mit Funktionen kürzer und effizienter machen.
+                * Funktionen mit Argumenten benutzen
+                * `{return} {value}` in Funktionen benutzen
+            notes: |-
+                Lass die Schülerinnen und Schüler erzählen, was sie noch über Funktionen wissen und wofür man Funktionen benutzt.
+        2:
+            header: Erinnerst du dich an Funktionen?
+            text: |-
+                Funktionen können deinen Code übersichtlicher und ordentlicher machen, indem du ein Stück Code in einer Funktion wiederholst.
+                In echtem Python-Code werden Funktionen mit `{def}` definiert, dann folgt der Name der Funktion und danach ():
+                Du musst nicht `{call}` benutzen, um die Funktion aufzurufen, schreib einfach den Namen mit ().
+            code: |-
+                def quadrat():
+                    {for} i {in} {range} (1,4):
+                        {turn} 90
+                        {forward} 10
+
+                quadrat()
+                {forward} 50
+                quadrat()
+                {forward} 50
+                quadrat()
+                {forward} 50
+            notes: |-
+                Zeige den Schülerinnen und Schülern, wie Funktionen jetzt aussehen. Sag ihnen, dass die Klammern später noch benutzt werden.
+        3:
+            header: Zu viel Code?
+            text: Der Code unten enthält viele Wiederholungen.
+            code: |-
+                {print} ('Dieser Code berechnet die ersten 5 Quadratzahlen und gibt das Ergebnis aus.')
+
+                quadrat1 = 1*1
+                {print} ('das Quadrat von 1 =', quadrat1)
+                quadrat2 = 2*2
+                {print} ('das Quadrat von 2 = ', quadrat2)
+                quadrat3 = 3*3
+                {print} ('das Quadrat von 3 = ', quadrat3)
+                quadrat4 = 4*4
+                {print} ('das Quadrat von 4 = ', quadrat4)
+                quadrat5 = 5*5
+                {print} ('das Quadrat von 5 = ', quadrat5)
+            notes: |-
+                Zeige deinen Schülerinnen und Schülern den Code. Sehen sie all die Wiederholungen?
+                Frag sie, ob ihnen eine Möglichkeit einfällt, diesen Code mit weniger Zeilen zu schreiben.
+                Wahrscheinlich kommen sie nicht darauf, also zeige ihnen die nächste Folie!
+        4:
+            header: Benutze eine Funktion!
+            text: |-
+                Jetzt versuchen wir, dieselbe Ausgabe mit weniger Codezeilen zu bekommen.
+                Dafür schreiben wir eine Funktion: ein Stück Code, das wir mehrmals mit unterschiedlicher Eingabe wiederholen können.
+            code: |-
+                {def} berechne_quadrat(zahl):
+                    quadrat = zahl*zahl
+                    {print} ('das Quadrat von', zahl, '=', quadrat)
+
+                {print} ('Dieser Code berechnet die ersten 5 Quadratzahlen und gibt das Ergebnis aus.')
+
+                berechne_quadrat(1)
+                berechne_quadrat(2)
+                berechne_quadrat(3)
+                berechne_quadrat(4)
+                berechne_quadrat(5)
+            notes: |-
+                Führe den Code aus. Achte darauf, dass deine Schülerinnen und Schüler sehen, wie diese Ausgabe aus dem Code entsteht.
+                Jetzt haben wir nur zwei Zeilen weniger als auf der letzten Folie.
+
+                Erkläre deinen Schülerinnen und Schülern: Je mehr Wiederholungen es gibt, desto sinnvoller ist es, Funktionen zu benutzen.
+                Einige Vorteile: Weniger Code, also übersichtlicherer Code, und das Schreiben des Codes geht schneller.
+                Weniger Möglichkeiten, Fehler zu machen, und Fehler sind leichter zu finden, wenn man welche macht.
+
+                Zeige, dass du etwas in der Funktion ändern kannst, sodass sich die ganze Ausgabe ändert.
+        5:
+            header: Funktionen mit mehreren Argumenten
+            text: |-
+                Die Eingabe, die in den Klammern einer Funktion steht, nennen wir Argument.
+                Du kannst mehrere Argumente für eine Funktion verwenden:
+            code: |-
+                {def} märchen(prinzessin, prinz, etwas_giftiges, liebesbeweis)
+                antwort = {input}('Soll ich dir ein Märchen erzählen?')
+                {if} antwort == ja:
+                    {print} ('Es war einmal ein Mädchen namens ', prinzessin)
+                    {print} ('Sie aß etwas ', etwas_giftiges, ' und wäre fast gestorben...')
+                    {print} ('Aber Prinz ', prinz, ' besuchte sie und gab ihr einen ', liebesbeweis )
+                    {print} ('Das heilte ', prinzessin ' und sie verliebte sich in ', prinz)
+                    {print} (prinzessin, ' und ', prinz, ' lebten glücklich bis ans Ende ihrer Tage.')
+                {else}:
+                    {print} ('Kein Problem. Vielleicht nächstes Mal.')
+
+                märchen('Schneewittchen', 'Casper', 'Gift', 'Kuss')
+            notes: Führe den Code aus und zeige, dass du alle vier Argumente ändern kannst, um eine andere Geschichte zu bekommen.
+        6:
+            header: Rückgabewert
+            text: |-
+                Manchmal willst du eine Zahl, die in einer Funktion berechnet wurde, außerhalb der Funktion benutzen.
+                Du kannst den Befehl `{return}` verwenden, um den Wert außerhalb des Codes zu benutzen.
+            code: |-
+                {def} berechne_neuen_preis(betrag, prozent):
+                    prozent = prozent / 100
+                    rabattbetrag = betrag * prozent
+                    {return} betrag - rabattbetrag
+
+                alter_preis = input ('Was steht auf dem Preisschild?')
+                rabatt = input ('Wie viel Prozent Rabatt gibt es?')
+
+                neuer_preis = _ berechne_neuen_preis(alter_preis, rabatt)
+                print('Der neue Preis ist ', neuer_preis, ' Euro')
+            notes: |-
+                Fallen deinen Schülerinnen und Schülern andere Situationen ein, in denen es praktisch wäre, einen Wert aus einer Funktion zurückzugeben?
+        7:
+            header: Fehlersuche
+            text: Lass uns die Fehler in diesem Code finden!
+            code: |-
+                {print} ('Dieses Programm hilft dir, das Einmaleins zu üben.')
+
+                {def} prüfe antwort(frage richtige_antwort)
+                    gegebene antwort = input('Was ist ' frage '?' )
+                    {if} gegebene_antwort == richtige_antwort:
+                    {play} C5
+                    {print} (Gut gemacht, du hast die richtige Antwort gegeben.)
+
+                    else
+                        {play} C2
+                        {print} 'Falsch. Nächstes Mal klappt es besser!'
+
+                prüfé_antwort 5*5, 25
+                prüfe antwort(6*7 42)
+            debug: 'True'
+            notes: |-
+                Sucht gemeinsam die Fehler in diesem Code.
+        8:
+            header: Schauen wir uns die Abenteuer an!
+            text: Viel Spaß mit den Abenteuern in Level 15!
+            notes: |-
+                Deine Schülerinnen und Schüler können jetzt an allen Abenteuern in Level 15 arbeiten.
+        9:
+            header: Lass uns wiederholen!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        10:
+            header: Lass uns wiederholen!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frag die Schülerinnen und Schüler nach ihrer Meinung.
+        11:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        12:
+            header: Ein kleiner Blick ins nächste Level...
+            text: |-
+                Im nächsten Level lernst du den letzten Befehl, mit dem du eine {while}-Schleife machst:
+            code: |-
+                level = 15
+                {while} level <= 16:
+                    {print} ('Benutze while nicht')
+                    level = level + 1
+    16:
+        1:
+            header: Willkommen in Level 16!
+            text: |-
+                Am Ende dieser Lektion:
+                * kannst du eine {while}-Schleife machen.
+                * hast du ganz Hedy geschafft!
+        2:
+            header: Eine neue Schleife
+            text: |-
+                Mit dem Befehl {while} kannst du eine neue Schleife machen.
+                Die Schleife läuft so lange, wie die Bedingung wahr ist.
+            code: |-
+                temperatur = 15
+                {while} temperatur < 25:
+                    {print} ('Es ist ', temperatur, ' Grad.')
+                    {print} ('Du kannst nicht ohne Jacke nach draußen gehen.')
+                    temperatur = temperatur + 2
+                {print} ('Es ist ', temperatur, ' Grad. Jetzt kannst du ohne Jacke nach draußen gehen.')
+            notes: |-
+                Lass deine Schülerinnen und Schüler vorhersagen, was die Ausgabe dieses Codes sein wird. Bei welcher Temperatur wird ausgegeben, dass man ohne Jacke nach draußen gehen kann?
+                Zeige, ob sie recht haben. Frag deine Schülerinnen und Schüler dann, was passiert, wenn du die Zeile 'temperatur = temperatur + 2' entfernst.
+                Zeige ihnen, dass dadurch eine Endlosschleife entsteht, weil die Temperatur immer unter 25 bleibt.
+        3:
+            header: '{while} und {input}'
+            text: Du kannst den Befehl {while} auch mit einer Frage kombinieren.
+            code: |-
+                {while} antwort != Hedy:
+                    antwort = {input} ('Wie heiße ich?')
+                {print} ('Richtig. Schön, dich kennenzulernen. Ich bin Hedy!')
+            notes: |-
+                Lass deine Schülerinnen und Schüler wieder das Ergebnis vorhersagen. Wie oft wird die Frage gestellt?
+                Zeige ihnen, dass die Frage so lange gestellt wird, bis die richtige Antwort gegeben wurde, nämlich 'Hedy'.
+        4:
+            header: Fehlersuche
+            text: Lass uns die Fehler in diesem Code finden!
+            code: |-
+                {print} ('Wir machen jetzt eine verbesserte Version des Rechentrainers. ')
+
+                {def} prüfe_antwort frage, richtige_antwort
+                    {while} gegebene_antwort != richtige antwort
+                    gegebene_antwort = {input} ('Was ist ' frage '?' )
+                        {play} C2
+                        {print} (Falsch. Versuch es noch einmal!)
+
+                        {print} (Gut gemacht, du hast die richtige Antwort gegeben.)
+                    {play} C5
+
+
+                prüfé_antwort 3+9, 12
+                prüfe antwort (7*8, 56)
+            debug: 'True'
+            notes: |-
+                Sucht gemeinsam die Fehler in diesem Code.
+        6:
+            header: Schauen wir uns die Abenteuer an!
+            text: Viel Spaß mit den Abenteuern in Level 16!
+            notes: |-
+                Deine Schülerinnen und Schüler können jetzt an allen Abenteuern in Level 16 arbeiten.
+        7:
+            header: Lass uns wiederholen!
+            text: Was hast du heute gelernt?
+            notes: |-
+                Bitte die Schülerinnen und Schüler aufzuzählen, was sie heute gelernt haben.
+        8:
+            header: Lass uns wiederholen!
+            text: |-
+                Welches Abenteuer hat dir am besten gefallen? Warum?
+
+                Welches Abenteuer hat dir am wenigsten gefallen? Warum?
+            notes: |-
+                Frag die Schülerinnen und Schüler nach ihrer Meinung.
+        9:
+            header: Zeig her!
+            text: Möchte jemand der Klasse ein Programm zeigen, das er oder sie gemacht hat?
+            notes: |-
+                Lass einige Schülerinnen und Schüler ihre Arbeit der Klasse zeigen.
+        10:
+            header: Ein kleiner Blick in deine Zukunft...
+            text: |-
+                Das war das letzte Level. Aber das heißt nicht, dass du jetzt mit dem Programmieren aufhören musst.
+                Du hast viel gelernt und kannst damit viele interessante Programme schreiben.
+                Was würdest du gerne selbst programmieren?
+            notes: Lass deine Schülerinnen und Schüler besprechen, was sie in Zukunft gerne programmieren würden. Ermutige sie, das auch zu tun!

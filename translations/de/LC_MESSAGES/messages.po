@@ -34,6 +34,9 @@ msgstr "Wir haben bemerkt, dass die Funktion {name} benutzt wird, obwohl sie nic
 msgid "Has Blanks"
 msgstr "Wir haben bemerkt, dass dein Programm leer ist. Kannst du die Leerzeichen mit Programm füllen?"
 
+msgid "Incomplete"
+msgstr "Es sieht so aus, als würde beim Befehl `{incomplete_command}` in Zeile {line_number} ein Teil des Codes fehlen. Kannst du versuchen, das Fehlende zu ergänzen?"
+
 msgid "Incomplete Repeat"
 msgstr "Wir haben festgestellt, dass dem {repeat} Befehl in Zeile{line_number} ein `{command}` Befehl fehlt. Kannst du probieren, es hinzuzufügen?"
 
@@ -58,79 +61,125 @@ msgstr "Wir haben bemerkt, dass `{invalid_argument}` und `{invalid_argument_2}` 
 msgid "Lonely Echo"
 msgstr "Wir haben bemerkt, dass ein `{echo}` ohne einen vorherige `{ask}` verwendet wird. Kannst du versuchen ein `{ask}` in der Zeile vor `{echo}` hinzuzufügen?"
 
-#, fuzzy
 msgid "Lonely Text"
-msgstr "Es sieht so aus als ob du vergessen hast einen Befehl für deinen Text in Zeile {line_number} zu verwenden"
+msgstr "Wir haben bemerkt, dass dem Text in Zeile {line_number} anscheinend ein Befehl fehlt. Kannst du versuchen, den passenden Befehl zu dem Text zu schreiben?"
 
-#, fuzzy
+msgid "Missing Additional Command"
+msgstr "Beim Befehl `{command}` in Zeile {line_number} fehlt etwas. Kannst du versuchen, `{missing_command}` in deinem Code zu benutzen?"
+
+msgid "Missing Colon Error"
+msgstr "Wir haben festgestellt, dass `{command}` am Ende von Zeile {line_number} einen `:` braucht. Ab Level 17 musst du am Ende von Zeilen mit Befehlen einen `:` setzen. Kannst du das ausprobieren?"
+
 msgid "Missing Command"
-msgstr "Es sieht so aus als hättest du einen Befehl in Zeile {line_number} vergessen."
+msgstr "Wir haben bemerkt, dass in Zeile {line_number} anscheinend ein Befehl fehlt. Kannst du im Übungsbereich nachsehen, welchen Befehl du verwenden musst?"
 
-#, fuzzy
 msgid "Missing Inner Command"
-msgstr "Es sieht so aus als hättest du vergessen, den `{command}`- Ausdruck, den du in Zeile {line_number} benutzt hast, mit einem Befehl zu benutzen."
+msgstr "Wir haben bemerkt, dass für die `{command}`-Anweisung in Zeile {line_number} anscheinend ein Befehl fehlt. Kannst du im Übungsbereich nachsehen, welchen Befehl du verwenden musst?"
 
-#, fuzzy
+msgid "Missing Square Brackets"
+msgstr "Wir haben festgestellt, dass bei der Liste, die du in Zeile {line_number} erstellt hast, die eckigen Klammern `[]` fehlen. Kannst du versuchen, eckige Klammern `[]` um die Liste zu setzen?"
+
+msgid "Missing Variable"
+msgstr "Wir haben festgestellt, dass bei `{command}` am Anfang der Zeile eine Variable fehlt. Kannst du versuchen, die Variable vor `{command}` zu schreiben?"
+
+msgid "Misspelled At Command"
+msgstr "Es sieht so aus, als hätte `{invalid_argument}` in Zeile {line_number} einen Rechtschreibfehler. Kannst du versuchen, stattdessen `{command}` zu schreiben?"
+
 msgid "No Indentation"
-msgstr "Du hast zu wenige Leerzeichen verwendet in Zeile {line_number}. Du hast {leading_spaces} zu Anfang verwendet, das ist zu wenig. Starte jeden neuen Block mit {indent_size} Leerzeichen mehr als in der Zeile zuvor."
+msgstr "Wir haben bemerkt, dass in Zeile {line_number} anscheinend zu wenige Leerzeichen ({leading_spaces}) verwendet werden. Kannst du versuchen, die Einrückung für jeden neuen Block um {indent_size} zu erhöhen?"
 
-#, fuzzy
+msgid "Non Decimal Variable"
+msgstr "In Zeile {line_number} hast du eine Zahl benutzt, die Hedy nicht unterstützt! Kannst du eine Dezimalzahl wie 2 versuchen?"
+
+msgid "Output"
+msgstr "Ausgabe"
+
 msgid "Parse"
-msgstr "Dein Programm ist keine gültige Hedy-Sprache. In Zeile {location[0]} an Position {location[1]} ist ein kleiner Fehler. Du hast `{character_found}` geschrieben, aber das ist nicht erlaubt."
+msgstr "Wir haben bemerkt, dass in Zeile {location[0]} `{character_found}` verwendet wird, was nicht erlaubt ist. Kannst du in deinem Code nach einem fehlenden oder überzähligen Zeichen suchen?"
 
-#, fuzzy
 msgid "Pressit Missing Else"
-msgstr "Du hast vergessen hinzuzufügen, was passiert, wenn du eine andere Taste drückst, füge ein `{else}` zu deinem Code hinzu"
+msgstr "Wir haben bemerkt, dass im Code ein `{else}` fehlt, das andere Tastendrücke behandelt. Kannst du versuchen, ein `{else}` zu deinem Code hinzuzufügen?"
 
-#, fuzzy
 msgid "Runtime Index Error"
-msgstr "Du hast versucht auf die Liste {name} zuzugreifen, aber sie ist entweder leer oder der Index ist nicht drin."
+msgstr "Wir haben bemerkt, dass die Liste {name} leer ist oder ihr Index fehlt. Kannst du sicherstellen, dass die Liste nicht leer ist, oder versuchen, für den fehlenden Index eine Zahl in die `[]` zu schreiben?"
 
-#, fuzzy
+msgid "Runtime Value Error"
+msgstr "Wir haben festgestellt, dass `{command}` den nicht erlaubten Wert `{value}` bekommen hat. {tip}."
+
+msgid "Runtime Values Error"
+msgstr "Wir haben festgestellt, dass `{command}` die nicht erlaubten Werte `{value}` und `{value}` bekommen hat. {tip}."
+
+msgid "Save Microbit code "
+msgstr "micro:bit-Code speichern"
+
 msgid "Too Big"
-msgstr "Wow! Dein Programm hat beeindruckende {lines_of_code} Befehlszeilen! Aber wir können höchstens {max_lines} Befehlszeilen verarbeiten in diesem Level. Verkleinere dein Programm und versuche es nochmal."
+msgstr "Wir haben bemerkt, dass das Programm {lines_of_code} Zeilen hat, wir aber nur {max_lines} Zeilen verarbeiten können. Kannst du versuchen, dein Programm zu kürzen?"
 
-#, fuzzy
+msgid "Too Few Indents"
+msgstr "Wir haben festgestellt, dass Zeile {line_number} zu wenige ({leading_spaces}) Leerzeichen hat. Kannst du versuchen, ein Leerzeichen hinzuzufügen?"
+
+msgid "Too Many Indents"
+msgstr "Wir haben festgestellt, dass Zeile {line_number} zu viele ({leading_spaces}) Leerzeichen hat. Kannst du versuchen, das überzählige Leerzeichen zu entfernen?"
+
 msgid "Unexpected Indentation"
-msgstr "Du hast zu viele Leerzeichen verwendet in Zeile {line_number}. Du hast {leading_spaces} zu Anfang verwendet, das ist zu viel. Starte jeden neuen Block mit {indent_size} Leerzeichen mehr als in der Zeile zuvor."
+msgstr "Wir haben bemerkt, dass Zeile {line_number} zu viele ({leading_spaces}) Leerzeichen hat. Kannst du versuchen, pro neuem Block {indent_size} Leerzeichen mehr zu verwenden?"
 
-#, fuzzy
 msgid "Unquoted Assignment"
-msgstr "Ab diesem Level musst du rechts neben einem `{is}` Befehl den Text in einfache Anführungszeichen setzen. Du hast das für den Text {text} vergessen."
+msgstr "Wir haben bemerkt, dass der Text rechts vom `{is}` nicht zwischen Anführungszeichen steht. Ab diesem Level musst du Text zwischen Anführungszeichen schreiben. Versuche das für den Text {text}"
 
-#, fuzzy
 msgid "Unquoted Equality Check"
-msgstr "Wenn Du prüfen willst, ob eine Variable gleich mehreren Wörtern ist, musst Du die Wörter in Anführungszeichen setzen!"
+msgstr "Wir haben bemerkt, dass der Code prüfen will, ob eine Variable gleich mehreren Wörtern ist. Kannst du versuchen, die Wörter, die du prüfen willst, in Anführungszeichen zu setzen?"
 
-#, fuzzy
 msgid "Unquoted Text"
-msgstr "Achtung. Wenn du etwas `{ask}` oder `{print}`, sollte der Text mit einem Anführungszeichen beginnen und enden. Du hast beim Text {unquotedtext} etwas vergessen."
+msgstr "Wir haben bemerkt, dass bei dem Text für `{ask}` oder `{print}` anscheinend die Anführungszeichen fehlen. Kannst du versuchen, Anführungszeichen um {unquotedtext} zu setzen?"
 
-#, fuzzy
 msgid "Unsupported Float"
-msgstr "Nicht-ganze Zahlen werden noch nicht unterstützt, sie werden es aber in ein paar Leveln. Für den Moment ändere `{value}` in eine ganze Zahl um."
+msgstr "Wir haben bemerkt, dass der Code Kommazahlen verwendet, die noch nicht unterstützt werden. Kannst du versuchen, `{value}` in eine ganze Zahl zu ändern?"
 
-#, fuzzy
 msgid "Unsupported String Value"
-msgstr "Text-Werte dürfen kein `{invalid_value}` enthalten."
+msgstr "Wir haben bemerkt, dass der Text Werte verwendet, die er nicht enthalten darf: `{invalid_value}`. Kannst du versuchen, diesen Wert zu entfernen oder seinen Typ zu ändern?"
 
-#, fuzzy
 msgid "Unused Variable"
-msgstr "Du hast in Zeile {line_number} die Variable {variable_name} definiert, aber du hast sie nirgends benutzt."
+msgstr "Wir haben bemerkt, dass die Variable {variable_name} in Zeile {line_number} festgelegt, aber nicht verwendet wird. Kannst du versuchen, die festgelegte Variable zu verwenden, oder sie entfernen?"
 
-#, fuzzy
 msgid "Var Undefined"
-msgstr "Du hast versucht die Variable `{name}` auszugeben, aber du hast sie nicht angelegt. Es ist auch möglich, dass du versucht hast, `{name}` zu nutzen, aber die Anführungszeichen vergessen hast."
+msgstr "Wir haben bemerkt, dass die Variable `{name}` verwendet wird, bevor sie festgelegt wurde. Kannst du die Variable festlegen, bevor sie verwendet wird, oder Anführungszeichen um `{name}` setzen?"
 
-#, fuzzy
 msgid "Wrong Level"
-msgstr "Das war richtige Hedy-Sprache, aber nicht im richtigen Level. Du hast Sprachelement `{offending_keyword}` für Level {working_level} verwendet. Tip: {tip}"
+msgstr "Wir haben bemerkt, dass der geschriebene Code richtiger Hedy-Code ist, aber `{offending_keyword}` gehört zu Level {working_level}. {tip}"
+
+msgid "Wrong Number of Arguments"
+msgstr "Wir haben festgestellt, dass die Funktion {name} mit der falschen Anzahl an Argumenten aufgerufen wird, nämlich {used_number}. Kannst du versuchen, stattdessen {defined_number} zu verwenden?"
+
+msgid "about_this_adventure"
+msgstr "Über dieses Abenteuer"
+
+msgid "accept_program"
+msgstr "Programm annehmen"
 
 msgid "account_overview"
 msgstr "Kontoübersicht"
 
+msgid "actions"
+msgstr "Aktionen"
+
+msgid "active_classes"
+msgstr "Aktive Klassen"
+
+msgid "add"
+msgstr "Hinzufügen"
+
+msgid "add_adventures"
+msgstr "Abenteuer hinzufügen"
+
 msgid "add_students"
 msgstr "Schüler*innen hinzufügen"
+
+msgid "add_your_language"
+msgstr "Füge deine Sprache hinzu!"
+
+msgid "additional_teachers"
+msgstr "Weitere Lehrkräfte"
 
 msgid "admin"
 msgstr "Administrator"
@@ -138,11 +187,26 @@ msgstr "Administrator"
 msgid "adventure"
 msgstr "Abenteuer"
 
+msgid "adventure_cloned"
+msgstr "Abenteuer wurde geklont"
+
+msgid "adventure_code_button"
+msgstr "Zeigt einen Befehl innerhalb eines Satzes, wie <code>print</code>. Schülerinnen und Schüler können ihn nicht ausführen. Für Code, den sie ausführen sollen, benutze den Button unten."
+
+msgid "adventure_codeblock_button"
+msgstr "Fügt einen Block mit Beispielcode hinzu, den Schülerinnen und Schüler in ihren eigenen Editor übernehmen und ausführen können. <b>Um den Block zu verlassen:</b> Setze den Cursor ans Ende der letzten Zeile und drücke die Pfeiltaste nach unten."
+
 msgid "adventure_duplicate"
 msgstr "Du hast bereits ein Abenteuer mit diesem Namen."
 
 msgid "adventure_empty"
 msgstr "Du hast keinen Abenteuernamen eingegeben!"
+
+msgid "adventure_exp_classes"
+msgstr "Dein Abenteuer wird in den folgenden Klassen verwendet"
+
+msgid "adventure_flagged"
+msgstr "Das Abenteuer wurde erfolgreich gemeldet."
 
 msgid "adventure_id_invalid"
 msgstr "Diese Abenteuer-ID ist ungültig."
@@ -159,8 +223,26 @@ msgstr "Ich stimme zu, dass mein Abenteuer mglw. auf Hedy veröffentlicht wird."
 msgid "adventure_updated"
 msgstr "Das Abenteuer wurde geupdatet!"
 
+msgid "adventures"
+msgstr "Abenteuer"
+
+msgid "adventures_at_level"
+msgstr "Abenteuer in Level"
+
+msgid "adventures_completed"
+msgstr "Abgeschlossene Abenteuer: {number_of_adventures}"
+
+msgid "adventures_info"
+msgstr "Jedes Hedy-Level hat eingebaute Übungen für Schülerinnen und Schüler, die wir Abenteuer nennen. Du kannst eigene Abenteuer erstellen und sie zu deinen Klassen hinzufügen. Mit eigenen Abenteuern kannst du Abenteuer gestalten, die für deine Schülerinnen und Schüler relevant und interessant sind. Weitere Informationen zum Erstellen eigener Abenteuer findest du <a href=\"/for-teachers/manual\">hier</a>."
+
 msgid "adventures_restored"
 msgstr "Die Standardabenteuer wurden wiederhergestellt."
+
+msgid "adventures_ticked"
+msgstr "Abgehakte Abenteuer"
+
+msgid "adventures_tried"
+msgstr "Ausprobierte Abenteuer"
 
 msgid "ago"
 msgstr "vor {timestamp}"
@@ -177,26 +259,74 @@ msgstr "Ein Fehler ist aufgetreten. Bitte nochmal versuchen."
 msgid "all"
 msgstr "Alle"
 
+msgid "all_rows_missing_separator"
+msgstr "Keine der Zeilen enthält ein Semikolon. Möchtest du vielleicht Passwörter automatisch erzeugen lassen? Dann klicke auf den Passwort-Schalter und erstelle die Konten noch einmal. Falls nicht, benutze in den folgenden Zeilen ein Semikolon, um Benutzernamen und Passwörter zu trennen: {rows}"
+
+msgid "allow_resubmit"
+msgstr "Erneutes Einreichen erlauben"
+
 msgid "already_account"
 msgstr "Hast du schon ein Konto?"
 
 msgid "already_program_running"
 msgstr "Es läuft bereits ein Programm, beende es zunächst."
 
+msgid "archive"
+msgstr "Archivieren"
+
+msgid "archive_class"
+msgstr "Klasse archivieren"
+
+msgid "archived"
+msgstr "Archiviert"
+
+msgid "archived_classes"
+msgstr "Archivierte Klassen"
+
 msgid "are_you_sure"
 msgstr "Bist du sicher? Du kannst diese Aktion nicht rückgängig machen."
+
+msgid "are_you_sure_soft"
+msgstr "Bist du sicher?"
 
 msgid "ask_needs_var"
 msgstr "Ab Level 2 muss `{ask}` mit einer Variable benutzt werden. Beispiel: Name `{is}` `{ask}` Wie heißt du?"
 
+msgid "available"
+msgstr "Verfügbar"
+
+msgid "available_for_students"
+msgstr "Für Schülerinnen und Schüler verfügbar"
+
+msgid "available_in"
+msgstr "Verfügbar in:"
+
+msgid "available_levels"
+msgstr "Verfügbare Level"
+
 msgid "back_to_class"
 msgstr "Gehe zurück zur Klasse"
+
+msgid "back_to_top"
+msgstr "Nach oben"
+
+msgid "background_information"
+msgstr "Hintergrundinformationen"
+
+msgid "background_information_info"
+msgstr "Alles, was du wissen musst, bevor du mit Hedy unterrichtest: die didaktischen Ideen hinter der Sprache, Tipps pro Level, häufige Fehler von Schülerinnen und Schülern und wie du damit umgehst."
 
 msgid "become_a_sponsor"
 msgstr "Werde ein Sponsor"
 
 msgid "birth_year"
 msgstr "Geburtjahr"
+
+msgid "built_in"
+msgstr "Eingebaut"
+
+msgid "built_in_adventures"
+msgstr "Eingebaute Abenteuer"
 
 msgid "by"
 msgstr "von"
@@ -216,6 +346,9 @@ msgstr "Ändere Passwort"
 msgid "cheatsheet_title"
 msgstr "Spickzettel"
 
+msgid "choose_a_voice"
+msgstr "Wähle eine Stimme"
+
 msgid "class"
 msgstr "Klasse"
 
@@ -225,8 +358,14 @@ msgstr "Du bist schon in dieser Klasse"
 msgid "class_customize_success"
 msgstr "Klasse erfolgreich angepasst."
 
+msgid "class_graph_explanation"
+msgstr "In diesem Diagramm siehst du die Anzahl der Abenteuer, die deine Schülerinnen und Schüler versucht haben (das heißt, sie haben in diesem Abenteuer sinnvoll gearbeitet), im Verhältnis zur Anzahl der Fehler und erfolgreichen Ausführungen."
+
 msgid "class_logs"
 msgstr "Aufzeichnungen"
+
+msgid "class_name"
+msgstr "Name der Klasse"
 
 msgid "class_name_duplicate"
 msgstr "Du hast bereits eine Klasse mit diesem Namen."
@@ -239,6 +378,45 @@ msgstr "Dieser Klassenname ist ungültig."
 
 msgid "class_name_prompt"
 msgstr "Bitte gib den Namen der Klasse ein"
+
+msgid "class_survey_description"
+msgstr "Wir möchten einen besseren Überblick über unsere Hedy-Nutzerinnen und -Nutzer bekommen. Mit deinen Antworten hilfst du, Hedy zu verbessern. Vielen Dank!"
+
+msgid "class_survey_later"
+msgstr "Erinnere mich morgen"
+
+msgid "class_survey_question1"
+msgstr "Wie alt sind die Schülerinnen und Schüler in deiner Klasse?"
+
+msgid "class_survey_question2"
+msgstr "Welche Sprache wird in deiner Klasse gesprochen?"
+
+msgid "class_survey_question3"
+msgstr "Wie ist das Geschlechterverhältnis in deiner Klasse?"
+
+msgid "class_survey_question4"
+msgstr "Was unterscheidet deine Schülerinnen und Schüler von anderen?"
+
+msgid "class_updated_successfully"
+msgstr "Die Klasse wurde erfolgreich aktualisiert."
+
+msgid "class_without_adventures"
+msgstr "Klasse ohne Abenteuer"
+
+msgid "class_without_adventures_explanation"
+msgstr "Erstelle eine Klasse ohne Abenteuer."
+
+msgid "classes"
+msgstr "Klassen"
+
+msgid "classes_info"
+msgstr "Erstelle eine Klasse, um den Fortschritt jeder Schülerin und jedes Schülers im Dashboard zu verfolgen, die Abenteuer anzupassen, die deine Schülerinnen und Schüler sehen, und sogar eigene hinzuzufügen! Du kannst so viele Klassen erstellen, wie du möchtest, und jede Klasse kann mehrere Lehrkräfte mit unterschiedlichen Rollen haben. Du kannst auch beliebig viele Schülerinnen und Schüler hinzufügen, aber beachte, dass jede Schülerin und jeder Schüler immer nur in einer Klasse sein kann. Weitere Informationen über Klassen findest du in der <a href=\"/for-teachers/manual\">Lehranleitung</a>."
+
+msgid "clone"
+msgstr "Klonen"
+
+msgid "cloned_times"
+msgstr "Klone"
 
 msgid "close"
 msgstr "Schließen"
@@ -255,17 +433,68 @@ msgstr "Befehl nicht mehr korrekt"
 msgid "commands"
 msgstr "Befehle"
 
+msgid "common_mistakes"
+msgstr "Häufige Fehler"
+
+msgid "configure"
+msgstr "Einstellen"
+
+msgid "configure_class"
+msgstr "Klasse einstellen"
+
+msgid "configure_class_info"
+msgstr "Hier kannst du einige Einstellungen deiner Klasse anpassen. Du kannst Abenteuer hinzufügen, löschen oder neu anordnen und Level ab einem bestimmten Datum freischalten."
+
+msgid "confirm"
+msgstr "Bestätigen"
+
+msgid "connect_guest_teacher"
+msgstr "Ich möchte mit einer Gastlehrkraft in Kontakt kommen, die ein paar Stunden geben kann"
+
+msgid "constant_variable_role"
+msgstr "Konstante"
+
+msgid "containing"
+msgstr "Enthält"
+
+msgid "content"
+msgstr "Inhalt"
+
 msgid "content_invalid"
 msgstr "Dieses Abenteuer ist ungültig."
 
+msgid "continue"
+msgstr "Weiter"
+
+msgid "contributor"
+msgstr "Mitwirkende"
+
+msgid "copy_accounts_to_clipboard"
+msgstr "In die Zwischenablage kopieren"
+
+msgid "copy_class"
+msgstr "Bestehende Klasse kopieren"
+
+msgid "copy_class_explanation"
+msgstr "Erstelle eine neue Klasse mit den Einstellungen und Abenteuern einer bestehenden Klasse. Schülerinnen und Schüler werden dabei nicht übernommen."
+
 msgid "copy_clipboard"
 msgstr "Erfolgreich in die Zwischenablage kopiert"
+
+msgid "copy_code"
+msgstr "Code kopieren"
 
 msgid "copy_link_to_share"
 msgstr "Kopiere Link zum Weitergeben"
 
 msgid "copy_mail_link"
 msgstr "Bitte kopiere diesen Link in ein neues Tab:"
+
+msgid "copy_second_teachers"
+msgstr "Die weiteren Lehrkräfte der anderen Klasse auch in diese Klasse einladen?"
+
+msgid "copy_to_editor"
+msgstr "Code in den Editor kopieren"
 
 msgid "country"
 msgstr "Land"
@@ -279,6 +508,12 @@ msgstr "Neues Konto anlegen"
 msgid "create_accounts"
 msgstr "Mehrere Konten erstellen"
 
+msgid "create_accounts_placeholder"
+msgstr "Gib die Konten ein oder füge sie aus einer Tabelle ein"
+
+msgid "create_accounts_prompt"
+msgstr "Du erstellst {number_of_accounts} Schülerkonten. Bist du sicher?"
+
 msgid "create_adventure"
 msgstr "Abenteuer erstellen"
 
@@ -291,11 +526,29 @@ msgstr "Erstelle ein Konto"
 msgid "create_student_account_explanation"
 msgstr "Mit einem Konto kannst du deine eigenen Programme speichern."
 
+msgid "create_student_accounts"
+msgstr "Schülerkonten erstellen für"
+
 msgid "create_teacher_account"
 msgstr "Erstelle ein Lehr-Konto"
 
 msgid "create_teacher_account_explanation"
 msgstr "Mit einem Lehr-Konto kannst du deine Programme speichern und die Ergebnisse deiner Schülerinnen und Schüler sehen."
+
+msgid "create_usernames_and_passwords_desc"
+msgstr "Gib pro Zeile einen Benutzernamen und ein Passwort ein, getrennt durch ein Semikolon. Wenn du die Daten in einer Tabelle mit zwei Spalten hast, kopiere den Inhalt und füge ihn hier ein."
+
+msgid "create_usernames_and_passwords_title"
+msgstr "Benutzernamen und Passwörter"
+
+msgid "create_usernames_desc"
+msgstr "Gib pro Zeile einen Benutzernamen ein oder füge sie aus einer Tabelle ein."
+
+msgid "create_usernames_title"
+msgstr "Benutzernamen"
+
+msgid "created"
+msgstr "Erstellt"
 
 msgid "creator"
 msgstr "Ersteller"
@@ -303,8 +556,14 @@ msgstr "Ersteller"
 msgid "current_password"
 msgstr "Derzeitiges Passwort"
 
+msgid "custom_adventures"
+msgstr "Eigene Abenteuer"
+
 msgid "customization_deleted"
 msgstr "Anpassungen erfolgreich gelöscht."
+
+msgid "customize"
+msgstr "Anpassen"
 
 msgid "customize_adventure"
 msgstr "Modifiziere Abenteuer"
@@ -312,24 +571,38 @@ msgstr "Modifiziere Abenteuer"
 msgid "customize_class"
 msgstr "Passe eine Klasse an"
 
+msgid "customize_levels"
+msgstr "Level anpassen"
+
+msgid "danger_zone"
+msgstr "Gefahrenzone"
+
 msgid "dash"
 msgstr "ein Gedankenstrich"
+
+msgid "debug"
+msgstr "Fehlersuche"
 
 msgid "default_401"
 msgstr "Du bist anscheinend nicht authorisiert..."
 
+msgid "default_403"
+msgstr "Diese Aktion ist anscheinend nicht erlaubt..."
+
 msgid "default_404"
 msgstr "Diese Seite konnten wir nicht finden…"
 
-#, fuzzy
 msgid "default_500"
-msgstr "Etwas ist schiefgegangen…"
+msgstr "Etwas ist schiefgegangen. Bitte melde es uns unter hello@hedy.org."
 
 msgid "delete"
 msgstr "Löschen"
 
 msgid "delete_adventure_prompt"
 msgstr "Bist du dir sicher, dass du dieses Abenteuer entfernen möchtest?"
+
+msgid "delete_class"
+msgstr "Klasse löschen"
 
 msgid "delete_class_prompt"
 msgstr "Soll die Klasse gelöscht werden?"
@@ -349,8 +622,14 @@ msgstr "Öffentliches Profil löschen"
 msgid "delete_success"
 msgstr "Programm erfolgreich gelöscht."
 
+msgid "delete_tag_prompt"
+msgstr "Bist du sicher, dass du diesen Tag löschen möchtest?"
+
 msgid "destroy_account"
 msgstr "Konto endgültig löschen"
+
+msgid "destroy_account_message"
+msgstr "Das Löschen deines Kontos kann nicht rückgängig gemacht werden. Dabei werden dein Konto und alle zugehörigen Daten entfernt, zum Beispiel dein öffentliches Profil, deine Programme, Abenteuer und Klassen. Bitte vergewissere dich, dass du fortfahren möchtest, denn diese Aktion ist endgültig."
 
 msgid "directly_available"
 msgstr "Direkt öffnen"
@@ -367,8 +646,14 @@ msgstr "Discord-Server"
 msgid "distinguished_user"
 msgstr "Ausgezeichneter Nutzer"
 
+msgid "dont_show_message_again"
+msgstr "Diese Nachricht nicht mehr anzeigen"
+
 msgid "double quotes"
 msgstr "ein doppeltes Anführungszeichen"
+
+msgid "download"
+msgstr "Herunterladen"
 
 msgid "duplicate"
 msgstr "Duplizieren"
@@ -384,6 +669,9 @@ msgstr "Abenteuer bearbeiten"
 
 msgid "edit_code_button"
 msgstr "Programm ändern"
+
+msgid "editor"
+msgstr "Code-Editor"
 
 msgid "email"
 msgstr "E-mail"
@@ -406,6 +694,9 @@ msgstr "Gib deine Antwort hier ein..."
 msgid "error_logo_alt"
 msgstr "Fehler Logo"
 
+msgid "errors"
+msgstr "Fehler"
+
 msgid "exclamation mark"
 msgstr "ein Ausrufezeichen"
 
@@ -417,6 +708,9 @@ msgstr "Dieser Benutzername wird bereits verwendet."
 
 msgid "exit_preview_mode"
 msgstr "Vorschaumodus verlassen"
+
+msgid "expand_output"
+msgstr "Ausgabe vergrößern"
 
 msgid "experience_invalid"
 msgstr "Bitte wähle eine gültige Erfahrung, nutze (Ja, Nein)."
@@ -439,8 +733,17 @@ msgstr "Dein gewähltes Lieblingsprogramm ist ungültig."
 msgid "favourite_success"
 msgstr "Dein Programm wurde als Favorit gesetzt."
 
+msgid "feedback_message_error"
+msgstr "Etwas ist schiefgelaufen, bitte versuche es später noch einmal."
+
 msgid "female"
 msgstr "weiblich"
+
+msgid "filter"
+msgstr "Filtern"
+
+msgid "flag_adventure_prompt"
+msgstr "Möchtest du dieses Abenteuer melden, damit wir prüfen, ob es angemessen ist?"
 
 msgid "float"
 msgstr "eine gebrochene Zahl"
@@ -472,11 +775,29 @@ msgstr "Allgemeine Einstellungen"
 msgid "give_link_to_teacher"
 msgstr "Gib den folgenden Link an deine Lehrerin oder deinen Lehrer weiter:"
 
+msgid "go_back"
+msgstr "Zurück"
+
 msgid "go_back_to_main"
 msgstr "Zurück zur Hauptseite"
 
+msgid "go_to_your_clone"
+msgstr "Zu deinem Klon"
+
 msgid "goto_profile"
 msgstr "Mein Profil"
+
+msgid "grading"
+msgstr "Bewertung"
+
+msgid "grading_class_info"
+msgstr "Hier siehst du die eingereichten Programme deiner Schülerinnen und Schüler."
+
+msgid "grading_table_explanation"
+msgstr "Die Tabelle zeigt die Programme, die deine Schülerinnen und Schüler eingereicht haben. Mit den Filtern kannst du nach allen oder einem bestimmten Level, Schüler oder Abenteuer filtern; der Filter wird wirksam, nachdem du auf den Button 'Filtern' geklickt hast. Mit den Buttons neben den Spaltenüberschriften kannst du die Tabelle auch sortieren."
+
+msgid "graph_title"
+msgstr "Fehler pro abgeschlossenem Abenteuer in Level {level}"
 
 msgid "hand_in"
 msgstr "Abgeben"
@@ -490,17 +811,35 @@ msgstr "Wie hast du von Hedy erfahren?"
 msgid "heard_about_invalid"
 msgstr "Bitte wähle einen gültigen Weg, wie du von uns gehört hast."
 
+msgid "hedy_introduction_slides"
+msgstr "Hedy-Einführungsfolien"
+
 msgid "hedy_logo_alt"
 msgstr "Hedy Logo"
 
 msgid "hedy_on_github"
 msgstr "Hedy auf Github"
 
+msgid "hedy_teacher_update_content"
+msgstr "Wir haben große Änderungen an den Inhalten vorgenommen, um Hedy noch besser zu machen! Das bedeutet, dass Abenteuer und Level verschoben oder entfernt worden sein können, was zu Problemen mit deinen bisherigen Klassenanpassungen führen kann.<br /><br />Um Probleme zu vermeiden und die aktuellste Version unserer Inhalte zu bekommen, klicke in der Klassentabelle auf den Button Aktualisieren. Dieser Button entfernt die veralteten Abenteuer aus deiner Klasse und fügt unsere neuen, verbesserten hinzu.<br /><br />Weitere Informationen zu den Änderungen findest du in diesem <a href='https://mailchi.mp/8fd6211e776a/8w1lcvtsd8-16537057'>Auszug aus unserem Newsletter</a>."
+
+msgid "hedy_teacher_update_title"
+msgstr "Wichtige Änderungen an Hedy"
+
 msgid "hello_logo"
 msgstr "hallo"
 
+msgid "hide_adventures"
+msgstr "Abenteuer ausblenden"
+
+msgid "hide_classes"
+msgstr "Klassen ausblenden"
+
 msgid "hide_keyword_switcher"
 msgstr "Verstecke Schlüsselwortumschalter"
+
+msgid "hide_slides"
+msgstr "Folien ausblenden"
 
 msgid "highest_level_reached"
 msgstr "Höchstes erreichtes Level"
@@ -511,14 +850,29 @@ msgstr "Ich werde noch ein wenig weiter dran arbeiten"
 msgid "image_invalid"
 msgstr "Das gewählte Bild ist ungültig."
 
+msgid "improve_translation_on_weblate"
+msgstr "Diese Übersetzung auf Weblate verbessern"
+
 msgid "incomplete_command_exception"
 msgstr "Unvollständiges Kommando"
+
+msgid "incorrect_handling_of_quotes_exception"
+msgstr "Falscher Umgang mit Anführungszeichen"
+
+msgid "incorrect_use_of_types_exception"
+msgstr "Falsche Verwendung von Typen"
 
 msgid "incorrect_use_of_variable_exception"
 msgstr "Falsche Nutzung von Variablen"
 
+msgid "indentation_exception"
+msgstr "Falsche Einrückung"
+
 msgid "input"
 msgstr "Eingabe aus `{ask}`"
+
+msgid "input_variable_role"
+msgstr "Eingabe"
 
 msgid "integer"
 msgstr "eine ganze Zahl"
@@ -529,11 +883,29 @@ msgstr "Ungültiger Link zum Beitreten zu einer Klasse."
 msgid "invalid_command_exception"
 msgstr "Ungültiges Kommando"
 
+msgid "invalid_keyword_language_comment"
+msgstr "# Die angegebene Befehlssprache ist ungültig, die Befehlssprache wurde auf Englisch gesetzt"
+
+msgid "invalid_language_comment"
+msgstr "# Die angegebene Sprache ist ungültig, die Sprache wurde auf Englisch gesetzt"
+
+msgid "invalid_level_comment"
+msgstr "# Das angegebene Level ist ungültig, das Level wurde auf Level 1 gesetzt"
+
+msgid "invalid_program_comment"
+msgstr "# Das angegebene Programm ist ungültig, bitte versuche es noch einmal"
+
 msgid "invalid_teacher_invitation_code"
 msgstr "Der Einladungscode als Lehrkraft ist ungültig. Um Lehrkraft zu werden, kontaktiere hello@hedy.org."
 
 msgid "invalid_username_password"
 msgstr "Benutzername/Passwort ist ungültig."
+
+msgid "invitations_sent"
+msgstr "Alle Einladungen wurden erfolgreich verschickt!"
+
+msgid "invite"
+msgstr "Einladen"
 
 msgid "invite_by_username"
 msgstr "Einladen mit Benutzername"
@@ -547,18 +919,26 @@ msgstr "Du hast eine Einladung zu einer Klasse erhalten"
 msgid "invite_prompt"
 msgstr "Nutzernamen eingeben"
 
+msgid "invite_teacher"
+msgstr "Lehrkraft einladen"
+
+msgid "invited_on"
+msgstr "Eingeladen am"
+
 msgid "join_class"
 msgstr "Klasse beitreten"
 
 msgid "join_prompt"
 msgstr "Zum Beitreten benötigst du ein Konto. Möchtest du dich registrieren?"
 
-#, fuzzy
 msgid "keybinding_waiting_for_keypress"
-msgstr "Warte auf Knopfdruck..."
+msgstr "Warte auf einen Tastendruck..."
 
 msgid "keyword_language_invalid"
 msgstr "Bitte wähle eine gültige Schlüsselwortsprache (wähle Englisch oder deine eigene Sprache)."
+
+msgid "landcode_phone_number"
+msgstr "Bitte gib auch die Ländervorwahl an"
 
 msgid "language"
 msgstr "Sprache"
@@ -568,6 +948,9 @@ msgstr "Bitte wähle eine gültige Sprache."
 
 msgid "languages"
 msgstr "Welche dieser Programmiersprachen hast du schonmal verwendet?"
+
+msgid "last_changed"
+msgstr "Zuletzt geändert"
 
 msgid "last_edited"
 msgstr "Zuletzt geändert"
@@ -580,6 +963,9 @@ msgstr "Nachname"
 
 msgid "leave_class"
 msgstr "Verlasse die Klasse"
+
+msgid "level"
+msgstr "Level"
 
 msgid "level_accessible"
 msgstr "Level ist offen für Schüler und Schülerinnen"
@@ -596,8 +982,23 @@ msgstr "Dieses Hedy-Level ist ungültig."
 msgid "level_not_class"
 msgstr "Dieses Level ist in deiner Klasse noch nicht verfügbar"
 
+msgid "level_title"
+msgstr "Level"
+
+msgid "levels"
+msgstr "Level"
+
+msgid "link"
+msgstr "Link"
+
+msgid "linkedin_page"
+msgstr "Hedy auf LinkedIn"
+
 msgid "list"
 msgstr "eine Liste"
+
+msgid "list_variable_role"
+msgstr "Liste"
 
 msgid "logged_in_to_share"
 msgstr "Du musst eingeloggt sein, um Programme zu speichern und zu teilen."
@@ -629,6 +1030,9 @@ msgid "mail_goodbye"
 msgstr ""
 "Programmiere weiter!\n"
 "Das Hedy-Team"
+
+msgid "mail_hello"
+msgstr "Hallo {username}!"
 
 msgid "mail_recover_password_body"
 msgstr ""
@@ -684,11 +1088,53 @@ msgstr "Abonniere den Hedy-Newsletter"
 msgid "main_subtitle"
 msgstr "Eine mitwachsende Programmiersprache"
 
+msgid "main_title"
+msgstr "Hedy"
+
+msgid "make_adventure_private"
+msgstr "Privat machen"
+
+msgid "make_adventure_private_prompt"
+msgstr "Bist du sicher, dass du dieses Abenteuer privat machen möchtest? Es ist dann für andere Lehrkräfte nicht mehr sichtbar, aber die Person, die es erstellt hat, kann es wieder teilen."
+
+msgid "make_public"
+msgstr "Öffentlich machen"
+
 msgid "make_sure_you_are_done"
 msgstr "Stelle sicher, dass du fertig bist! Du wirst dein Programm nicht mehr ändern können, nach du \"Abgeben\" geklickt hast."
 
 msgid "male"
 msgstr "männlich"
+
+msgid "manage_students"
+msgstr "Schülerinnen und Schüler verwalten"
+
+msgid "manage_students_info"
+msgstr "Hier kannst du Schülerinnen und Schüler hinzufügen, indem du Konten für sie erstellst, sie einlädst oder sie aus deiner Klasse entfernst."
+
+msgid "mistake_how_to_fix"
+msgstr "So behebst du es"
+
+msgid "mistake_what_goes_wrong"
+msgstr "Was Schülerinnen und Schüler falsch machen"
+
+msgid "more_adventures"
+msgstr "Weitere Abenteuer"
+
+msgid "more_info"
+msgstr "Weitere Informationen"
+
+msgid "more_options"
+msgstr "Weitere Optionen"
+
+msgid "multiple_keywords_warning"
+msgstr "Du versuchst, den Befehl {orig_keyword} zu benutzen, aber dieser Befehl kann mehrere Bedeutungen haben. Bitte wähle aus dieser Liste den Befehl, den du meinst, und kopiere ihn samt geschweiften Klammern in deinen Code: {keyword_list}"
+
+msgid "multiple_levels_warning"
+msgstr "Uns ist aufgefallen, dass du mehrere Level ausgewählt und Codebeispiele in dein Abenteuer eingefügt hast. Das kann Probleme bei der Syntaxhervorhebung und der automatischen Übersetzung der Befehle verursachen"
+
+msgid "mute"
+msgstr "Stumm schalten"
 
 msgid "my_account"
 msgstr "Mein Konto"
@@ -705,11 +1151,23 @@ msgstr "Meine Nachrichten"
 msgid "my_public_profile"
 msgstr "Mein öffentliches Profil"
 
+msgid "name"
+msgstr "Name"
+
+msgid "nav_hedy"
+msgstr "Hedy"
+
 msgid "nav_learn_more"
 msgstr "Mehr Infos"
 
 msgid "nav_start"
 msgstr "Willkommen"
+
+msgid "never"
+msgstr "Nie"
+
+msgid "new_class_page"
+msgstr "Neue Klasse"
 
 msgid "new_password"
 msgstr "Neues Passwort"
@@ -720,8 +1178,17 @@ msgstr "Wiederhole das neue Passwort"
 msgid "newline"
 msgstr "eine neue Zeile"
 
+msgid "newsletter"
+msgstr "Newsletter"
+
+msgid "next_adventure"
+msgstr "Nächstes Abenteuer"
+
 msgid "next_page"
 msgstr "Nächste Seite"
+
+msgid "next_student"
+msgstr "Nächster Schüler"
 
 msgid "no"
 msgstr "Nein"
@@ -732,15 +1199,32 @@ msgstr "Hast du noch kein Konto?"
 msgid "no_accounts"
 msgstr "Es gibt keine Konten zu erstellen."
 
+msgid "no_adventures_in_level"
+msgstr "Keine Abenteuer in Level"
+
+msgid "no_adventures_yet"
+msgstr "Es gibt keine öffentlichen Abenteuer, die diesen Kriterien entsprechen. Versuche, nach etwas anderem zu suchen."
+
+msgid "no_built_in_adventures_available"
+msgstr "Keine eingebauten Abenteuer verfügbar"
+
+msgid "no_custom_adventures_available"
+msgstr "Keine eigenen Abenteuer verfügbar"
+
+msgid "no_existing_class"
+msgstr "Keine bestehenden Klassen"
+
 msgid "no_more_flat_if"
 msgstr "Ab Level 8 muss die Zeile nach `{if}` mit 4 Leerzeichen beginnen."
 
-#, fuzzy
 msgid "no_programs"
-msgstr "Du hast noch kein Programm."
+msgstr "Es gibt keine Programme."
 
 msgid "no_shared_programs"
 msgstr "hat keine geteilten Programme..."
+
+msgid "no_students"
+msgstr "In dieser Klasse gibt es keine Schülerinnen und Schüler"
 
 msgid "no_such_adventure"
 msgstr "Dieses Abenteuer existiert nicht!"
@@ -757,6 +1241,12 @@ msgstr "Dieses Hedy Programm gibt es nicht!"
 msgid "no_tag"
 msgstr "Kein Tag angegeben!"
 
+msgid "no_usernames_found"
+msgstr "Es wurden keine Nutzer gefunden"
+
+msgid "not_adventure_yet"
+msgstr "Du musst zuerst einen Namen für das Abenteuer eingeben"
+
 msgid "not_enrolled"
 msgstr "Du bist anscheinend nicht für diesen Unterricht angemeldet!"
 
@@ -772,11 +1262,26 @@ msgstr "Du musst eingeloggt sein, um eine Lösung abzugeben."
 msgid "not_teacher"
 msgstr "Du bist anscheinend nicht die Lehrkraft!"
 
+msgid "not_used_in_classes"
+msgstr "Wird zurzeit in keiner Klasse verwendet. Gehe zu Für Lehrkräfte > Klassenseite > Einstellen > Level anpassen, um das Abenteuer einem Level für deine Schülerinnen und Schüler hinzuzufügen. "
+
 msgid "number"
 msgstr "eine Zahl"
 
 msgid "number_lines"
 msgstr "Anzahl an Zeilen"
+
+msgid "number_of_errors"
+msgstr "Anzahl der Fehler: {number_of_errors}"
+
+msgid "ok"
+msgstr "OK"
+
+msgid "on_this_page"
+msgstr "Auf dieser Seite"
+
+msgid "one_level_error"
+msgstr "Du musst mindestens ein Level auswählen."
 
 msgid "only_you_can_see"
 msgstr "Nur du kannst dieses Programm sehen."
@@ -789,6 +1294,9 @@ msgstr "Öffnungsdatum"
 
 msgid "opening_dates"
 msgstr "Level verwalten"
+
+msgid "option"
+msgstr "Option"
 
 msgid "or"
 msgstr "oder"
@@ -808,11 +1316,20 @@ msgstr "Andere"
 msgid "other_text"
 msgstr "Andere Programmierprache"
 
+msgid "outdated_class_warning"
+msgstr "Diese Klasse hat veraltete Inhalte."
+
 msgid "overwrite_warning"
 msgstr "Du hast bereits eine Programm mit diesem Namen, wenn du jetzt speicherst überschreibst du das Vorhandene. Bist du dir sicher?"
 
+msgid "owner"
+msgstr "Besitzer"
+
 msgid "page_not_found"
 msgstr "Die Seite konnte nicht gefunden werden!"
+
+msgid "pair_with_teacher"
+msgstr "Ich möchte gerne mit einer anderen Lehrkraft zusammenarbeiten, um Unterstützung zu bekommen"
 
 msgid "password"
 msgstr "Passwort"
@@ -844,12 +1361,20 @@ msgstr "Das Passwort wurde aktualisiert."
 msgid "passwords_six"
 msgstr "Das Passwort muss aus mindestens sechs Zeichen bestehen."
 
+msgid "passwords_too_short"
+msgstr "Passwörter müssen mindestens 6 Zeichen lang sein. Korrigiere die folgenden Passwörter, sodass sie mindestens 6 Zeichen haben: {passwords}"
+
 msgid "pending_invites"
 msgstr "Ausstehende Einladungen"
 
-#, fuzzy
 msgid "people_with_a_link"
-msgstr "Andere, die einen Link haben, können dieses Programm sehen. Es kann auch auf der Entdecke-Seite gefunden werden."
+msgstr "Andere Personen mit einem Link können dieses Programm sehen. Es erscheint auch auf deiner öffentlichen Profilseite, falls du eine hast."
+
+msgid "performance_graph"
+msgstr "Leistungsdiagramm"
+
+msgid "performance_graph_info"
+msgstr "Ein Diagramm, in dem du siehst, wie viele Abenteuer deine Schülerinnen und Schüler pro Level abgeschlossen haben und wie viele Ausführungen und Fehler sie dabei hatten."
 
 msgid "period"
 msgstr "ein Punkt"
@@ -860,17 +1385,53 @@ msgstr "Persönlicher Text"
 msgid "personal_text_invalid"
 msgstr "Dein persönlicher Text ist ungültig."
 
+msgid "phone_number"
+msgstr "Telefonnummer"
+
+msgid "pick_a_level"
+msgstr "Wähle ein Level"
+
 msgid "preferred_keyword_language"
 msgstr "Bevorzugte Schlüsselwortsprache"
 
 msgid "preferred_language"
 msgstr "Bevorzugte Sprache"
 
+msgid "prepare_a_level"
+msgstr "Ein Level vorbereiten"
+
+msgid "prepare_a_level_info"
+msgstr "Alles, was du für ein Level brauchst, an einem Ort: was darin neu ist, die Folien zum Unterrichten, das Arbeitsheft zum Austeilen und die Fehler, die deine Schülerinnen und Schüler wahrscheinlich machen werden."
+
+msgid "prepare_level"
+msgstr "Level vorbereiten"
+
+msgid "present"
+msgstr "Präsentieren"
+
 msgid "preview"
 msgstr "Vorschau"
 
+msgid "preview_as_student"
+msgstr "Klasse als Schüler ansehen"
+
+msgid "previewing_adventure"
+msgstr "Vorschau des Abenteuers"
+
+msgid "previewing_class"
+msgstr "Du siehst dir die Klasse <em>{class_name}</em> als Lehrkraft in der Vorschau an."
+
 msgid "previous_campaigns"
 msgstr "Bisherige Newsletter anzeigen"
+
+msgid "previous_page"
+msgstr "Vorherige Seite"
+
+msgid "print_accounts"
+msgstr "Drucken"
+
+msgid "print_accounts_title"
+msgstr "Schülerkonten für hedy.org"
 
 msgid "print_logo"
 msgstr "drucke"
@@ -899,6 +1460,15 @@ msgstr "Dieses Programm enthält einen Fehler, bist du dir sicher, dass du es te
 msgid "program_header"
 msgstr "Meine Programme"
 
+msgid "program_size_too_long"
+msgstr "Dein Programm darf nicht länger als {amount_lines} Zeilen sein!"
+
+msgid "program_status_accepted"
+msgstr "Programm ist angenommen"
+
+msgid "program_status_not_accepted"
+msgstr "Programm ist nicht angenommen"
+
 msgid "program_too_large_exception"
 msgstr "Programme zu groß"
 
@@ -914,8 +1484,20 @@ msgstr "Programme"
 msgid "prompt_join_class"
 msgstr "Willst du dieser Klasse beitreten?"
 
+msgid "provided_username_duplicates"
+msgstr "Du hast die folgenden Benutzernamen mehrfach angegeben: {usernames}"
+
 msgid "public"
 msgstr "Öffentlich"
+
+msgid "public_adventures"
+msgstr "Öffentliche Abenteuer durchsuchen"
+
+msgid "public_content"
+msgstr "Öffentliche Inhalte"
+
+msgid "public_content_info"
+msgstr "Hier findest du unsere öffentlichen Abenteuer. Das sind Abenteuer, die andere Lehrkräfte aus der ganzen Welt erstellt haben. Schau sie dir an und nutze sie gerne in deinem eigenen Unterricht."
 
 msgid "public_invalid"
 msgstr "Diese Einverständnisauswahl ist ungültig"
@@ -938,6 +1520,9 @@ msgstr "Zuletzt verwendete Programme"
 msgid "recover_password"
 msgstr "Passwort-Reset anfordern"
 
+msgid "reject_program"
+msgstr "Programm ablehnen"
+
 msgid "remove"
 msgstr "Löschen"
 
@@ -950,8 +1535,20 @@ msgstr "Bist du dir sicher, dass du die Modifikationen dieser Klasse entfernen m
 msgid "remove_student_prompt"
 msgstr "Soll der/die Schüler*in aus der Klasse entfernt werden?"
 
+msgid "remove_user_prompt"
+msgstr "Bestätige, dass dieser Nutzer aus der Klasse entfernt werden soll."
+
+msgid "rename_class"
+msgstr "Klasse umbenennen"
+
+msgid "rename_class_prompt"
+msgstr "Welchen Namen möchtest du dieser Klasse geben?"
+
 msgid "repair_program_logo_alt"
 msgstr "Repariere Programm Symbol"
+
+msgid "repeat_dep"
+msgstr "Ab Level 8 muss `{repeat}` mit Einrückung verwendet werden. Beispiele findest du im Reiter `{repeat}` in Level 8."
 
 msgid "repeat_match_password"
 msgstr "Das wiederholte Passwort stimmt nicht mit dem ersten überein."
@@ -967,6 +1564,9 @@ msgstr "Bist du dir sicher, dass du dieses Programm melden möchtest?"
 
 msgid "report_success"
 msgstr "Dieses Programm wurde gemeldet"
+
+msgid "request_invalid"
+msgstr "Ungültige Anfrage"
 
 msgid "request_teacher"
 msgstr "Möchtest du dich für einen Lehr-Konto bewerben?"
@@ -989,11 +1589,20 @@ msgstr "Zurücksetzen"
 msgid "reset_password"
 msgstr "Passwort zurücksetzen"
 
+msgid "restart"
+msgstr "Neu starten"
+
 msgid "retrieve_adventure_error"
 msgstr "Du darfst dieses Abenteuer nicht sehen!"
 
 msgid "retrieve_class_error"
 msgstr "Nur Lehrpersonen können Klassen laden"
+
+msgid "retrieve_tag_error"
+msgstr "Fehler beim Abrufen der Tags"
+
+msgid "role"
+msgstr "Rolle"
 
 msgid "run_code_button"
 msgstr "Programm ausführen"
@@ -1007,11 +1616,35 @@ msgstr "Du brauchst ein Konto, um deine Programme zu speichern. Möchtest du dic
 msgid "save_success_detail"
 msgstr "Programm erfolgreich gespeichert."
 
+msgid "save_turtle_drawing"
+msgstr "Zeichnung speichern"
+
+msgid "saving_language_failed"
+msgstr "Die Sprache des Abenteuers konnte nicht geändert werden."
+
 msgid "search"
 msgstr "Suche..."
 
 msgid "search_button"
 msgstr "Suche"
+
+msgid "search_results"
+msgstr "Suchergebnisse"
+
+msgid "second_teacher"
+msgstr "Weitere Lehrkraft"
+
+msgid "second_teacher_copy_prompt"
+msgstr "Bist du sicher, dass du diese Lehrkraft kopieren möchtest?"
+
+msgid "second_teacher_prompt"
+msgstr "Gib den Benutzernamen einer Lehrkraft ein, um sie einzuladen."
+
+msgid "second_teacher_warning"
+msgstr "Alle Lehrkräfte in dieser Klasse können sie anpassen."
+
+msgid "see_adventure_shared_class"
+msgstr "Du kannst dieses Abenteuer sehen, weil du die Klasse {class_name} mit {creator} teilst"
 
 msgid "see_certificate"
 msgstr "Zertifikat für {username} ansehen!"
@@ -1022,8 +1655,20 @@ msgstr "Auswahl"
 msgid "select_adventures"
 msgstr "Wähle und ordne Abenteuer"
 
+msgid "select_all"
+msgstr "Alle auswählen"
+
+msgid "select_classes"
+msgstr "Klassen auswählen"
+
+msgid "select_lang"
+msgstr "Sprache auswählen"
+
 msgid "select_levels"
 msgstr "Wähle Level"
+
+msgid "selected"
+msgstr "Ausgewählt"
 
 msgid "self_removal_prompt"
 msgstr "Bist du dir sicher, dass du die Klasse verlassen möchtest?"
@@ -1037,14 +1682,26 @@ msgstr "Diese Einladung wurde gesendet von"
 msgid "sent_password_recovery"
 msgstr "Du solltest bald eine Email mit Anweisungen zum Zurücksetzen des Passworts erhalten."
 
+msgid "set_adventure_name"
+msgstr "Welchen Namen möchtest du deinem Abenteuer geben?"
+
 msgid "settings"
 msgstr "Meine persönlichen Einstellungen"
+
+msgid "settings_header"
+msgstr "Einstellungen"
 
 msgid "share_by_giving_link"
 msgstr "Zeige dein Programm anderen, indem du ihnen den Link unten gibst:"
 
+msgid "share_with_teachers"
+msgstr "Mit Lehrkräften teilen"
+
 msgid "share_your_program"
 msgstr "Teile dein Programm"
+
+msgid "show_editor"
+msgstr "Editor anzeigen"
 
 msgid "signup_student_or_teacher"
 msgstr "Bist du Schüler(in) oder Lehrperson?"
@@ -1055,29 +1712,68 @@ msgstr "ein einfaches Anführungszeichen"
 msgid "slash"
 msgstr "ein Schrägstrich"
 
+msgid "sleeping"
+msgstr "Schläft..."
+
+msgid "slides"
+msgstr "Folien"
+
+msgid "slides_card_info"
+msgstr "Fertige Folien für jedes Hedy-Level, die du beim Unterrichten verwenden kannst. Du kannst sie direkt im Browser präsentieren."
+
+msgid "slides_for_level"
+msgstr "Folien für Level"
+
+msgid "slides_info"
+msgstr "Für jedes Level von Hedy haben wir Folien erstellt, die dir beim Unterrichten helfen. Die Folien enthalten Erklärungen zu jedem Level und Hedy-Codebeispiele, die du direkt in den Folien ausführen kannst. Die Einführungsfolien sind eine allgemeine Erklärung von Hedy. Klicke einfach auf \"Präsentieren\" und leg los! Während der Präsentation kannst du 'S' drücken, um die Notizen für Vortragende zu öffnen. Diese Notizen führen dich durch deine Stunde und geben dir Tipps zum Unterrichten."
+
+msgid "slides_level_info"
+msgstr "Präsentiere das Level, ein Konzept nach dem anderen"
+
 msgid "social_media"
 msgstr "Soziale Medien"
 
-#, fuzzy
+msgid "solution"
+msgstr "Lösung"
+
+msgid "solution_example"
+msgstr "Beispiellösung"
+
+msgid "solution_example_explanation"
+msgstr "Hier kommt die Lösung deines Abenteuers hin. Das ist nützlich, wenn du dieses Abenteuer mit anderen Lehrkräften teilen möchtest, damit sie wissen, was deine vorgeschlagene Lösung ist."
+
+msgid "some_rows_missing_separator"
+msgstr "In den folgenden Zeilen fehlt ein Semikolon, also fehlt entweder der Benutzername oder das Passwort: {rows}"
+
 msgid "something_went_wrong_keyword_parsing"
-msgstr "Es gibt einen Fehler in deinem Abenteuer, sind alle Schlüsselwörter korrekt mit { } umgeben?"
+msgstr "Es gibt einen Fehler in deinem Abenteuer. Sind alle Schlüsselwörter korrekt von { } umgeben?"
 
 msgid "space"
 msgstr "ein Leerzeichen"
 
+msgid "standard_new_class"
+msgstr "Neue Standardklasse"
+
+msgid "standard_new_class_explanation"
+msgstr "Erstelle eine Klasse mit den Abenteuern, die das Hedy-Team erstellt hat."
+
 msgid "star"
 msgstr "ein Stern"
 
-#, fuzzy
 msgid "start_learning"
-msgstr "Jetzt lernen"
+msgstr "Los geht's!"
 
-#, fuzzy
 msgid "start_teaching"
-msgstr "Jetzt lehren"
+msgstr "Konto erstellen"
 
 msgid "step_title"
 msgstr "Aufgabe"
+
+msgid "stepper_variable_role"
+msgstr "Zähler"
+
+msgid "stop"
+msgstr "Stopp"
 
 msgid "stop_code_button"
 msgstr "Programm stoppen"
@@ -1085,8 +1781,29 @@ msgstr "Programm stoppen"
 msgid "string"
 msgstr "Text"
 
+msgid "student_accounts_created"
+msgstr "Schülerkonten erfolgreich erstellt"
+
+msgid "student_adventures_table"
+msgstr "Abenteuer der Schülerinnen und Schüler"
+
+msgid "student_adventures_table_explanation"
+msgstr "Diese Tabelle zeigt die Programme, die Schülerinnen und Schüler für jedes Abenteuer in einem Level erstellt haben. Wenn du auf das Augen-Symbol klickst, siehst du die Seite des Programms; nachdem du das Programm angesehen hast, kannst du das Häkchen setzen, um es als abgeschlossen zu markieren."
+
 msgid "student_already_invite"
 msgstr "Diese(r) Schüler(in) hat bereits eine ausstehende Einladung."
+
+msgid "student_in_another_class"
+msgstr "Diese Schülerin oder dieser Schüler ist in einer anderen Klasse. Bitte sie oder ihn, alle Klassen zu verlassen, und versuche es noch einmal."
+
+msgid "student_information"
+msgstr "Informationen zu Schülerinnen und Schülern"
+
+msgid "student_information_explanation"
+msgstr "Diese Tabelle zeigt grundlegende Informationen über die Schülerinnen und Schüler in deiner Klasse. In dieser Tabelle kannst du auch mehrere Aktionen ausführen: das Passwort einer Schülerin oder eines Schülers ändern, indem du auf das Stift-Symbol klickst, die Programmseite ansehen, indem du auf das Code-Symbol klickst, und jemanden aus der Klasse entfernen, indem du auf das rote Mülleimer-Symbol klickst."
+
+msgid "student_removed_successfully"
+msgstr "Die Schülerin oder der Schüler wurde erfolgreich aus der Klasse entfernt"
 
 msgid "student_signup_header"
 msgstr "Schüler(in)"
@@ -1106,18 +1823,47 @@ msgstr "Bist du dir sicher dass du das Programm absenden willst?"
 msgid "submitted"
 msgstr "Eingereicht"
 
-#, fuzzy
 msgid "submitted_header"
-msgstr "Das ist ein bereits versendetes Programm und kann nicht mehr geändert werden."
+msgstr "Dieses Programm wurde erfolgreich eingereicht und kann nicht mehr bearbeitet werden."
 
 msgid "subscribe"
 msgstr "Abonnieren"
 
+msgid "subscribe_message"
+msgstr "Bleib auf dem Laufenden über unsere neuesten Nachrichten und Veranstaltungen, indem du unseren Newsletter abonnierst. Klicke dazu auf den Button unten. Wenn du es dir später anders überlegst, benutze den Abmeldelink in einer unserer E-Mails."
+
 msgid "subscribe_newsletter"
 msgstr "Abonniere den Newsletter"
 
+msgid "subscribed_header"
+msgstr "Du hast den Newsletter abonniert"
+
+msgid "subscribed_message"
+msgstr "Danke, dass du unseren Newsletter abonniert hast! Wir hoffen, er gefällt dir, und freuen uns über jedes Feedback auf unserem <a target=\"_blank\" href=\"https://discord.gg/8yY7dEme9r\">Discord-Server</a>. Wenn du es dir später anders überlegst, benutze den Abmeldelink in einer unserer E-Mails."
+
+msgid "successful_runs"
+msgstr "Erfolgreiche Ausführungen: {successful_runs}"
+
+msgid "successfully_subscribed"
+msgstr "Du hast unseren Newsletter erfolgreich abonniert"
+
 msgid "surname"
 msgstr "Vorname"
+
+msgid "survey_skip"
+msgstr "Nicht mehr anzeigen"
+
+msgid "survey_submit"
+msgstr "Absenden"
+
+msgid "tag_in_adventure"
+msgstr "Tag im Abenteuer"
+
+msgid "tag_input_placeholder"
+msgstr "Neuen Tag eingeben"
+
+msgid "tags"
+msgstr "Tags"
 
 msgid "teacher"
 msgstr "Lehrer"
@@ -1137,18 +1883,39 @@ msgstr "Lehrperson"
 msgid "teacher_welcome"
 msgstr "Willkommen bei Hedy! Du bist nun eine stolze BesitzerIn eines LehrerIn Kontos, welches dir erlaubt Klassen zu erstellen und Schüler einzuladen."
 
-#, fuzzy
+msgid "teachers"
+msgstr "Lehrkräfte"
+
+msgid "teaching_materials"
+msgstr "Unterrichtsmaterialien"
+
+msgid "teaching_materials_info"
+msgstr "Hier findest du Unterrichtsmaterialien."
+
 msgid "template_code"
 msgstr ""
 "Dies ist die Erklärung zu meinem Abenteuer!\n"
 "\n"
-"So kann ich einen Befehl zeigen: <code>{print}</code>\n"
+"So kann ich einen Befehl zeigen: <code>print</code>\n"
 "\n"
-"Aber manchmal möchte ich ein Stück Code wie folgt zeigen:\n"
+"Aber manchmal möchte ich ein Stück Code zeigen, zum Beispiel so:\n"
 "<pre>\n"
-"ask Wie ist dein Name?\n"
-"echo also ist dein Name \n"
+"ask Wie heißt du?\n"
+"print Du heißt also _\n"
 "</pre>"
+
+msgid "template_code_solution"
+msgstr ""
+"Das ist die Lösung meines Abenteuers!\n"
+"\n"
+"Und das ist der richtige Code:\n"
+"<pre>\n"
+"ask Wie heißt du?\n"
+"print Du heißt also answer\n"
+"</pre>"
+
+msgid "this_adventure_has_an_example_solution"
+msgstr "Dieses Abenteuer hat eine Beispiellösung"
 
 msgid "this_turns_in_assignment"
 msgstr "Dies gibt deine Lösung an deine Lehrerin oder deinen Lehrer ab."
@@ -1171,17 +1938,29 @@ msgstr "Hedy - Klasse anpassen"
 msgid "title_for-teacher"
 msgstr "Hedy - Für Lehrende"
 
+msgid "title_grade_class"
+msgstr "Klasse bewerten"
+
 msgid "title_learn-more"
 msgstr "Hedy - Mehr erfahren"
 
+msgid "title_login"
+msgstr "Hedy - Anmelden"
+
 msgid "title_my-profile"
 msgstr "Hedy - Mein Konto"
+
+msgid "title_performance_graph"
+msgstr "Leistungsdiagramm"
 
 msgid "title_privacy"
 msgstr "Hedy - Datenschutzerklärung"
 
 msgid "title_programs"
 msgstr "Hedy - Meine Programme"
+
+msgid "title_public-adventures"
+msgstr "Hedy - Öffentliche Abenteuer"
 
 msgid "title_recover"
 msgstr "Hedy - Konto wiederherstellen"
@@ -1201,6 +1980,12 @@ msgstr "Hedy - Abenteuer ansehen"
 msgid "token_invalid"
 msgstr "Dein Token ist ungültig."
 
+msgid "too_many_accounts"
+msgstr "Du kannst nicht mehr als 100 Schülerkonten erstellen."
+
+msgid "tooltip_level_locked"
+msgstr "Deine Lehrkraft hat dieses Level deaktiviert"
+
 msgid "translate_error"
 msgstr "Während der Übersetzung des Codes ist etwas schiefgegangen. Versuche, den Code auszuführen, um zu sehen, ob er einen Fehler enthält. Fehlerhafter Code kann nicht übersetzt werden."
 
@@ -1210,23 +1995,77 @@ msgstr "Hedy übersetzen"
 msgid "translator"
 msgstr "Übersetzer"
 
+msgid "turned_into_teacher"
+msgstr "Glückwunsch! Du bist jetzt erfolgreich eine Lehrkraft."
+
+msgid "unarchive"
+msgstr "Wiederherstellen"
+
+msgid "unarchive_class"
+msgstr "Klasse wiederherstellen"
+
 msgid "unauthorized"
 msgstr "Du hast keine Zugriffsrechte für diese Seite"
+
+msgid "unfavourite_confirm"
+msgstr "Bist du sicher, dass dieses Programm nicht mehr dein Lieblingsprogramm sein soll?"
+
+msgid "unfavourite_success"
+msgstr "Dein Programm ist nicht mehr dein Lieblingsprogramm."
+
+msgid "unknown_variable_role"
+msgstr "unbekannt"
 
 msgid "unsaved_class_changes"
 msgstr "Es gibt ungespeicherte Änderungen, bist du dir sicher, dass du diese Seite verlassen möchtest?"
 
+msgid "unsubmit_program"
+msgstr "Einreichung zurückziehen"
+
+msgid "unsubmit_warning"
+msgstr "Bist du sicher, dass du die Einreichung dieses Programms zurückziehen möchtest?"
+
+msgid "unsubmitted"
+msgstr "Nicht eingereicht"
+
+msgid "unsubscribed_header"
+msgstr "Du hast den Newsletter abbestellt"
+
+msgid "unsubscribed_message"
+msgstr "Schade, dass du gehst. Wenn du dich aus Versehen abgemeldet hast, kannst du dich über <a href=\"http://eepurl.com/hk77Mv\">dieses Formular</a> wieder anmelden."
+
+msgid "update"
+msgstr "Aktualisieren"
+
 msgid "update_adventure_prompt"
 msgstr "Bist du sicher, dass du dieses Abenteuer updaten möchtest?"
+
+msgid "update_class_prompt"
+msgstr "Bist du sicher, dass du die Klasse aktualisieren möchtest?"
 
 msgid "update_public"
 msgstr "Öffentliches Profil-Update"
 
+msgid "updated"
+msgstr "Aktualisiert"
+
 msgid "updating_indicator"
 msgstr "Updatet"
 
+msgid "use_custom_passwords"
+msgstr "Eigene Passwörter angeben"
+
+msgid "use_generated_passwords"
+msgstr "Passwörter automatisch erzeugen"
+
 msgid "use_of_blanks_exception"
 msgstr "Nutzung von Leerzeichen in Programmen"
+
+msgid "use_of_nested_functions_exception"
+msgstr "Verwendung verschachtelter Funktionen"
+
+msgid "used_in"
+msgstr "Verwendet in:"
 
 msgid "user"
 msgstr "Nutzer"
@@ -1237,20 +2076,110 @@ msgstr "Dieser Nutzer existiert nicht oder hat kein öffentliches Profil"
 msgid "username"
 msgstr "Benutzername"
 
+msgid "username_contains_separator"
+msgstr "Benutzernamen dürfen kein Semikolon enthalten. Möchtest du vielleicht eigene Passwörter angeben? Dann klicke auf den Passwort-Schalter und erstelle die Konten noch einmal. Falls nicht, entferne das Semikolon aus den folgenden Benutzernamen: {usernames}"
+
 msgid "username_empty"
 msgstr "Du hast keinen Nutzernamen eingegeben!"
 
 msgid "username_invalid"
 msgstr "Dein Nutzername ist ungültig."
 
+msgid "username_invalid_characters"
+msgstr "Benutzernamen dürfen nur Buchstaben, Zahlen und die Zeichen _ - . enthalten (keine Leerzeichen oder @)."
+
 msgid "username_three"
 msgstr "Der Benutzername muss mindestens aus drei Zeichen bestehen."
+
+msgid "usernames_invalid_characters"
+msgstr "Benutzernamen dürfen nur Buchstaben, Zahlen und die Zeichen _ - . enthalten (keine Leerzeichen oder @). Korrigiere die folgenden Benutzernamen: {usernames}"
+
+msgid "usernames_too_short"
+msgstr "Benutzernamen müssen mindestens 3 Zeichen lang sein. Korrigiere die folgenden Benutzernamen, sodass sie 3 oder mehr Zeichen haben: {usernames}"
+
+msgid "usernames_unavailable"
+msgstr "Die folgenden Benutzernamen sind nicht verfügbar: {usernames}. Du kannst ähnliche Konten erstellen, zum Beispiel indem du einen Unterstrich oder deinen Klassennamen anhängst."
+
+msgid "view_adventures"
+msgstr "Abenteuer ansehen"
+
+msgid "view_classes"
+msgstr "Klassen ansehen"
 
 msgid "view_program"
 msgstr "Programm ansehen"
 
+msgid "view_slides"
+msgstr "Folien ansehen"
+
+msgid "waiting_for_submit"
+msgstr "Wartet auf Einreichung"
+
+msgid "walker_variable_role"
+msgstr "Läufer"
+
+msgid "weblate_modal_text"
+msgstr "Die Übersetzungen von Hedy werden von der Community gepflegt und können über die Plattform Weblate aktualisiert werden. Weitere Informationen zum Übersetzen findest du im <a href=\"https://github.com/hedyorg/hedy/wiki/Hedy-Translation-Tutorial\" target=\"_blank\" rel=\"noopener\">Hedy-Übersetzungstutorial</a>. Danke für deine Mithilfe!"
+
+msgid "website"
+msgstr "Website"
+
+msgid "what_is_new_in_level"
+msgstr "Was ist neu in diesem Level?"
+
 msgid "what_is_your_role"
 msgstr "Was ist deine Rolle?"
+
+msgid "work_in_progress"
+msgstr "In Arbeit"
+
+msgid "workbook"
+msgstr "Arbeitsheft"
+
+msgid "workbook_circle_question_text"
+msgstr "**Frage**: Kreise {goal} in diesem Code ein:"
+
+msgid "workbook_circle_question_title"
+msgstr "Zuordnen"
+
+msgid "workbook_define_question_text"
+msgstr "**Frage**: Was bedeutet {word}?"
+
+msgid "workbook_define_question_title"
+msgstr "Erklären"
+
+msgid "workbook_input_question_text"
+msgstr "**Frage**: Welcher Codeschnipsel hat diese Ausgabe erzeugt?"
+
+msgid "workbook_input_question_title"
+msgstr "Eingabe"
+
+msgid "workbook_level_info"
+msgstr "Übungen zum Ausdrucken, für die Arbeit ohne Bildschirm"
+
+msgid "workbook_multiple_choice_question_text"
+msgstr "**Frage**: Ist dieser Code richtig oder enthält er einen Fehler?"
+
+msgid "workbook_multiple_choice_question_title"
+msgstr "Auswählen"
+
+msgid "workbook_open_question_title"
+msgstr "Offene Frage"
+
+msgid "workbook_output_question_text"
+msgstr "**Frage**: Was ist die Ausgabe dieses Codes?"
+
+msgid "workbook_output_question_title"
+msgstr "Ausgabe"
+
+msgid "workbooks"
+msgstr "Arbeitshefte"
+
+msgid "workbooks_info"
+msgstr "Übungen zum Ausdrucken für jedes Level, damit deine Schülerinnen und Schüler das Lesen und Schreiben von Hedy-Code auch ohne Computer üben können."
+
+msgid "written_by"
+msgstr "Geschrieben von"
 
 msgid "year_invalid"
 msgstr "Bitte ein Jahr zwischen 1900 und {current_year} eingeben."
