@@ -1,9 +1,1347 @@
 levels:
-    1: {}
-    2: {}
-    3: {}
-    4: {}
-    5: {}
-    6: {}
-    7: {}
-    8: {}
+    1:
+        intro: |-
+            ### Ausgeben und Eingabe
+            Am Ende dieser Lektion kannst du:
+            * Code schreiben, der Text ausgibt
+            * Eine Geschichte mit Eingabe erstellen
+        exercises:
+        -   contents: |-
+                ### Übungen
+                Ein Computer macht nicht einfach von selbst etwas. Du musst einem Computer immer eine Aufgabe geben. So eine Aufgabe nennt man Befehl. Um Text auszugeben, benutzen wir den Befehl `print`.
+
+                ### Text ausgeben
+                Auf dem Bildschirm hast du gerade den Befehl `print` gesehen.
+                Ein `print`-Befehl gibt ein Wort aus, wenn es zwischen Anführungszeichen steht. Zum Beispiel `print hallo`.
+                #### Übung 1: Sage die Ausgabe vorher
+            type: text
+        -   code: "print Hallo zusammen"
+            answer: "Hallo zusammen"
+            lines: 1
+            type: output
+        -   code: "print Guten Morgen"
+            answer: "Guten Morgen"
+            lines: 1
+            type: output
+        -   new-page
+        -   contents: |-
+                #### Übung 2: Fehler?
+                Manchmal schleicht sich ein Fehler in deinen Code. Das ist nicht schlimm, aber dann kann Hedy deinen Code nicht richtig lesen.
+                Welche dieser Programme sind deiner Meinung nach falsch?
+            type: text
+        -   code: "prnt Hallo zusammen!"
+            answer: "Falsch"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: "print print"
+            answer: "Richtig"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   contents: |-
+                ### Nach einer Eingabe fragen
+
+                Nur Text ist ein bisschen langweilig. Du kannst in Hedy auch nach einer _Eingabe_ fragen. Eine Eingabe ist Text, den du dem Computer gibst.
+                Der Computer merkt sich diesen Text und kann ihn dir später zeigen.
+                Dieser Code zeigt die Frage 'Wie heißt du?'
+
+                ```hedy
+                ask Wie heißt du?
+                ```
+
+                ### Die Eingabe zeigen
+
+                Der ask-Befehl speichert die Antwort, aber zeigt sie noch nicht an. Dafür brauchst du den Befehl `echo`. `echo` zeigt die Antwort am Ende des Satzes.
+                So:
+
+                ```hedy
+                ask wie heißt du?
+                echo du heißt also:
+                ```
+
+                Wenn jemand namens Olivia diesen Code benutzen würde, wäre die Ausgabe:
+
+                ```
+                du heißt also: Olivia
+                ```
+
+                Denk daran, dass der Computer den Text genau so ausgibt, wie du ihn eingegeben hast. Also mit dem Doppelpunkt und der gleichen Groß- und Kleinschreibung!
+
+                #### Übung 3: Sage die Ausgabe vorher
+
+                Sage die Ausgabe dieser Programme vorher. Tu so, als hättest du deinen eigenen Namen eingegeben.
+            type: text
+        -   code: |-
+                ask wie heißt du?
+                echo du heißt also:
+            answer: "du heißt also: **Name**"
+            lines: 2
+            type: output
+        -   code: |-
+                ask Wie heißt du?
+                echo Schön, dich kennenzulernen,
+            answer: "Schön, dich kennenzulernen, **Name**"
+            lines: 2
+            type: output
+        -   contents: |-
+                #### Übung 4: Programmierwörter
+
+                In jeder Lektion lernen wir neue Wörter, auch in dieser. Weißt du, was diese Begriffe bedeuten? Erkläre sie mit deinen eigenen Worten.
+            type: text
+        -   answer: "Eine Aufgabe, die du dem Computer gibst, z. B. print."
+            lines: 1
+            type: define
+            word: Befehl
+        -   answer: "Was du in den Computer eintippst, wenn Hedy ein ask-Fenster zeigt"
+            lines: 1
+            type: define
+            word: Eingabe
+        -   answer: "Was Hedy im rechten Bildschirm zeigt, nachdem du auf den Knopf 'Code ausführen' gedrückt hast."
+            lines: 1
+            type: define
+            word: Ausgabe
+        -   contents: |-
+                #### Übung 5: Befehle
+
+                Wir haben bisher 3 Befehle gelernt: `print`, `ask` und `echo`. Was machen sie? Erkläre es mit deinen eigenen Worten.
+            type: text
+        -   answer: "Zeigt Text auf dem Bildschirm."
+            lines: 1
+            type: define
+            word: der Befehl `print`
+        -   answer: "Fragt den Benutzer nach einer Eingabe."
+            lines: 1
+            type: define
+            word: der Befehl `ask`
+        -   answer: "Wiederholt die Eingabe des Benutzers."
+            lines: 1
+            type: define
+            word: der Befehl `echo`
+    2:
+        intro: |-
+            ### Variablen
+            Am Ende dieser Lektion kannst du:
+            * Etwas in einer Variable speichern
+            * Eine Geschichte oder Zeichnung mit Variablen erstellen
+        exercises:
+        -   code: |-
+                name is Mo
+                print name
+            contents: |-
+                ### Variablen benutzen
+
+                Du hast gerade den Befehl `is` auf dem Bildschirm gesehen.
+                Ein `is`-Befehl speichert etwas im Speicher des Computers und gibt ihm einen Namen. Das nennen wir eine Variable.
+                Was in der Variable gespeichert ist, nennt man den Wert der Variable.
+            type: text
+        -   contents: |-
+                #### Übung 1: Markiere das richtige Stück Code
+            type: text
+        -   code: |-
+                name is Hedy
+                print Hallo name
+                alter is 17
+                print Du bist alter Jahre alt
+            answer: "In allen Zeilen"
+            goal: Variablen
+            type: circle
+        -   code: |-
+                name is Hedy
+                print Hallo name
+                alter is 17
+                print Du bist alter Jahre alt
+            answer: "Zeile 1 & 3"
+            goal: Stellen, an denen die Variable **gesetzt wird**
+            type: circle
+        -   code: |-
+                name is Hedy
+                print Hallo name
+                alter is 17
+                print Du bist alter Jahre alt
+            answer: "Zeile 2 und 4"
+            goal: Stellen, an denen die Variablen **benutzt werden**
+            type: circle
+        -   contents: |-
+                #### Übung 2: Sage die Ausgabe vorher
+                Tipp: Fällt es dir schwer, die Ausgabe vorherzusagen? Folge diesen Schritten:
+
+                1. Markiere die Stelle, an der eine Variable gesetzt wird
+                2. Markiere die Stelle, an der eine Variable benutzt wird
+                3. Zeichne eine Linie zwischen diesen beiden Stellen
+                4. Schreibe den Wert (was nach `is` kommt) an die Stelle, an der die Variable benutzt wird.
+            type: text
+        -   code: |-
+                name is Mo
+                print Gut gemacht name!
+            answer: "Gut gemacht Mo!"
+            lines: 1
+            type: output
+        -   code: |-
+                name is Mo
+                print Gut gemacht Mo!
+            answer: "Gut gemacht Mo!"
+            lines: 1
+            type: output
+        -   code: |-
+                vorname is Layla
+                print Guten Morgen vorname!
+            answer: "Guten Morgen Layla!"
+            lines: 1
+            type: output
+        -   contents: |-
+                #### Übung 3: Fehler?
+                Lies die Programme sorgfältig. Welche sind richtig?
+            type: text
+        -   code: |-
+                nachname is Johnson
+                print Guten Morgen nachname!
+            answer: "Richtig"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                name is
+                print Guten Morgen, name!
+            answer: "Falsch. Name wird nicht gesetzt."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                name is Johnson
+                print Guten Morgen Herr name!
+                print Hallo Herr name!
+            answer: "Richtig. Du darfst eine Variable mehrmals benutzen."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                name is ask Wie heißt du?
+            contents: |-
+                ### Nach einer Eingabe fragen
+
+                Nur Text zu speichern ist nicht sehr nützlich. In Level 1 haben wir den Code `ask` gesehen.
+
+                Ab jetzt darfst du `ask` mit `is` kombinieren, so:
+            type: text
+        -   code: |-
+                name is ask Wie heißt du?
+                print du heißt also: name
+            contents: |-
+                ### Die Eingabe zeigen
+                Mit Variablen brauchen wir `echo` nicht mehr. Benutze einfach `print`, um die Antwort zu zeigen.
+            type: text
+        -   contents: |-
+                Wenn jemand namens Olivia diesen Code benutzen würde, wäre die Ausgabe: `du heißt also: Olivia`
+                #### Übung 4: Sage die Ausgabe vorher
+                Sage die Ausgabe dieser Programme vorher. Tu so, als hättest du deinen eigenen Namen benutzt.
+            type: text
+        -   code: |-
+                name is ask Wie heißt du?
+                print du heißt also: name
+            answer: "du heißt also: **Name**"
+            lines: 1
+            type: output
+        -   code: |-
+                stimmung is ask Wie geht es dir heute?
+                print Du fühlst dich heute also stimmung
+            answer: "Du fühlst dich heute also **stimmung**"
+            lines: 1
+            type: output
+        -   contents: |-
+                #### Übung 5: Programmierwörter
+                Wir haben in diesem Level einige neue Wörter gelernt! Erkläre sie mit deinen eigenen Worten.
+            type: text
+        -   answer: "Ein Name, den du etwas gibst, zum Beispiel einem Nachnamen oder einem Alter."
+            lines: 1
+            type: define
+            word: Variable
+        -   answer: "Was in einer Variable gespeichert ist, zum Beispiel Andreas oder 12."
+            lines: 1
+            type: define
+            word: Wert
+        -   answer: "Du kannst eine Variable mit einem `is`-Befehl setzen"
+            lines: 1
+            type: define
+            word: setzen
+        -   answer: "Ein Programm, bei dem ein Benutzer eine Eingabe machen kann."
+            lines: 1
+            type: define
+            word: interaktiv
+        -   contents: |-
+                #### Übung 6: Befehle
+                Wir haben neue Befehle gelernt: `is` und `is ask` zusammen. Was machen sie? Erkläre es mit deinen eigenen Worten.
+            type: text
+        -   answer: "Einen Wert (nach dem `is`) in einer Variable (vor dem `is`) speichern"
+            lines: 1
+            type: define
+            word: der Befehl `is`
+        -   answer: "Den Benutzer nach einer Eingabe fragen und sie in einer Variable speichern."
+            lines: 1
+            type: define
+            word: der Befehl `is ask`
+    3:
+        intro: |-
+            ### Listen und Zufall
+            Am Ende dieser Lektion kannst du:
+            * Mehrere Dinge in einer Variable speichern, das nennt man eine Liste.
+            * Eine Geschichte erstellen, in der zufällige Dinge passieren.
+            * Eine Zeichnung erstellen, in der zufällige Dinge gezeichnet werden.
+        exercises:
+        -   code: |-
+                freunde is Mo, Layla, Danny
+                print Heute besuche ich freunde at random
+            contents: |-
+                ### Variablen
+                Du hast gerade gesehen, wie der Befehl `is` mit einer Liste benutzt wird.
+                Genau wie bei einer normalen Variable benutzen wir `is`, um etwas zu speichern.
+            type: text
+        -   contents: |-
+                #### Übung 1: Markiere das richtige Stück Code
+            type: text
+        -   code: |-
+                heute is montag
+                klassen is 1HC, 1HB, 1HA
+                räume is 011, 304, 305, 501
+            answer: "klassen und räume"
+            goal: Listen
+            type: circle
+        -   code: |-
+                klassen is 1HC, 1HB, 1HA
+                print Heute hat klassen at random frei!
+            answer: "Das Ende von Zeile 2"
+            goal: Stelle(n), an denen Text aus einer Liste benutzt wird
+            type: circle
+        -   contents: |-
+                #### Übung 2: Sage die Ausgabe vorher
+                Fällt es dir schwer? Benutze wieder diese Schritte, um die Ausgabe der Variable vorherzusagen.
+                1. Markiere die Stelle, an der eine Variable gesetzt wird
+                2. Markiere die Stelle, an der eine Variable benutzt wird
+                3. Zeichne eine Linie zwischen diesen beiden Stellen
+                4. Wähle ein zufälliges Element aus der Liste, wenn `at` `random` benutzt wird.
+            type: text
+        -   code: |-
+                lehrkräfte is Hermans, Merbis, Bagci, Senkal
+                print Heute unterrichtet dich lehrkräfte at random!
+            answer: Heute unterrichtet dich **wähle eine Lehrkraft**!
+            lines: 1
+            type: output
+        -   code: |-
+                lehrkräfte is Hermans, Merbis, Bagci, Senkal
+                print Die Lehrkraft heute ist Hermans.
+            answer: Die Lehrkraft heute ist Hermans.
+            lines: 1
+            type: output
+        -   code: |-
+                wetter is sonnig, regnerisch, bewölkt, stürmisch
+                print Was für ein schönes Wetter heute!
+            answer: Was für ein schönes Wetter heute!
+            lines: 1
+            type: output
+        -   contents: |-
+                #### Übung 3: Fehler?
+                Lies die Programme sorgfältig. Welche sind richtig?
+            type: text
+        -   code: |-
+                toll is Kiesel, Steine, Felsbrocken
+                print Ich liebe Programmieren! Es ist toll!
+            answer: "Falsch. Du kannst keine Liste ausgeben"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                lehrkräfte is Hermans
+                print Heute ist es lehrkräfte at random
+            answer: "Falsch. lehrkräfte ist keine Liste"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                lehrkräfte is sonnig, regnerisch, bewölkt, stürmisch
+                print Heute ist es lehrkräfte at random
+            answer: "Richtig, dem Computer ist egal, ob der Variablenname einen Sinn ergibt."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   contents: |-
+                ## Abenteuer
+                Jetzt ist ein guter Zeitpunkt, um mit diesen Abenteuern anzufangen:
+                Einführung
+                Zufall
+                Würfel
+                Schere, Stein, Papier
+                Musik
+                Wahrsagerin
+                Restaurant
+                Spukhaus
+                Abwasch
+            type: text
+        -   code: |-
+                antworten is ja, nein, vielleicht
+                print Die Antwort ist antworten at random
+            contents: |-
+                ### Listen anpassen
+
+                Bis jetzt haben wir unsere Listen immer am Anfang eines Programms festgelegt.
+            type: text
+        -   code: |-
+                tiere is 🐿, 🦔, 🦇, 🦉
+                tier is ask Was hat dieses Geräusch gemacht?
+                add tier to tiere
+                print Es war... tiere at random
+            contents: |-
+                Aber manchmal möchtest du, dass dein Benutzer Elemente zur Liste hinzufügt.
+                Dafür kannst du den Befehl `add to` benutzen. Mit `remove from` kannst du auch Elemente aus der Liste entfernen.
+            type: text
+        -   contents: |-
+                #### Übung 4: Richtig oder falsch?
+            type: text
+        -   code: |-
+                buchstaben is a,b,c,d
+                remove a to buchstaben
+            answer: "Falsch. Es heißt `remove from`, nicht `remove to`."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                essen is Pizza, Pommes, Tacos
+                remove Burger from essen
+            answer: "Richtig, du darfst etwas entfernen, das nicht auf der Liste steht. Aber es ergibt keinen Sinn"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                essen is Pizza, Pommes, Tacos
+                add Pizza to essen
+            answer: "Richtig, du darfst etwas zweimal oder mehrmals auf eine Liste setzen."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   contents: |-
+                #### Übung 5: Schreibe den Code
+                Schau dir die Ausgabe genau an und schreibe einen passenden Code dazu.
+                **Achte darauf, dass dein Code mindestens eine zufällige Auswahl enthält, benutze also nicht nur print!**
+            type: text
+        -   output: |-
+                Willkommen beim Bingo-Abend!
+                Die 3 Glückszahlen sind:
+                5 und 3 und 10
+            answer: |-
+                zahlen is 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                print Willkommen beim Bingo-Abend!
+                print Die 3 Glückszahlen sind:
+                print zahlen at random und print zahlen at random und print zahlen at random
+            type: input
+        -   output: |-
+                Wir schauen heute Abend einen Film.
+                Wir nehmen: Alles steht Kopf
+            answer: |-
+                filme is Avengers, Barbie, Alles steht Kopf
+                print Wir schauen heute Abend einen Film.
+                print Wir nehmen: filme at random
+            type: input
+        -   contents: |-
+                #### Übung 6: Programmierwörter
+                Wir haben wieder einige neue Programmierwörter gelernt! Erkläre sie mit deinen eigenen Worten.
+            type: text
+        -   answer: "Eine Variable, in der mehrere Werte gespeichert sind"
+            lines: 1
+            type: define
+            word: Liste
+        -   answer: "Vom Computer ausgewählt."
+            lines: 1
+            type: define
+            word: zufällig
+        -   answer: "etwas auf eine Liste setzen"
+            lines: 1
+            type: define
+            word: hinzufügen
+        -   contents: |-
+                #### Übung 7: Befehle
+                Der Befehl `is` hat sich in diesem Level verändert und wir haben einige neue Befehle gelernt.
+                Was machen sie? Erkläre es mit deinen eigenen Worten.
+            type: text
+        -   answer: "Den Wert (nach dem is) in einer Variable oder Liste (vor dem is) speichern"
+            lines: 1
+            type: define
+            word: "Der Befehl `is` (Achtung: `is` kann jetzt mehrere Dinge!)"
+        -   answer: "Fügt ein Element zu einer Liste hinzu. Das sieht so aus: add element to liste"
+            lines: 1
+            type: define
+            word: "Der Befehl `add to` "
+        -   answer: "Entfernt ein Element aus einer Liste. Das sieht so aus: remove element from liste"
+            lines: 1
+            type: define
+            word: "Der Befehl `remove from` "
+        -   answer: "Wählt ein zufälliges Element aus einer Liste."
+            lines: 1
+            type: define
+            word: "Der Befehl `at random` "
+        -   contents: |-
+                #### Was ist deine Meinung?
+            type: text
+        -   text: "Welche Übung hat dir in diesem Level am besten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir an dieser Übung gefallen?"
+            lines: 5
+            type: question
+        -   text: "Welche Übung hat dir in diesem Level am wenigsten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir an dieser Übung nicht gefallen?"
+            lines: 5
+            type: question
+    4:
+        intro: |-
+            ## Anführungszeichen
+            Am Ende dieser Lektion kannst du:
+            * verstehen, warum beim Programmieren Anführungszeichen nötig sind.
+            * Anführungszeichen an die richtigen Stellen setzen.
+            * Fehlermeldungen über falsch benutzte Anführungszeichen verstehen.
+        exercises:
+        -   code: |-
+                freund is ask 'Wie heißt du?'
+                print 'Cool! Ich gehe ins Einkaufszentrum mit ' freund
+            contents: |-
+                ### Anführungszeichen
+
+                Wir haben gelernt, Anführungszeichen zu benutzen, wenn ein Text genau so auf dem Bildschirm erscheinen soll.
+                Wir benutzen Anführungszeichen bei `print` und `ask`.
+            type: text
+        -   contents: |-
+                #### Übung 1: Vervollständige den Code.
+                Mach diese Übung in zwei Schritten:
+                1. Setze die Anführungszeichen richtig in den Code.
+                2. Geschafft? Dann sage die Ausgabe dieses Codes vorher.
+            type: text
+        -   code: |-
+                print Hallo zusammen!
+                print Willkommen bei Hedy
+            answer: |-
+                Hallo zusammen!
+                Willkommen bei Hedy
+            lines: 2
+            type: output
+        -   contents: |-
+                Vergiss nicht, beide Schritte dieser Übung zu machen. Setze die Anführungszeichen auf der linken Seite und den Code auf der rechten Seite.
+            type: text
+        -   code: |-
+                name is Hermans
+                klassenraum is 305
+                print Die heutige Stunde ist bei name in Raum klassenraum!
+            answer: "Die heutige Stunde ist bei Hermans in Raum 305!"
+            lines: 1
+            type: output
+        -   code: |-
+                lehrkräfte is Hermans, Merbis, Bagci, Senkal
+                print Heute unterrichtet lehrkräfte at random.
+            answer: "Heute unterrichtet Hermans"
+            lines: 1
+            type: output
+        -   code: |-
+                toll is Kiesel, Steine, Felsbrocken
+                print Ich liebe Programmieren! Es ist toll!
+            answer: "Ich liebe Programmieren! Es ist toll"
+            lines: 1
+            type: output
+        -   code: |-
+                print Schönes Wetter heute!
+                name is Bozo
+            answer: "Schönes Wetter heute!"
+            lines: 1
+            type: output
+        -   contents: |-
+                #### Übung 2: Fehler?
+                Lies die Programme sorgfältig. Welche sind richtig?
+            type: text
+        -   code: "print 'Ich geh's morgen in den Zoo'"
+            answer: "Falsch. Du kannst keinen Apostroph benutzen, wenn du die einfachen Anführungszeichen benutzt."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: "print 'Ich habe im Zoo ein Lama gesehen"
+            answer: "Falsch. Du brauchst Anführungszeichen am Ende des Satzes."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                print "Ich glaub, ich füttre jetzt's Lama"
+            answer: "Richtig! Du kannst den Apostroph benutzen, wenn du die doppelten Anführungszeichen benutzt."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                print 'Das Lama ist einfach auf die Straße gelaufen'
+                print "Was für ein Abenteuer"
+            answer: "Richtig! Du musst nicht in jedem Satz die gleichen Anführungszeichen benutzen, aber wir empfehlen es trotzdem"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   contents: |-
+                #### Ask
+                Denk daran, auch nach `ask` Anführungszeichen zu benutzen!
+
+                #### Übung 3: Fehler?
+                Lies die Programme sorgfältig! Welche sind richtig?
+            type: text
+        -   code: "ask 'Siehst du die zwei Kaninchen da?'"
+            answer: "Falsch. Denk daran, bei ask eine Variable zu benutzen!"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: "name is ask 'Wie heißt du"
+            answer: "Falsch. Du brauchst ein Paar Anführungszeichen."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                besitzer is ask "Wem gehört's Wasserschwein: Jack oder Lucy?"
+            answer: "Richtig."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                besitzer is ask "Wem gehört's Wasserschwein: Jack oder Lucy?"
+                print 'Es ist besitzer'
+            answer: "Falsch. Das Wort besitzer wird ausgegeben, nicht der Wert der Variable"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   contents: |-
+                #### Übung 4: Schreibe den Code
+                Schau dir die Ausgabe an und denk dir einen passenden Code aus.
+            type: text
+        -   output: |-
+                Willkommen beim Bingo-Abend!
+                Hier kommt die erste Zahl...!
+            answer: |-
+                print 'Willkommen beim Bingo-Abend!'
+                print 'Hier kommt die erste Zahl...!'
+            type: input
+        -   output: |-
+                Wir gehen heute Abend ins Kino
+                Auf welche Art von Film hast du Lust?
+            answer: |-
+                print 'Wir gehen heute Abend ins Kino'
+                film is ask 'Auf welche Art von Film hast du Lust?'
+            type: input
+        -   contents: |-
+                #### Übung 5: Programmierwörter
+                Wir haben einige neue Programmierwörter gelernt! Erkläre sie mit deinen eigenen Worten.
+            type: text
+        -   answer: "Zeichen wie Apostrophe, die du benutzt, um etwas auszugeben oder zu fragen."
+            lines: 1
+            type: define
+            word: Anführungszeichen
+        -   answer: "Du benutzt Anführungszeichen, wenn du den Text genau so auf dem Bildschirm ausgeben willst"
+            lines: 1
+            type: define
+            word: Wie benutzt man Anführungszeichen in Hedy?
+        -   contents: |-
+                #### Übung 6: Befehle
+                Wir haben in Level 4 auch einige neue Befehle gelernt.
+            type: text
+        -   answer: "Leert den Bildschirm"
+            lines: 1
+            type: define
+            word: der Befehl `clear`
+        -   answer: "ändert die Farbe der Schildkröte"
+            lines: 1
+            type: define
+            word: der Befehl `color`
+        -   contents: "#### Was denkst du?"
+            type: text
+        -   text: "Welche Übung hat dir in diesem Level am besten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran gefallen?"
+            lines: 5
+            type: question
+        -   text: "Welche Übung hat dir in diesem Level am wenigsten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran nicht gefallen?"
+            lines: 5
+            type: question
+    5:
+        intro: |-
+            ## if else
+            Am Ende dieser Lektion kannst du:
+            * den Computer auf unterschiedliche Eingaben reagieren lassen.
+        exercises:
+        -   code: |-
+                freund is ask "Wie heißt du?"
+                if freund is Yasmine print "Hallo Yasmine!" else print "Nein, dich hab' ich nicht gemeint!"
+            contents: |-
+                ### Entscheidungen treffen
+                Bis jetzt hat Hedy immer jede einzelne Codezeile ausgeführt. Ab jetzt kannst du mit einem `if` dafür sorgen, dass bestimmte Zeilen nur in bestimmten Fällen ausgeführt werden.
+                Der Code, der nach dem `if` kommt, heißt Bedingung.
+                In diesem Beispiel ist die Bedingung `freund is Yasmine`.
+            type: text
+        -   contents: |-
+                #### Übung 1: Markiere die Bedingungen
+                Was ist eine Bedingung? Markiere die Bedingungen in den folgenden Programmen!
+            type: text
+        -   code: |-
+                heute is ask 'Welcher Tag ist heute?'
+                if heute is freitag print 'Juhu' else print 'Nein'
+            answer: "heute is freitag"
+            goal: die Bedingung
+            type: circle
+        -   code: |-
+                heute is ask 'Welcher Tag ist heute?'
+                if heute is samstag print 'Heute ist keine Schule!'
+                else print 'Du musst zur Schule gehen'
+            answer: "heute is samstag"
+            goal: die Bedingung
+            type: circle
+        -   code: |-
+                alter is ask 'Wie alt bist du?'
+                if alter is 16 print 'Perfekt'
+                else print 'Du bist zu jung!'
+            answer: "alter is 16"
+            goal: die Bedingung
+            type: circle
+        -   contents: |-
+                #### Übung 2: Markiere die richtigen Zeilen
+                Welcher Code wird ausgeführt? Markiere nur diese Teile.
+                Tu so, als wäre heute Freitag und du wärst 12 Jahre alt.
+            type: text
+        -   code: |-
+                heute is ask 'Welcher Tag ist heute?'
+                if heute is freitag print 'Juhu' else print 'Nein'
+            answer: "print 'Juhu'"
+            goal: der Code, der **ausgegeben** wird
+            type: circle
+        -   code: |-
+                heute is ask 'Welcher Tag ist heute?'
+                if heute is samstag print 'Heute ist keine Schule!'
+                else print 'Du musst zur Schule gehen'
+            answer: "print 'Du musst zur Schule gehen'"
+            goal: der Code, der **ausgegeben** wird
+            type: circle
+        -   code: |-
+                alter is ask 'Wie alt bist du?'
+                if alter is 16 print 'Perfekt'
+                else print 'Du bist zu jung!'
+            answer: "print 'Du bist zu jung!'"
+            goal: der Code, der **ausgegeben** wird
+            type: circle
+        -   contents: |-
+                #### Übung 3: Fehler?
+                Lies die Programme sorgfältig! Welche sind richtig?
+            type: text
+        -   code: |-
+                alter is ask 'Wie alt bist du?'
+                if alter is 16 print 'Genau richtig!' else 'Du bist zu jung!'
+            answer: "Falsch. Nach `else` fehlt ein `print`"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                tier is ask 'Was für ein Tier ist das?'
+                if tier is Lama print 'Määäääh'
+            answer: "Richtig! Du brauchst nicht immer ein `else`"
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: "print \"Ich freu' mich so!\""
+            answer: "Richtig! Du kannst den Apostroph benutzen, wenn du die doppelten Anführungszeichen benutzt."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                if name Hedy
+                print 'Programmieren macht Spaß!'
+            answer: "Falsch. In der ersten Zeile muss ein `is` stehen."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                ask 'Auf welche Schule gehst du?'
+                if schule is LK print 'Ja!'
+            answer: "Falsch. In der ersten Zeile gibt es keine Variable."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                anzahl is ask "Wie viele Wasserschweine sind da drüben?"
+                if anzahl is 5 print 'Da drüben sind anzahl Wasserschweine.'
+            answer: "Falsch. Die Variable anzahl wird als Text ausgegeben."
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   contents: |-
+                #### Übung 4: Sage die Ausgabe vorher
+                Was wird die Ausgabe dieser Programme sein?
+                Achtung! Manchmal wird in einem Programm `random` benutzt. Dann kannst du selbst ein zufälliges Element auswählen.
+                Das bedeutet, dass mehrere Antworten richtig sein können!
+            type: text
+        -   code: |-
+                lehrkräfte is Hermans, Merbis, Bagci, Senkal
+                lehrkraft is lehrkräfte at random
+                if lehrkraft is Hermans print 'Hurra!'
+            answer: "Hurra! oder keine Ausgabe"
+            lines: 1
+            type: output
+        -   code: |-
+                lehrkräfte is Hermans, Merbis, Bagci, Senkal
+                lehrkraft is lehrkräfte at random
+                if lehrkraft is Hermans print 'Schade!' else print 'Hurra!'
+            answer: "Schade! oder Hurra!"
+            lines: 1
+            type: output
+        -   code: |-
+                zahlen is 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                print 'Willkommen beim Bingo-Abend!'
+                zahl is zahlen at random
+                if zahl is 10 print 'Ich habe gewonnen!' else print 'Mist'
+            answer: |-
+                Willkommen beim Bingo-Abend!
+                Ich habe gewonnen! oder Mist
+            lines: 2
+            type: output
+        -   code: |-
+                zahl is ask 'Was ist deine Lieblingszahl?'
+                if zahl is 10 print 'Meine auch!'
+            answer: "Meine auch! oder keine Ausgabe"
+            lines: 1
+            type: output
+        -   contents: |-
+                #### Übung 5: Programmierwörter
+                Wir haben in dieser Lektion einige neue Programmierwörter gelernt! Erkläre sie mit deinen eigenen Worten.
+            type: text
+        -   answer: "Etwas, das wahr oder falsch ist. Es kommt nach dem `if`."
+            lines: 1
+            type: define
+            word: Bedingung
+        -   contents: |-
+                #### Übung 6: Befehle
+                Wir haben in Level 5 auch einige neue Befehle gelernt.
+            type: text
+        -   answer: "Entscheidet, welcher Code ausgeführt wird. Wenn die Bedingung wahr ist, wird der Code dahinter ausgeführt."
+            lines: 1
+            type: define
+            word: der Befehl `if`
+        -   answer: "Entscheidet, welcher Code ausgeführt wird. Wenn die Bedingung falsch ist, wird der Code dahinter ausgeführt."
+            lines: 1
+            type: define
+            word: der Befehl `else`
+        -   contents: |-
+                #### Was denkst du?
+            type: text
+        -   text: "Welche Übung hat dir in diesem Level am besten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran gefallen?"
+            lines: 5
+            type: question
+        -   text: "Welche Übung hat dir in diesem Level am wenigsten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran nicht gefallen?"
+            lines: 5
+            type: question
+    6:
+        intro: |-
+            ## Rechnen
+            Am Ende dieser Lektion kannst du:
+            * in Hedy rechnen
+        exercises:
+        -   code: |-
+                print 'fünf mal fünf ist ' 5 * 5
+            contents: |-
+                ### Rechnen
+                Rechnen ist eine wichtige Aufgabe für Computer.
+
+                Addieren geht mit dem normalen Pluszeichen: `5 + 5`.
+                Subtrahieren geht auch mit dem normalen Minuszeichen: `5 - 5`.
+                Beim Multiplizieren sieht es vielleicht etwas anders aus als sonst, wir benutzen das Sternchen (über der 8 bzw. neben dem Plus): `5 * 5`.
+                Dividieren geht mit dem Schrägstrich: `5 / 5`.
+
+                Beachte, dass Rechencode keine Anführungszeichen braucht.
+            type: text
+        -   contents: |-
+                #### Übung 1: Sage die Ausgabe vorher
+                Was glaubst du, wird die Ausgabe dieser Programme sein?
+            type: text
+        -   code: |-
+                print 'zwei plus zehn ist ' 2 * 10
+                print 5 * 5 ' ist 30 minus 5'
+                print 10 / 2
+            answer: |-
+                zwei plus zehn ist 20
+                25 ist 30 minus 5
+                5
+            lines: 3
+            type: output
+        -   contents: |-
+                #### Übung 2: Rechnen
+                Folge diesen Schritten, um die Übung zu lösen:
+                1. Vervollständige die Programme, indem du eine Rechnung auf die Linien schreibst. Der Code muss Sinn ergeben.
+                2. Fertig? Schreibe auf, was deiner Meinung nach die Ausgabe des Codes sein wird.
+            type: text
+        -   code: |-
+                print 'fünf plus zehn ist ' ___
+                print 'sechs minus fünf ist ' ___
+                print 'einhundert geteilt durch fünf ist ' ___
+                ___ _________________________ 4 * 12
+            answer: |-
+                fünf plus zehn ist 50
+                sechs minus fünf ist 1
+                einhundert geteilt durch fünf ist 20
+                vier mal zwölf ist 48
+            lines: 4
+            type: output
+        -   contents: |-
+                ### Übung 2: Rechnen mit ask und Variablen
+                Du kannst eine Rechnung auch in einer Variable speichern, sie mit einem `ask` vergleichen und mit einem `if` ausführen.
+                Das üben wir jetzt.
+                Sage die Ausgabe dieser Programme vorher.
+                Wenn `ask` und `random` benutzt werden, kannst du dir eigene Antworten ausdenken.
+            type: text
+        -   code: |-
+                rechnung = 2 * 5
+                print 'Die Antwort auf diese Rechnung ist ' rechnung
+            answer: |-
+                Die Antwort auf diese Rechnung ist 10
+            lines: 1
+            type: output
+        -   code: |-
+                richtige_antwort = 142 / 2
+                deine_antwort = ask 'Was ist 142 geteilt durch 2?'
+                if richtige_antwort is deine_antwort
+                print 'Gut gemacht'
+                else print 'Mist!'
+            answer: |-
+                Gut gemacht! oder Mist!
+            lines: 1
+            type: output
+        -   code: |-
+                zahlen is 2, 4, 6, 7, 9, 11, 17
+                zahl is zahlen at random
+                print 'Wie viel ist ' zahl ' mal 7?'
+            answer: |-
+                Wie viel ist 7 mal 7? (oder jede andere Zahl aus der Liste: 2, 4, 6, 9, 11, 17)
+            lines: 1
+            type: output
+        -   code: |-
+                lieblingszahl is ask 'Was ist deine Lieblingszahl?'
+                print '3 mal ' lieblingszahl ' ist ' 3 * lieblingszahl
+            answer: |-
+                3 mal 6 (zum Beispiel) ist 18
+            lines: 1
+            type: output
+        -   contents: |-
+                ### Übung 3: Eingabe
+                Du siehst eine Ausgabe. Schreibe ein Programm, das diese Ausgabe erzeugen könnte.
+                Achtung: Mehrere Antworten können richtig sein. Wähle, was du willst, solange es richtig ist.
+                Fülle alle Linien aus, schau also genau, wie viele Linien es sind!
+            type: text
+        -   output: |-
+                Das ist eine sehr große Zahl: 68
+            answer: |-
+                print 'Das ist eine sehr große Zahl:' 4*17
+            type: input
+        -   output: |-
+                100 ist die Antwort auf 1000/10.
+            answer: |-
+                print 1000/10 ' ist die Antwort auf 1000/10.'
+            type: input
+        -   output: |-
+                14 ist ein zufälliges Vielfaches von 7
+            answer: |-
+                zahlen is 1,2,3,4,5,6,7,8,9,10
+                print zahlen at random * 7 ' ist ein zufälliges Vielfaches von 7'
+            type: input
+        -   contents: |-
+                #### Übung 4: Programmierwörter
+                Wir haben gelernt, einige neue Zeichen in unserem Code zu benutzen. Welche Zeichen werden in diesen Fällen benutzt?
+            type: text
+        -   answer: "*"
+            lines: 1
+            type: define
+            word: "mal"
+        -   answer: "/"
+            lines: 1
+            type: define
+            word: "geteilt durch"
+        -   contents: |-
+                #### Was hast du gedacht?
+            type: text
+        -   text: "Welche Übung hat dir in diesem Level am besten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran gefallen?"
+            lines: 5
+            type: question
+        -   text: "Welche Übung hat dir in diesem Level am wenigsten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran nicht gefallen?"
+            lines: 5
+            type: question
+    7:
+        intro: |-
+            ## Wiederholen!
+            Am Ende dieser Lektion kannst du:
+            * eine Codezeile mehrmals ausführen
+        exercises:
+        -   code: |-
+                repeat 5 times print 'Baby Shark!'
+            contents: |-
+                ### Wiederholung
+                Manchmal möchtest du eine Codezeile mehrmals wiederholen, zum Beispiel in einem Lied oder einer Geschichte.
+            type: text
+        -   contents: |-
+                #### Übung 1: Sage die Ausgabe vorher
+                Was wird die Ausgabe dieser Programme sein?
+            type: text
+        -   code: |-
+                repeat 3 times print 'Baby Shark!'
+            answer: |-
+                Baby Shark!
+                Baby Shark!
+                Baby Shark!
+            lines: 3
+            type: output
+        -   code: |-
+                repeat 1 times print 'Hallo zusammen!'
+            answer: |-
+                Hallo zusammen!
+            lines: 1
+            type: output
+        -   code: |-
+                a is 4
+                repeat a times print 'Hallo zusammen!'
+            answer: |-
+                Hallo zusammen!
+                Hallo zusammen!
+                Hallo zusammen!
+                Hallo zusammen!
+            lines: 4
+            type: output
+        -   contents: |
+                ### Übung 2: Eingabe
+                Schau dir die Ausgabe an. Schreibe ein Programm, das zu dieser Ausgabe gehören könnte.
+
+                Achtung: Mehrere Antworten können richtig sein. Wähle, was du willst, solange es richtig ist.
+                Fülle alle Linien aus, schau also genau, wie viele Linien es sind!
+            type: text
+        -   output: |-
+                Hallo zusammen!
+                Das ist eine Zeile.
+                Das ist eine Zeile.
+            answer: |-
+                print 'Hallo zusammen!'
+                repeat 2 times print 'Das ist eine Zeile.'
+            lines: 2
+            type: input
+        -   output: |-
+                Das ist Zeile 1
+                Das ist Zeile 2
+                Das ist Zeile 3
+            answer: |-
+                print 'Das ist Zeile 1'
+                print 'Das ist Zeile 2'
+                print 'Das ist Zeile 3'
+            lines: 3
+            type: input
+        -   contents: |-
+                ### Übung 3: Richtig oder falsch
+                Schau dir die Programme genau an und entscheide, ob sie eine Fehlermeldung auslösen oder nicht.
+            type: text
+        -   code: |-
+                print 'Der Prinz schrie immer wieder um Hilfe'
+                repeat 3 times 'Hilfe!'
+            answer: Falsch, print fehlt
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                forward 100
+                repeat 3 times turn 90
+            answer: Richtig
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                leute = Mama, Papa, Emma, Sophie
+                repeat 7 times print 'Den Abwasch macht ' leute
+            answer: Falsch, at random fehlt
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                optionen = 1, 2, 3, 4, 5, 6
+                repeat 5 times print 'Du hast gewürfelt: ' optionen at random
+            answer: Richtig
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   contents: |-
+                #### Übung 6: Programmierwörter
+                Wir haben wieder ein neues Programmierwort gelernt! Erkläre es mit deinen eigenen Worten.
+            type: text
+        -   answer: "eine Zeile mehrmals wiederholen"
+            lines: 1
+            type: define
+            word: "wiederholen"
+        -   contents: |-
+                #### Was hast du gedacht?
+            type: text
+        -   text: "Welche Übung hat dir in diesem Level am besten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran gefallen?"
+            lines: 5
+            type: question
+        -   text: "Welche Übung hat dir in diesem Level am wenigsten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran nicht gefallen?"
+            lines: 5
+            type: question
+    8:
+        intro: |-
+            ## Wiederholen!
+            Am Ende dieser Lektion kannst du:
+            * mehrere Codezeilen wiederholen
+        exercises:
+        -   code: |-
+                repeat 5 times
+                    print 'Baby Shark!'
+            contents: |-
+                ### Wiederholung
+                Vielleicht ist dir aufgefallen, dass du vorher nur 1 Codezeile wiederholen konntest, ziemlich einfach.
+                Oft möchtest du aber mehrere Zeilen wiederholen, um ein komplexeres Programm zu schreiben.
+                In Hedy, und auch in Python, macht man das mit Einrückung!
+                Einrückung bedeutet, dass eine Zeile mit ein paar Leerzeichen beginnt.
+            type: text
+        -   contents: |-
+                #### Übung 1: Welche Zeilen werden wiederholt?
+
+                Tipp: Schau dir die Einrückung genau an (eine Zeile beginnt mit Leerzeichen).
+            type: text
+        -   code: |-
+                repeat 3 times
+                    print 'Baby Shark!'
+                    print 'Dudu dudu dudu!'
+                print 'Baby Shark!'
+            answer: Zeilen 2 und 3
+            goal: Einrückung
+            type: circle
+        -   code: |-
+                print 'Hallo!'
+                repeat 2 times
+                    print 'Ja, hallo zusammen'
+            answer: Zeile 3
+            goal: Einrückung
+            type: circle
+        -   code: |-
+                name is ask 'Wie heißt du?'
+                if name is Hedy
+                    print 'Ja'
+                else
+                    print 'Nein'
+            answer: Keine Zeilen! Es gibt Einrückung wegen if und else, aber keine Zeile wird wiederholt.
+            goal: Einrückung
+            type: circle
+        -   contents: |-
+                #### Übung 2: Sage die Ausgabe vorher
+                Was wird die Ausgabe dieser Programme sein?
+            type: text
+        -   code: |-
+                print 'Hallo!'
+                repeat 1 times
+                    print ':)'
+            answer: |-
+                Hallo!
+                :)
+            type: output
+        -   code: |-
+                print 'Hallo!'
+                repeat 5 times
+                    print ':('
+                print 'Fertig!'
+            answer: |-
+                Hallo!
+                :(
+                :(
+                :(
+                :(
+                :(
+                Fertig!
+            type: output
+        -   contents: |
+                ## If und else
+                Auch bei `if` und `else` brauchst du Einrückung. So kannst du mehrere Zeilen ausführen, wenn eine Bedingung wahr oder falsch ist.
+
+                ### Übung 3: Sage die Ausgabe vorher
+
+                Sage die Ausgabe dieser Programme vorher.
+            type: text
+        -   code: |-
+                name is ask 'Wie heißt du?'
+                if name is Hedy
+                    print 'Ja'
+                else
+                    print 'Nein'
+            answer: 'Nein'
+            lines: 1
+            type: output
+        -   code: |-
+                zahlen is 1, 2, 3, 4, 5, 6, 7
+                auswahl is zahlen at random
+                if auswahl is fünf
+                    print 'Hurra!'
+                    print 'Hurra!'
+                else
+                    print 'Oh nein!'
+            answer: 'Oh nein!'
+            lines: 2
+            type: output
+        -   code: |-
+                würfel = 1, 2, 3, 4, 5, 6
+                repeat 3 times
+                    print 'Du hast gewürfelt: ' würfel at random
+                    print 'Spiel vorbei'
+            answer: |-
+                Du hast gewürfelt: < 1, 2, 3, 4, 5 oder 6>
+                Spiel vorbei
+                Du hast gewürfelt: < 1, 2, 3, 4, 5 oder 6>
+                Spiel vorbei
+                Du hast gewürfelt: < 1, 2, 3, 4, 5 oder 6>
+                Spiel vorbei
+            lines: 6
+            type: output
+        -   contents: |-
+                ### Übung 4: Richtig oder falsch?
+                Schau dir die Programme genau an und entscheide, ob sie eine Fehlermeldung auslösen oder nicht.
+            type: text
+        -   code: |-
+                name is Hermans
+                if name is Senkal
+                  print 'Hurra!'
+                else
+                print 'Pech gehabt'
+            answer: Falsch, nach else gibt es keine Einrückung
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                zahl is 10
+                  if zahl is 5
+                print 'Hurra!'
+                  else
+                print 'Pech gehabt'
+            answer: Falsch, die Einrückung wurde genau falsch herum benutzt.
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                leute = Mama, Papa, Emma, Sophie
+                repeat 7 times print 'Den Abwasch macht ' leute at random
+            answer: Falsch, du kannst den Befehl repeat nicht mehr in nur einer Zeile benutzen.
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   code: |-
+                tag is ask 'Welcher Tag ist heute?'
+                if tag is freitag
+                    print 'Juhu!'
+            answer: Richtig
+            options:
+            -   "Richtig"
+            -   "Falsch"
+            type: MC-code
+        -   contents: |-
+                #### Übung 5: Schreibe den Code
+                Schau dir die Ausgabe genau an und schreibe einen passenden Code dazu. Benutze wenn möglich `repeat`.
+
+                Achte darauf, wie viele Zeilen dein Code braucht!
+            type: text
+        -   output: |-
+                Juhuu!
+                Juhuu!
+                Juhuu!
+                Juhuu!
+            answer: |-
+                repeat 4 times
+                    print 'Juhuu!'
+            type: input
+        -   output: |-
+                Bruder Jakob
+                Bruder Jakob
+                Schläfst du noch?
+                Schläfst du noch?
+                Hörst du nicht die Glocken?
+                Hörst du nicht die Glocken?
+                Ding Dang Dong
+                Ding Dang Dong
+            answer: |-
+                repeat 2 times
+                    print 'Bruder Jakob'
+                repeat 2 times
+                    print 'Schläfst du noch?'
+                repeat 2 times
+                    print 'Hörst du nicht die Glocken?'
+                repeat 2 times
+                    print 'Ding Dang Dong'
+            type: input
+        -   contents: |-
+                #### Übung 6: Programmierwörter
+                Wir haben wieder einen neuen Programmierbegriff gelernt: Einrückung! Erkläre ihn mit deinen eigenen Worten.
+            type: text
+        -   answer: "Indem man eine Zeile mit mehreren Leerzeichen beginnt"
+            lines: 1
+            type: define
+            word: "Wie erstellst du eine Einrückung?"
+        -   contents: |-
+                #### Was hast du gedacht?
+            type: text
+        -   text: "Welche Übung hat dir in diesem Level am besten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran gefallen?"
+            lines: 5
+            type: question
+        -   text: "Welche Übung hat dir in diesem Level am wenigsten gefallen?"
+            lines: 1
+            type: question
+        -   text: "Was hat dir daran nicht gefallen?"
+            lines: 5
+            type: question
