@@ -342,7 +342,7 @@ describe('Redesigned class grading and management pages', () => {
       cy.intercept('POST', '/programs/submit').as('resubmitProgram');
       cy.get('#share_modal #do_hand_in_button').should('be.visible').click();
       cy.wait('@resubmitProgram').its('response.statusCode').should('eq', 200);
-      cy.get('#share_modal button[_*="closeShareModal"]').should('be.visible').click();
+      cy.getDataCy('close_share_modal_button').should('be.visible').click();
       cy.get('#share_modal').should('have.class', 'hidden');
 
       cy.getDataCy('dropdown_open_button').click();
