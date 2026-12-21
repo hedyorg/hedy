@@ -13,6 +13,11 @@
         demo_code: |-
             {ask} Was ist deine Lieblingsfarbe? 
             {print} Also deine Lieblingsfarbe ist {answer}
+    4:
+        name: '{play}'
+        explanation: Spiele eine Musiknote mit `{play}`.
+        demo_code: |-
+            {play} C5
     5:
         name: '{forward}'
         explanation: Zeichne eine Linie mit `{forward}`.
@@ -32,12 +37,41 @@
         demo_code: |-
             name {is} Hedy 
             {print} Willkommen name
+    2:
+        name: '{ask}'
+        explanation: Frage etwas mit `{ask}`. Achtung! Du musst eine Variable mit `{is}` benutzen.
+        demo_code: |-
+            sport {is} {ask} Was ist deine Lieblingssportart?
+            {print} sport ist deine Lieblingssportart!
     3:
         name: '{sleep}'
         explanation: Mit `{sleep}` lässt Hedy für ein paar Sekunden pausieren.
         demo_code: |-
             {sleep} 3
+    4:
+        name: '{turn} 90'
+        explanation: Statt nur `{right}` und `{left}` kannst du jetzt um jeden beliebigen Winkel drehen.
+        demo_code: |-
+            {forward} 100
+            {turn} 90 # nach rechts drehen
+            {forward} 100
+            {turn} -90 # nach links drehen
+    5:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{print}`, `{play}`, `{forward}`'
+        demo_code: |-
+            # ausgeben
+            {print} Hallo Welt 🌍
+            # abspielen
+            {play} C5
+            # vorwärts
+            {forward} 100
 3:
+    1:
+        name: Eine Liste mit {is} erstellen
+        explanation: 'Erstelle eine Liste mit `{is}`.'
+        demo_code: |-
+            tiere {is} Ente, Hund, Nashorn
     2:
         name: Wähle Zufällig
         explanation: Wähle mit `{at}` und `{random}` zufällig ein Wort aus einer Gruppe aus.
@@ -52,6 +86,25 @@
         demo_code: |-
             tiere {is} Katze, Hund, Kuh
             {remove} Hund {from} tiere
+    5:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{print}`, `{is}`, `{ask}`, `{play}`, `{turn}`, `{forward}`, `{sleep}`'
+        demo_code: |-
+            # ausgeben
+            {print} Hallo Welt 🌍
+            # ist
+            name {is} Hedy
+            # fragen
+            sport {is} {ask} Was ist deine Lieblingssportart?
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # warten
+            {sleep} 3
 4:
     1:
         name: '{print}'
@@ -63,6 +116,286 @@
         demo_code: |-
             name {is} Hedy
             {print} 'mein Name ist ' name
+    3:
+        name: '{ask}'
+        explanation: Frage etwas mit `{ask}`.
+        demo_code: |-
+            sport {is} {ask} 'Was ist deine Lieblingssportart?'
+            {print} 'Ich mag ' sport ' auch!'
+    4:
+        name: '{print} mit doppelten Anführungszeichen'
+        explanation: Manchmal brauchst du einen Apostroph in dem Text, den du ausgeben möchtest. Dann kannst du doppelte Anführungszeichen verwenden.
+        demo_code: |-
+            {print} "Hi! Ich bin's, Hedy!"
+    5:
+        name: '{clear}'
+        explanation: 'Lösche den Bildschirm mit `{clear}`.'
+        demo_code: |-
+            {clear}
+    6:
+        name: '{color} red'
+        explanation: 'Benutze `{color}`, damit die Schildkröte in einer anderen Farbe zeichnet.'
+        demo_code: |-
+            {color} red
+            {forward} 100
+    7:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # Liste
+            tiere {is} Ente, Hund, Nashorn
+            # zufällig
+            {print} tiere {at} {random}
+            # zur Liste hinzufügen
+            {add} Katze {to_list} tiere
+            # aus der Liste entfernen
+            {remove} Hund {from} tiere
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # warten
+            {sleep} 3
+5:
+    1:
+        name: '{if}'
+        explanation: 'Triff eine Entscheidung mit `{if}`.'
+        demo_code: |-
+            lieblingsfarbe {is} orange
+            {if} lieblingsfarbe {is} grün {print} 'schön!'
+    2:
+        name: '{else}'
+        explanation: Benutze `{else}` zusammen mit `{if}`.
+        demo_code: |-
+            lieblingsfarbe {is} orange
+            {if} lieblingsfarbe {is} grün {print} 'schön!'
+            {else} {print} 'naja'
+    3:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # ist
+            name {is} Hedy
+            # ausgeben
+            {print} 'mein Name ist ' name
+            # fragen
+            sport {is} {ask} 'Was ist deine Lieblingssportart?'
+
+
+            # Liste
+            tiere {is} Ente, Hund, Nashorn
+            # zufällig
+            {print} tiere {at} {random}
+            # zur Liste hinzufügen
+            {add} Katze {to_list} tiere
+            # aus der Liste entfernen
+            {remove} Hund {from} tiere
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} red
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+6:
+    1:
+        name: '{elif}'
+        explanation: 'Füge mit `{elif}` eine dritte Möglichkeit zu `{if}` und `{else}` hinzu.'
+        demo_code: |-
+            lieblingsfarbe {is} orange
+            {if} lieblingsfarbe {is} grün
+            {print} 'schön!'
+            {elif} lieblingsfarbe {is} pink
+            {print} 'nicht schlecht!'
+            {else}
+            {print} 'naja'
+    2:
+        name: '{in}'
+        explanation: Prüfe, ob Elemente in einer Liste sind.
+        demo_code: |-
+            schöne_farben {is} grün, gelb
+            lieblingsfarbe {is} orange
+            {if} lieblingsfarbe {in} schöne_farben
+            {print} 'schön!'
+            {else}
+            {print} 'naja'
+    3:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{if}`, `{else}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # wenn
+            lieblingsfarbe {is} orange
+            {if} lieblingsfarbe {is} grün
+            {print} 'schön!'
+            # sonst
+            {else}
+            {print} 'naja'
+
+            # ist
+            name {is} Hedy
+            # ausgeben
+            {print} 'mein Name ist ' name
+            # fragen
+            sport {is} {ask} 'Was ist deine Lieblingssportart?'
+
+            # Liste
+            tiere {is} Ente, Hund, Nashorn
+            # zufällig
+            {print} tiere {at} {random}
+            # zur Liste hinzufügen
+            {add} Katze {to_list} tiere
+            # aus der Liste entfernen
+            {remove} Hund {from} tiere
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} red
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+7:
+    1:
+        name: 'Rechnen'
+        explanation: 'Mit diesen Rechenzeichen kannst du in Hedy rechnen'
+        demo_code: |-
+            {print} '5 plus 5 ist ' 5 + 5
+            {print} '5 minus 5 ist ' 5 - 5
+            {print} '5 mal 5 ist ' 5 * 5
+            {print} '5 geteilt durch 5 ist ' 5 / 5
+    2:
+        name: 'Das =-Zeichen'
+        explanation: 'Statt {is} kannst du das =-Zeichen benutzen, wenn du eine Variable festlegst oder eine Liste erstellst. Achtung: In if-Abfragen benutzen wir das =-Zeichen nicht.'
+        demo_code: |-
+            farbe = orange
+            {if} farbe {is} grün
+            {print} 'schön!'
+    3:
+        name: 'Kommazahlen'
+        explanation: 'Benutze in Kommazahlen einen Punkt statt eines Kommas'
+        demo_code: |-
+            {print} 2.5 + 2.5
+    4:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            schöne_farben = grün, gelb
+            lieblingsfarbe = orange
+            # wenn & in
+            {if} lieblingsfarbe {in} schöne_farben
+            {print} 'schön!'
+            # sonst wenn
+            {elif} lieblingsfarbe {is} pink
+            {print} 'nicht schlecht!'
+            # sonst
+            {else}
+            {print} 'naja'
+
+            # ist
+            name = Hedy
+            # ausgeben
+            {print} 'mein Name ist ' name
+            # fragen
+            sport = {ask} 'Was ist deine Lieblingssportart?'
+
+            # Liste
+            tiere = Ente, Hund, Nashorn
+            # zufällig
+            {print} tiere {at} {random}
+            # zur Liste hinzufügen
+            {add} Katze {to_list} tiere
+            # aus der Liste entfernen
+            {remove} Hund {from} tiere
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} red
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+8:
+    1:
+        name: '{repeat} 3 {times}'
+        explanation: 'Wiederhole eine Codezeile mehrmals'
+        demo_code: |-
+            {repeat} 3 {times} {print} 'Hallo!'
+    2:
+        name: '{repeat} mit einer Variable'
+        explanation: 'Du kannst bei {repeat} auch eine Variable benutzen.'
+        demo_code: |-
+            personen = 3
+            {repeat} personen {times} sport = {ask} 'Was ist deine Lieblingssportart?'
+    3:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # ist
+            schöne_farben = grün, gelb
+            lieblingsfarbe = orange
+            # wenn in
+            {if} lieblingsfarbe {in} schöne_farben
+            {print} 'schön!'
+            # sonst wenn
+            {elif} lieblingsfarbe {is} pink
+            {print} 'nicht schlecht!'
+            # sonst
+            {else}
+            {print} 'naja'
+
+            # ist
+            name = Hedy
+            # ausgeben
+            {print} 'mein Name ist ' name
+            # fragen
+            sport = {ask} 'Was ist deine Lieblingssportart?'
+
+            # Liste
+            tiere = Ente, Hund, Nashorn
+            # zufällig
+            {print} tiere {at} {random}
+            # zur Liste hinzufügen
+            {add} Katze {to_list} tiere
+            # aus der Liste entfernen
+            {remove} Hund {from} tiere
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} red
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+
+            # Rechnen
+            {print} '5 plus 5 ist ' 5 + 5
+            {print} '5 minus 5 ist ' 5 - 5
+            {print} '5 mal 5 ist ' 5 * 5
+            {print} '5 geteilt durch 5 ist ' 5 / 5
 9:
     1:
         name: '{if} mit mehreren Befehlszeilen'
@@ -81,6 +414,288 @@
         demo_code: |-
             {repeat} 4 {times}
                 {print} 'Hallo!'
+    3:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # ist
+            schöne_farben = grün, gelb
+            lieblingsfarbe = orange
+            # wenn in
+            {if} lieblingsfarbe {in} schöne_farben
+                {print} 'schön!'
+            # sonst wenn
+            {elif} lieblingsfarbe {is} pink
+                {print} 'nicht schlecht!'
+            # sonst
+            {else}
+                {print} 'naja'
+
+            # ist
+            name = Hedy
+            # ausgeben
+            {print} 'mein Name ist ' name
+            # fragen
+            sport = {ask} 'Was ist deine Lieblingssportart?'
+
+            # Liste
+            tiere = Ente, Hund, Nashorn
+            # zufällig
+            {print} tiere {at} {random}
+            # zur Liste hinzufügen
+            {add} Katze {to_list} tiere
+            # aus der Liste entfernen
+            {remove} Hund {from} tiere
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} red
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+
+            # Rechnen
+            {print} '5 plus 5 ist ' 5 + 5
+            {print} '5 minus 5 ist ' 5 - 5
+            {print} '5 mal 5 ist ' 5 * 5
+            {print} '5 geteilt durch 5 ist ' 5 / 5
+10:
+    1:
+        name: 'Verschachtelte if-Abfragen'
+        explanation: 'Wenn du ein `{if}` in ein anderes `{if}` schreibst, nennt man das Verschachteln. Achte auf die Einrückung!'
+        demo_code: |-
+            weiter = {ask} 'Möchtest du weitermachen?'
+            {if} weiter {is} ja
+                sicher = {ask} 'Bist du sicher?'
+                {if} sicher {is} ja
+                    {print} 'Wir machen weiter'
+                {else}
+                    {print} 'Du bist dir nicht sicher'
+            {else}
+                {print} 'Du möchtest nicht weitermachen'
+    2:
+        name: 'Verschachteltes repeat'
+        explanation: 'Du kannst auch Wiederholungen verschachteln oder if und repeat kombinieren. Achte auf die Einrückung!'
+        demo_code: |-
+            {repeat} 3 {times}
+                bestellung = {ask} 'Was möchtest du bestellen?'
+                {if} bestellung {is} Pizza
+                    {print} 'Lecker'
+                {else}
+                    {print} 'Pizza ist besser!'
+    3:
+        name: '{and}'
+        explanation: 'Benutze `{and}`, um zu prüfen, ob zwei Aussagen wahr sind.'
+        demo_code: |-
+            lieblingsfarbe = orange
+            lieblingszahl = 7
+            {if} lieblingsfarbe {is} grün {and} lieblingszahl {is} 7
+                {print} 'Das ist die beste Kombination!'
+    4:
+        name: '{or}'
+        explanation: 'Benutze `{or}`, um zu prüfen, ob mindestens eine der Aussagen wahr ist.'
+        demo_code: |-
+            {print} 'Um dieses Spukhaus zu betreten, musst du älter als 14 Jahre sein oder eine erwachsene Begleitperson dabeihaben.'
+            alter = {ask} 'Bist du 14 Jahre oder älter?'
+            erwachsener = {ask} 'Ist eine erwachsene Begleitperson bei dir?'
+            {if} alter {is} ja {or} erwachsener {is} ja
+                {print} 'Viel Spaß in diesem Spukhaus!'
+            {else}
+                {print} 'Tut mir leid, dieses Spukhaus ist nichts für dich.'
+    5:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # ist
+            schöne_farben = grün, gelb
+            lieblingsfarbe = orange
+            # wenn in
+            {if} lieblingsfarbe {in} schöne_farben
+                {print} 'schön!'
+            # sonst wenn
+            {elif} lieblingsfarbe {is} pink
+                {print} 'nicht schlecht!'
+            # sonst
+            {else}
+                {print} 'naja'
+
+            # ist
+            name = Hedy
+            # ausgeben
+            {print} 'mein Name ist ' name
+            # fragen
+            sport = {ask} 'Was ist deine Lieblingssportart?'
+
+            # Liste
+            tiere = Ente, Hund, Nashorn
+            # zufällig
+            {print} tiere {at} {random}
+            # zur Liste hinzufügen
+            {add} Katze {to_list} tiere
+            # aus der Liste entfernen
+            {remove} Hund {from} tiere
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} red
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+
+            # Rechnen
+            {print} '5 plus 5 ist ' 5 + 5
+            {print} '5 minus 5 ist ' 5 - 5
+            {print} '5 mal 5 ist ' 5 * 5
+            {print} '5 geteilt durch 5 ist ' 5 / 5
+11:
+    1:
+        name: '{for} mit einer Liste'
+        explanation: Gib alle Dinge in einer Liste aus.
+        demo_code: |-
+            tiere = Ente, Hund, Nashorn
+            {for} tier {in} tiere
+              {print} 'Ich liebe ' tier
+    2:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{repeat}`, `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # wiederholen
+            {repeat} 3 {times}
+                {print} 'Hallo!'
+
+            # ist
+            schöne_farben = grün, gelb
+            lieblingsfarbe = orange
+            # wenn in
+            {if} lieblingsfarbe {in} schöne_farben
+                {print} 'schön!'
+            # sonst wenn
+            {elif} lieblingsfarbe {is} pink
+                {print} 'nicht schlecht!'
+            # sonst
+            {else}
+                {print} 'naja'
+
+            # ist
+            name = Hedy
+            # ausgeben
+            {print} 'mein Name ist ' name
+            # fragen
+            sport = {ask} 'Was ist deine Lieblingssportart?'
+
+            # Liste
+            tiere = Ente, Hund, Nashorn
+            # zufällig
+            {print} tiere {at} {random}
+            # zur Liste hinzufügen
+            {add} Katze {to_list} tiere
+            # aus der Liste entfernen
+            {remove} Hund {from} tiere
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} red
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+
+            # Rechnen
+            {print} '5 plus 5 ist ' 5 + 5
+            {print} '5 minus 5 ist ' 5 - 5
+            {print} '5 mal 5 ist ' 5 * 5
+            {print} '5 geteilt durch 5 ist ' 5 / 5
+12:
+    1:
+        name: Eine Funktion erstellen
+        explanation: "Um eine Funktion zu erstellen, benutze `{define}` und gib der Funktion einen Namen. Schreibe dann alle Zeilen, die du haben möchtest, eingerückt unter die define-Zeile."
+        demo_code: |-
+            {define} kunden_begrüßen
+                {print} 'Hallo!'
+    2:
+        name: Eine Funktion aufrufen
+        explanation: "Benutze einfach `{call}` mit dem Namen der Funktion, um sie aufzurufen!"
+        demo_code: |-
+            {define} kunden_begrüßen
+                {print} 'Hallo!'
+
+            {call} kunden_begrüßen
+    3:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{for}`, `{repeat}`, `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # Liste
+            tiere = Ente, Hund, Nashorn
+            # für
+            {for} tier {in} tiere
+                {print} 'Ich liebe ' tier
+
+            # wiederholen
+            {repeat} 3 {times}
+                {print} 'Hallo!'
+
+            # ist
+            schöne_farben = grün, gelb
+            lieblingsfarbe = 'orange'
+            # wenn in
+            {if} lieblingsfarbe {in} schöne_farben
+                {print} 'schön!'
+            # sonst wenn
+            {elif} lieblingsfarbe {is} pink
+                {print} 'nicht schlecht!'
+            # sonst
+            {else}
+                {print} 'naja'
+
+            # ist
+            name = 'Hedy'
+            # ausgeben
+            {print} 'mein Name ist ' name
+            # fragen
+            sport = {ask} 'Was ist deine Lieblingssportart?'
+
+            # zufällig
+            {print} tiere {at} {random}
+            # zur Liste hinzufügen
+            {add} Katze {to_list} tiere
+            # aus der Liste entfernen
+            {remove} Hund {from} tiere
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} red
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+
+            # Rechnen
+            {print} '5 plus 5 ist ' 5 + 5
+            {print} '5 minus 5 ist ' 5 - 5
+            {print} '5 mal 5 ist ' 5 * 5
+            {print} '5 geteilt durch 5 ist ' 5 / 5
 13:
     1:
         name: '{print}'
@@ -100,6 +715,15 @@
             {print}('Du heißt also ', name)
     4:
         name: '{if} {elif} {else}'
+        explanation: Die Befehle {if} {elif} und {else} bleiben gleich, aber achte auf den Doppelpunkt und die neuen Zeichen in der if-Abfrage.
+        demo_code: |-
+            name = {input}("Wie heißt du?")
+            {if} name == 'Hedy':
+                {print} ('Hi Hedy!')
+            {elif} name == 'Jack':
+                {print} ('Hau ab, Jack!')
+            {else}:
+                {print} ('Schön, dich kennenzulernen!')
     5:
         name: Kleiner
         explanation: Wir verwenden das `<`, um zu prüfen, ob die erste Zahl kleiner als die zweite Zahl ist.
@@ -142,18 +766,228 @@
             Alter = {input}('Wie alt bist du?')
             {if} Alter >= 14:
                 {print}('Du bist älter als ich!')
+    11:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Achtung! Ab diesem Level ähnelt die Syntax der von Python. Das heißt, dass die Befehle, die du in den vorherigen Leveln gelernt hast, vielleicht nicht mehr funktionieren! Schau dir die nächsten Level an, um zu lernen, wie man sie auf die Python-Art schreibt!'
+        demo_code: |-
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} 'red'
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+
+            # Rechnen
+            {print}(5 + 5)
+            {print}(5 - 5)
+            {print}(5 * 5)
+            {print}(5 / 5)
 14:
     1:
         name: 'creating a list'
         explanation: Listen mit eckigen Klammern.
         demo_code: |-
             obst = ['Apfel', 'Banane', 'Kirsche']
+    2:
+        name: '{for} mit einer Liste'
+        explanation: Gib alle Dinge in einer Liste aus.
+        demo_code: |-
+            obst = ['Apfel', 'Banane', 'Kirsche']
+            {for} frucht {in} obst:
+              {print}('Ich liebe ', frucht)
+    3:
+        name: '{if} mit einer Liste'
+        explanation: Prüfe, ob Elemente in einer Liste sind.
+        demo_code: |-
+            obst = ['Apfel', 'Banane', 'Kirsche']
+            frucht = 'Kiwi'
+            {if} frucht {in} obst:
+              {print}('Ich liebe ', frucht, ' auch!')
+    4:
+        name: 'Ein bestimmtes Element einer Liste auswählen'
+        explanation: Um ein Element aus einer Liste zu holen, benutzen wir [zahl]. obst[1] bedeutet also, hol das erste Obst aus der Liste!
+        demo_code: |-
+            obst = ['Apfel', 'Banane', 'Kirsche']
+            {print}(obst[1], ' ist das Erste auf meiner Liste')
+    5:
+        name: 'Ein zufälliges Element einer Liste auswählen'
+        explanation: Wähle ein zufälliges Element einer Liste aus.
+        demo_code: |-
+            obst = ['Apfel', 'Banane', 'Kirsche']
+            {print}(obst[{random}], ' ist mein Lieblingsobst')
     6:
         name: '{range}'
         explanation: Nach `{range}` musst du runde Klammern verwenden.
         demo_code: |-
             {for} i {in} {range} (1,10):
                 {print}('Hallo, mal ', i)
+    7:
+        name: 'Die Variable i benutzen'
+        explanation: Du kannst die Variable i auch mit einer Liste benutzen.
+        demo_code: |-
+            obst = ['Apfel', 'Banane', 'Kirsche']
+            {for} i {in} {range} (1,3):
+                {print}(obst[i], ' ist Element Nummer ', i, ' auf der Liste.')
+    8:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Achtung! Ab diesem Level ähnelt die Syntax der von Python. Das heißt, dass die Befehle, die du in den vorherigen Leveln gelernt hast, vielleicht nicht mehr funktionieren! Schau dir die nächsten Level an, um zu lernen, wie man sie auf die Python-Art schreibt! `{if}`, `{elif}`, `{else}`, `{print}`, `{input}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            schöne_farben = ['grün', 'gelb']
+            lieblingsfarbe = 'orange'
+            # wenn & in
+            {if} lieblingsfarbe {in} schöne_farben:
+                {print}('schön!')
+            # sonst wenn
+            {elif} lieblingsfarbe == 'pink':
+                {print}('nicht schlecht!')
+            # sonst
+            {else}:
+                {print}('naja')
+
+            # =, eingabe, ausgeben
+            alter = {input}('Wie alt bist du?')
+            {print}('Du bist also ', alter, ' Jahre alt')
+
+            # kleiner als
+            {if} alter < 12:
+                {print}('Du bist jünger als 12')
+            # größer als
+            {if} alter > 12:
+                {print}('Du bist älter als 12')
+            # gleich ==
+            {if} alter == 12:
+                {print}('Du bist 12')
+            # ungleich
+            {if} alter != 12:
+                {print}('Du bist nicht 12')
+            # kleiner oder gleich
+            {if} alter <= 12:
+                {print}('Du bist 12 oder jünger')
+            # größer oder gleich
+            {if} alter >= 12:
+                {print}('Du bist 12 oder älter')
+
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} 'red'
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+
+            # Rechnen
+            {print}(5 + 5)
+            {print}(5 - 5)
+            {print}(5 * 5)
+            {print}(5 / 5)
+15:
+    1:
+        name: 'Eine Funktion benutzen'
+        explanation: So kannst du eine Funktion benutzen. Schau dir die richtige Syntax genau an.
+        demo_code: |-
+            {def} kunden_begrüßen():
+                {print}('Hallo!')
+
+            kunden_begrüßen()
+    2:
+        name: 'Eine Funktion mit Argumenten benutzen'
+        explanation: Schreibe die Argumente, die du in deiner Funktion benutzen möchtest, zwischen die runden Klammern.
+        demo_code: |-
+            {def} kunden_begrüßen(name):
+                {print}('Hallo ', name, '!')
+
+            kunde = 'Hedy'
+            kunden_begrüßen(kunde)
+    3:
+        name: 'Eine Funktion mit Rückgabewert benutzen'
+        explanation: Benutze `{return}`, um den Rückgabewert außerhalb der Funktion zu verwenden.
+        demo_code: |-
+            {def} zimmer_holen(zahl):
+                zimmernummer = 1000 + zahl
+                {return} zimmernummer
+
+            lieblingszahl = 7
+            zimmernummer = zimmer_holen(lieblingszahl)
+            {print}('Deine Zimmernummer ist ', zimmernummer)
+    4:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{for}`, `{in}`, `{range}`, `{if}`, `{elif}`, `{else}`, `{print}`, `{input}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # Liste
+            obst = ['Apfel', 'Banane', 'Kirsche']
+            # für in
+            {for} frucht {in} obst:
+                {print}('Ich liebe ', frucht)
+            # für i in Bereich
+            {for} i {in} {range} (1,3):
+                {print}(obst[i], ' ist Element Nummer ', i, ' auf der Liste.')
+
+            schöne_farben = ['grün', 'gelb']
+            lieblingsfarbe = 'orange'
+            # wenn & in
+            {if} lieblingsfarbe {in} schöne_farben:
+                {print}('schön!')
+            # sonst wenn
+            {elif} lieblingsfarbe == 'pink':
+                {print}('nicht schlecht!')
+            # sonst
+            {else}:
+                {print}('naja')
+
+            # =, eingabe, ausgeben
+            alter = {input}('Wie alt bist du?')
+            {print}('Du bist also ', alter, ' Jahre alt')
+
+            # kleiner als
+            {if} alter < 12:
+                {print}('Du bist jünger als 12')
+            # größer als
+            {if} alter > 12:
+                {print}('Du bist älter als 12')
+            # gleich ==
+            {if} alter == 12:
+                {print}('Du bist 12')
+            # ungleich
+            {if} alter != 12:
+                {print}('Du bist nicht 12')
+            # kleiner oder gleich
+            {if} alter <= 12:
+                {print}('Du bist 12 oder jünger')
+            # größer oder gleich
+            {if} alter >= 12:
+                {print}('Du bist 12 oder älter')
+
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} 'red'
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+
+            # Rechnen
+            {print}(5 + 5)
+            {print}(5 - 5)
+            {print}(5 * 5)
+            {print}(5 / 5)
 16:
     1:
         name: '{while}'
@@ -172,3 +1006,78 @@
                 {print}('Wir machen dies noch ', 3 - zähler, ' mal')
                 zähler = zähler + 1
             {print}('Wir sind fertig')
+    3:
+        name: 'Befehle, die du vor diesem Level gelernt hast'
+        explanation: 'Diese Befehle kennst du schon: `{def}`, `{for}`, `{in}`, `{range}`, `{if}`, `{elif}`, `{else}`, `{print}`, `{input}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+        demo_code: |-
+            # Funktion definieren
+            {def} zimmer_holen(zahl):
+                zimmernummer = 1000 + zahl
+                {return} zimmernummer
+
+            lieblingszahl = 7
+            zimmernummer = zimmer_holen(lieblingszahl)
+
+            # Liste
+            obst = ['Apfel', 'Banane', 'Kirsche']
+            # für in
+            {for} frucht {in} obst:
+                {print}('Ich liebe ', frucht)
+            # für i in Bereich
+            {for} i {in} {range} (1,3):
+                {print}(obst[i], ' ist Element Nummer ', i, ' auf der Liste.')
+
+            schöne_farben = ['grün', 'gelb']
+            lieblingsfarbe = 'orange'
+            # wenn & in
+            {if} lieblingsfarbe {in} schöne_farben:
+                {print}('schön!')
+            # sonst wenn
+            {elif} lieblingsfarbe == 'pink':
+                {print}('nicht schlecht!')
+            # sonst
+            {else}:
+                {print}('naja')
+
+            # =, eingabe, ausgeben
+            alter = {input}('Wie alt bist du?')
+            {print}('Du bist also ', alter, ' Jahre alt')
+
+            # kleiner als
+            {if} alter < 12:
+                {print}('Du bist jünger als 12')
+            # größer als
+            {if} alter > 12:
+                {print}('Du bist älter als 12')
+            # gleich ==
+            {if} alter == 12:
+                {print}('Du bist 12')
+            # ungleich
+            {if} alter != 12:
+                {print}('Du bist nicht 12')
+            # kleiner oder gleich
+            {if} alter <= 12:
+                {print}('Du bist 12 oder jünger')
+            # größer oder gleich
+            {if} alter >= 12:
+                {print}('Du bist 12 oder älter')
+
+
+            # abspielen
+            {play} C5
+            # drehen
+            {turn} 90
+            # vorwärts
+            {forward} 100
+            # Farbe
+            {color} 'red'
+            # warten
+            {sleep} 3
+            # löschen
+            {clear}
+
+            # Rechnen
+            {print}(5 + 5)
+            {print}(5 - 5)
+            {print}(5 * 5)
+            {print}(5 / 5)
