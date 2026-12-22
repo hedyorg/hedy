@@ -8,130 +8,178 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2000-01-01 00:00+0000\n"
-"PO-Revision-Date: 2026-02-02 20:45+0000\n"
-"Last-Translator: Yılmaz Durmaz <yilmaz_durmaz@hotmail.com>\n"
+"PO-Revision-Date: 2026-12-21 16:21+0000\n"
+"Last-Translator: Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: sv <LL@li.org>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.14.0\n"
 
-#, fuzzy
 msgid "Access Before Assign"
-msgstr "Du försökte använda variabeln {name} på rad {access_line_number}, men du tilldelar den på rad {definition_line_number}. Ge variabeln ett värde innan du använder den."
+msgstr "Variabeln `{name}` används på rad {access_line_number} innan den har fått ett värde. Kan du ge variabeln ett värde innan den används?"
 
-#, fuzzy
 msgid "Cyclic Var Definition"
-msgstr "Namnet `{variable}` måste ges ett värde innan du kan använda det på höger sida av `{is}`-kommandot."
+msgstr "Variabeln `{variable}` används på höger sida av kommandot `{is}` innan den har fått ett värde. Kan du ge variabeln ett värde innan den används?"
 
-#, fuzzy
+msgid "Else Without If Error"
+msgstr "Vi upptäckte att det finns en `{else}` som används innan en `{if}` på linjen {line_number}. Kan du försöka skriva en `{if}` innan `{else}`?"
+
+msgid "Function Undefined"
+msgstr "Vi upptäckte att en funktion {name} används utan att definieras. Kan du definiera funktionen innan den används?"
+
 msgid "Has Blanks"
-msgstr "Din kod är ofullständig. Den innehåller tomrum som du måste ersätta med kod."
+msgstr "Koden verkar vara ofullständig. Kan du fylla i luckorna med kod?"
 
-#, fuzzy
+msgid "Incomplete"
+msgstr "Det verkar saknas en del kod i `{incomplete_command}` på rad {line_number}. Kan du försöka lägga till det som saknas?"
+
 msgid "Incomplete Repeat"
-msgstr "Du verkar ha glömt att använda ett kommando med `{repeat}`-kommandot som du använde på rad {line_number}."
+msgstr "Det saknas ett kommando `{command}` i `{repeat}` på rad {line_number}. Kan du försöka lägga till det?"
 
-#, fuzzy
 msgid "Invalid"
-msgstr "`{invalid_command}` är inte ett Hedy-kommando på nivå {level}. Menade du `{guessed_command}`?"
+msgstr "Vi ser att `{invalid_command}` inte är ett kommando på Hedy-nivå {level}. Kan du försöka använda `{guessed_command}`?"
 
-#, fuzzy
 msgid "Invalid Argument"
-msgstr "Du kan inte använda kommandot `{command}` med `{invalid_argument}`. Försök att ändra `{invalid_argument}` till {allowed_types}."
+msgstr "Kommandot `{command}` kan inte användas med `{invalid_argument}`. Kan du försöka ändra `{invalid_argument}` till {allowed_types}?"
 
-#, fuzzy
 msgid "Invalid Argument Type"
-msgstr "Du kan inte använda `{command}` med `{invalid_argument}` eftersom det är {invalid_type}. Försök ändra `{invalid_argument}` till {allowed_types}."
+msgstr "Kommandot `{command}` fungerar inte med `{invalid_argument}` eftersom det är av typen {invalid_type}. Kan du försöka ändra `{invalid_argument}` till {allowed_types}?"
 
-#, fuzzy
 msgid "Invalid At Command"
-msgstr "Kommandot `{command}` får inte användas från och med nivå 16. Du kan använda hakparenteser för att använda ett element från en lista, till exempel `vänner[i]`, `lyckonummer[{random}]`."
+msgstr "Kommandot `{command}` får inte användas från och med nivå 16. Kan du försöka använda hakparenteser `[]` för listor?"
 
-#, fuzzy
 msgid "Invalid Space"
-msgstr "Hoppsan! Du började en rad med ett mellanslag på rad {line_number}. Mellanslag förvirrar datorer; kan du ta bort det?"
+msgstr "Vi ser att rad {line_number} börjar med ett mellanslag. Kan du försöka ta bort det?"
 
-#, fuzzy
 msgid "Invalid Type Combination"
-msgstr "Du kan inte använda `{invalid_argument}` och `{invalid_argument_2}` med `{command}` eftersom det ena är {invalid_type} och det andra är {invalid_type_2}. Försök att ändra `{invalid_argument}` till {invalid_type_2} eller `{invalid_argument_2}` till {invalid_type}."
+msgstr "`{invalid_argument}` och `{invalid_argument_2}` kan inte användas med `{command}` eftersom de har typerna {invalid_type} och {invalid_type_2}. Kan du ändra `{invalid_argument}` till {invalid_type_2} eller `{invalid_argument_2}` till {invalid_type}?"
 
-#, fuzzy
 msgid "Lonely Echo"
-msgstr "Du använde `{echo}` före `{ask}`, eller `{echo}` utan något `{ask}`. Skriv `{ask}` före `{echo}`."
+msgstr "Ett `{echo}` används före eller utan ett `{ask}`. Kan du försöka skriva ett `{ask}` före `{echo}`?"
 
-#, fuzzy
 msgid "Lonely Text"
-msgstr "Du verkar ha glömt att använda ett kommando ihop med texten du använde på rad {line_number}"
+msgstr "Det verkar saknas ett kommando för texten på rad {line_number}. Kan du försöka skriva kommandot som behövs tillsammans med texten?"
 
-#, fuzzy
+msgid "Missing Additional Command"
+msgstr "Vi upptäckte att kommandot `{command}` på linjen {line_number} saknas något. Kan du försöka använda `{missing_command}` i din kod?"
+
+msgid "Missing Colon Error"
+msgstr "Vi upptäckte att `{command}` behöver en `:` i slutet av linjen {line_number}. Från nivå 17, kan du börja lägga till en `:` i slutet av raden med kommandon?"
+
 msgid "Missing Command"
-msgstr "Du verkar ha glömt att använda ett kommando på rad {line_number}."
+msgstr "Det verkar saknas ett kommando på rad {line_number}. Kan du titta i övningsavsnittet för att hitta rätt kommando?"
 
-#, fuzzy
 msgid "Missing Inner Command"
-msgstr "Du verkar ha glömt ett kommando ihop med `{command}` som du använde på rad {line_number}."
+msgstr "Det verkar saknas ett kommando för satsen `{command}` på rad {line_number}. Kan du titta i övningsavsnittet för att hitta rätt kommando?"
 
-#, fuzzy
+msgid "Missing Square Brackets"
+msgstr "Vi upptäckte att listan du skapade på linjen {line_number} saknas hakparenteser `[]`. Kan du försöka lägga till hakparenteser runt `[]` listan?"
+
+msgid "Missing Variable"
+msgstr "Vi upptäckte att `{command}` saknar en variabel i början av raden. Kan du försöka skriva variabeln innan `{command}?`"
+
+msgid "Misspelled At Command"
+msgstr "Vi upptäckte att `{invalid_argument}` verkar ha ett stavfel på linjen {line_number}. Kan du försöka skriva `{command}` istället."
+
 msgid "No Indentation"
 msgstr "Du har använt för få mellanslag på rad {line_number}. Du använde {leading_spaces} mellanslag och det är för få. Börja varje nytt block med {indent_size} mellanslag mer än raden innan."
 
-#, fuzzy
+msgid "Non Decimal Variable"
+msgstr "Vi upptäckte att på linje {line_number} du använde ett nummer Hedy inte stöder! Kan du prova ett decimaltal, som 2?"
+
+msgid "Output"
+msgstr "Utdata"
+
 msgid "Parse"
-msgstr "Koden du matat in är inte giltig Hedy-kod. Det finns ett fel på rad {location[0]} och kolumn {location[1]}. Du skrev `{character_found}`, men det är inte tillåtet."
+msgstr "Tecknet `{character_found}` på rad {location[0]} är inte tillåtet. Kan du leta efter ett tecken som saknas eller ett extra tecken på raden?"
 
-#, fuzzy
 msgid "Pressit Missing Else"
-msgstr "Du glömde att lägga till vad som händer när du trycker på en annan tangent; lägg till ett `{else}` i din kod"
+msgstr "Vi upptäckte att koden saknas en `{else}` för att hantera andra tangentpressar. Kan du försöka lägga till en `{else}` till din kod?"
 
-#, fuzzy
 msgid "Runtime Index Error"
 msgstr "Du försökte komma åt listan {name} men den är antingen tom eller så finns inte det indexet."
 
-#, fuzzy
+msgid "Runtime Value Error"
+msgstr "Vi upptäckte att `{command}` fick ej godkänt värde `{value}`. {tip} ."
+
+msgid "Runtime Values Error"
+msgstr "Vi upptäckte att `{command}` fick ej tillåtna värden `{value}` och `{value}`. {tip} ."
+
+msgid "Save Microbit code "
+msgstr "Spara mikrobitkod"
+
 msgid "Too Big"
-msgstr "Wow! Ditt program har {lines_of_code} rader kod vilket är imponerande! Men vi kan bara hantera {max_lines} kodrader på den här nivån. Korta ner ditt program och försök igen."
+msgstr "Programmet har {lines_of_code} rader, men vi kan bara behandla {max_lines} rader. Kan du försöka korta programmet?"
 
-#, fuzzy
+msgid "Too Few Indents"
+msgstr "Vi upptäckte att linjen {line_number} har för få ({leading_spaces} ) mellanslag. Kan du försöka lägga till ett extra utrymme?"
+
+msgid "Too Many Indents"
+msgstr "Vi upptäckte att linjen {line_number} har för många ({leading_spaces} ) mellanslag. Kan du försöka ta bort extra utrymme?"
+
 msgid "Unexpected Indentation"
-msgstr "Du använde för många mellanslag på rad {line_number}. Du använde {leading_spaces} mellanslag och det är för många. Börja varje nytt block med {indent_size} mellanslag mer än raden innan."
+msgstr "Vi ser att rad {line_number} har för många mellanslag ({leading_spaces}). Kan du försöka lägga till {indent_size} mellanslag för varje nytt block?"
 
-#, fuzzy
 msgid "Unquoted Assignment"
-msgstr "Från den här nivån behöver du skriva texter till höger om `{is}` inom citattecken. Du glömde det för texten {text}."
+msgstr "Texten {text} till höger om `{is}` saknar citattecken. Från den här nivån måste text stå inom citattecken. Kan du försöka lägga till dem?"
 
-#, fuzzy
 msgid "Unquoted Equality Check"
-msgstr "Om du vill kontrollera om en variabel är lika med flera ord, ska orden omges av citattecken!"
+msgstr "Koden verkar kontrollera om en variabel är lika med flera ord. Kan du försöka sätta citattecken runt orden du vill kontrollera?"
 
-#, fuzzy
 msgid "Unquoted Text"
-msgstr "Var försiktig. Om du `{ask}` eller `{print}` något ska texten börja och sluta med ett citattecken. Du glömde det för texten {unquotedtext}."
+msgstr "Texten för `{ask}` eller `{print}` verkar sakna citattecken. Kan du försöka lägga till citattecken kring {unquotedtext}?"
 
-#, fuzzy
 msgid "Unsupported Float"
-msgstr "Icke-heltal stöds inte än, men kommer att finnas några nivåer högre upp. Ändra `{value}` till ett heltal för tillfället."
+msgstr "Koden använder tal som inte är heltal, vilket ännu inte stöds. Kan du försöka ändra `{value}` till ett heltal?"
 
-#, fuzzy
 msgid "Unsupported String Value"
-msgstr "Textvärden kan inte innehålla `{invalid_value}`."
+msgstr "Texten innehåller värden som inte är tillåtna: `{invalid_value}`. Kan du försöka ta bort värdet eller ändra dess typ?"
 
-#, fuzzy
+msgid "Unused Variable"
+msgstr "Vi upptäckte att variabeln {variable_name} definieras på linjen {line_number} , men inte används. Kan du försöka använda den definierade variabeln eller ta bort den?"
+
 msgid "Var Undefined"
-msgstr "Du försökte använda variabeln `{name}`, men du har inte tilldelat den något värde. Det är också möjligt att du försökte använda ordet `{name}` men glömde citattecken."
+msgstr "Variabeln `{name}` används innan den har fått ett värde. Kan du ge variabeln ett värde innan den används eller sätta citattecken runt `{name}`?"
 
-#, fuzzy
 msgid "Wrong Level"
-msgstr "Det var rätt Hedy-kod, men inte på rätt nivå. Du skrev `{offending_keyword}` på nivå {working_level}. Tips: {tip}"
+msgstr "Vi ser att koden är giltig Hedy-kod, men att `{offending_keyword}` används på nivå {working_level}. {tip}"
+
+msgid "Wrong Number of Arguments"
+msgstr "Vi upptäckte att funktionen {name} har fel antal argument som är {used_number}. Kan du försöka skriva {defined_number} istället?"
+
+msgid "about_this_adventure"
+msgstr "Om detta äventyr"
+
+msgid "accept_program"
+msgstr "Acceptera program"
 
 msgid "account_overview"
 msgstr "Kontoöversikt"
 
+msgid "actions"
+msgstr "Åtgärder"
+
+msgid "active_classes"
+msgstr "Aktiva klasser"
+
+msgid "add"
+msgstr "Lägg till"
+
+msgid "add_adventures"
+msgstr "Lägg till äventyr"
+
 msgid "add_students"
 msgstr "Lägg till elever"
+
+msgid "add_your_language"
+msgstr "Lägg till ditt språk!"
+
+msgid "additional_teachers"
+msgstr "Ytterligare lärare"
 
 msgid "admin"
 msgstr "Administration"
@@ -139,11 +187,26 @@ msgstr "Administration"
 msgid "adventure"
 msgstr "Äventyr"
 
+msgid "adventure_cloned"
+msgstr "Äventyr är klonat"
+
+msgid "adventure_code_button"
+msgstr "Visar ett kommando inuti en mening, som <code> utskrift </code> . Elever kan inte köra den. För kodelever ska köra, använd knappen nedan."
+
+msgid "adventure_codeblock_button"
+msgstr "Lägger till ett block med exempelkod som eleverna kan skicka till sin egen editor och köra. <b> För att lämna blocket: </b> lägg markören i slutet av den sista raden och tryck på nedåtpilen."
+
 msgid "adventure_duplicate"
 msgstr "Du har redan ett äventyr med det här namnet."
 
 msgid "adventure_empty"
 msgstr "Du har inte angett ett äventyrsnamn!"
+
+msgid "adventure_exp_classes"
+msgstr "Ditt äventyr används inom följande klasser"
+
+msgid "adventure_flagged"
+msgstr "Äventyret var framgångsrikt flaggat."
 
 msgid "adventure_id_invalid"
 msgstr "Äventyrs-id är ogiltigt."
@@ -160,8 +223,26 @@ msgstr "Jag samtycker till att mitt äventyr kan göras tillgängligt för allm�
 msgid "adventure_updated"
 msgstr "Äventyret har uppdaterats!"
 
+msgid "adventures"
+msgstr "Äventyr"
+
+msgid "adventures_at_level"
+msgstr "Äventyr på nivå"
+
+msgid "adventures_completed"
+msgstr "Äventyr färdiga: {number_of_adventures}"
+
+msgid "adventures_info"
+msgstr "Varje Hedy nivå har inbyggda övningar för studenter, som vi kallar äventyr. Du kan skapa dina egna äventyr och lägga till dem i dina klasser. Med dina egna äventyr kan du skapa äventyr som är relevanta och intressanta för dina studenter. Du kan hitta mer information om att skapa dina egna äventyr <a href=\"/for-teachers/manual\"> här </a> ."
+
 msgid "adventures_restored"
 msgstr "Standardäventyren har återställts."
+
+msgid "adventures_ticked"
+msgstr "Äventyren tickade"
+
+msgid "adventures_tried"
+msgstr "Äventyr försökte"
 
 msgid "ago"
 msgstr "för {timestamp} sen"
@@ -178,26 +259,74 @@ msgstr "Det uppstod ett fel, försök igen."
 msgid "all"
 msgstr "Allt"
 
+msgid "all_rows_missing_separator"
+msgstr "Ingen av raderna innehåller ett semikolon. Kanske du vill låta oss generera lösenord automatiskt? Om så är fallet, klicka på lösenorden växla och skapa konton igen. Om så inte är fallet, använd ett semikolon för att separera användarnamn och lösenord på följande rader: {rows}"
+
+msgid "allow_resubmit"
+msgstr "Tillåt omrapportering"
+
 msgid "already_account"
 msgstr "Har du redan ett konto?"
 
 msgid "already_program_running"
 msgstr "Det finns redan ett pågående program, avsluta det först."
 
+msgid "archive"
+msgstr "Arkiv"
+
+msgid "archive_class"
+msgstr "Arkivklass"
+
+msgid "archived"
+msgstr "Arkiverad"
+
+msgid "archived_classes"
+msgstr "Arkiverade klasser"
+
 msgid "are_you_sure"
 msgstr "Är du säker? Du kan inte ångra den här åtgärden."
+
+msgid "are_you_sure_soft"
+msgstr "Är du säker?"
 
 msgid "ask_needs_var"
 msgstr "Från och med nivå 2 måste `{ask}` användas med en variabel. Exempel: namn `{is}` `{ask}` Vad heter du?"
 
+msgid "available"
+msgstr "Tillgänglig"
+
+msgid "available_for_students"
+msgstr "Tillgänglig för studenter"
+
+msgid "available_in"
+msgstr "Finns på:"
+
+msgid "available_levels"
+msgstr "Tillgängliga nivåer"
+
 msgid "back_to_class"
 msgstr "Gå tillbaka till klassen"
+
+msgid "back_to_top"
+msgstr "Tillbaka till toppen"
+
+msgid "background_information"
+msgstr "Bakgrund"
+
+msgid "background_information_info"
+msgstr "Allt du behöver veta innan du börjar undervisa med Hedy: de didaktiska idéerna bakom språket, tips per nivå, vanliga misstag elever gör och hur man hanterar dem."
 
 msgid "become_a_sponsor"
 msgstr "Bli sponsor"
 
 msgid "birth_year"
 msgstr "Födelseår"
+
+msgid "built_in"
+msgstr "Inbyggd"
+
+msgid "built_in_adventures"
+msgstr "Inbyggda äventyr"
 
 msgid "by"
 msgstr "av"
@@ -217,6 +346,9 @@ msgstr "Ändra lösenord"
 msgid "cheatsheet_title"
 msgstr "Lathund"
 
+msgid "choose_a_voice"
+msgstr "Välj en röst"
+
 msgid "class"
 msgstr "Class"
 
@@ -226,8 +358,14 @@ msgstr "Du är redan elev i klassen"
 msgid "class_customize_success"
 msgstr "Klassen har anpassats."
 
+msgid "class_graph_explanation"
+msgstr "I den här grafen kan du se representerat antalet äventyr dina elever har försökt (vilket innebär att de har gjort meningsfullt arbete i det äventyret), med avseende på antalet fel och framgångsrika körningar."
+
 msgid "class_logs"
 msgstr "Loggar"
+
+msgid "class_name"
+msgstr "Klassnamn"
 
 msgid "class_name_duplicate"
 msgstr "Du har redan en klass med det namnet."
@@ -240,6 +378,45 @@ msgstr "Klassnamnet är ogiltigt."
 
 msgid "class_name_prompt"
 msgstr "Ange namnet på den nya klassen"
+
+msgid "class_survey_description"
+msgstr "Vi vill ha en bättre översikt över våra Hedy-användare. Genom att ge dessa svar, skulle du hjälpa till att förbättra Hedy. Tack!"
+
+msgid "class_survey_later"
+msgstr "Påminn mig imorgon."
+
+msgid "class_survey_question1"
+msgstr "Vad är åldersintervallet i din klass?"
+
+msgid "class_survey_question2"
+msgstr "Vad är det talade språket i din klass?"
+
+msgid "class_survey_question3"
+msgstr "Vilken är könsfördelningen i din klass?"
+
+msgid "class_survey_question4"
+msgstr "Vad skiljer dina elever från andra?"
+
+msgid "class_updated_successfully"
+msgstr "Klassen har uppdaterats framgångsrikt."
+
+msgid "class_without_adventures"
+msgstr "Klass utan äventyr"
+
+msgid "class_without_adventures_explanation"
+msgstr "Skapa en klass utan äventyr."
+
+msgid "classes"
+msgstr "Klasser"
+
+msgid "classes_info"
+msgstr "Skapa en klass för att följa varje elevs framsteg i instrumentpanelen, och för att anpassa äventyren dina elever ser, och även lägga till dina egna! Du kan skapa så många klasser som du vill, och varje klass kan ha flera lärare var och en med olika roller. Du kan också lägga till så många elever som du vill, men tänk på att varje elev kan bara vara i en klass i taget. Du kan hitta mer information om klasser i <a href=\"/for-teachers/manual\"> lärarhandbok </a> ."
+
+msgid "clone"
+msgstr "Klon"
+
+msgid "cloned_times"
+msgstr "Kloner"
 
 msgid "close"
 msgstr "Stäng"
@@ -256,20 +433,68 @@ msgstr "Kommandot är inte korrekt längre"
 msgid "commands"
 msgstr "Kommandon"
 
+msgid "common_mistakes"
+msgstr "Vanliga misstag"
+
+msgid "configure"
+msgstr "Anpassa"
+
+msgid "configure_class"
+msgstr "Anpassa klass"
+
+msgid "configure_class_info"
+msgstr "Här kan du anpassa några av inställningarna i din klass. Du kan lägga till, ta bort eller beställa om äventyren, och aktivera vissa nivåer efter ett givet datum."
+
+msgid "confirm"
+msgstr "Bekräfta"
+
+msgid "connect_guest_teacher"
+msgstr "Jag skulle vilja ha kontakt med en gästlärare som kan ge några lektioner"
+
+msgid "constant_variable_role"
+msgstr "konstant"
+
+msgid "containing"
+msgstr "Innehållande"
+
+msgid "content"
+msgstr "Innehåll"
+
 msgid "content_invalid"
 msgstr "Äventyret är ogiltigt."
+
+msgid "continue"
+msgstr "Fortsätt"
 
 msgid "contributor"
 msgstr "Bidragsgivare"
 
+msgid "copy_accounts_to_clipboard"
+msgstr "Kopiera till klippbordet"
+
+msgid "copy_class"
+msgstr "Kopiera befintlig klass"
+
+msgid "copy_class_explanation"
+msgstr "Skapa en ny klass som inkluderar inställningarna ett äventyr från en befintlig klass. Det kommer inte att föra över elever."
+
 msgid "copy_clipboard"
 msgstr "Kopierades till Urklipp"
+
+msgid "copy_code"
+msgstr "Kopiera kod"
 
 msgid "copy_link_to_share"
 msgstr "Kopiera länken för att dela den"
 
 msgid "copy_mail_link"
 msgstr "Kopiera och klistra in den här länken i en ny flik:"
+
+msgid "copy_second_teachers"
+msgstr "Bjud in de andra lärarna från den andra klassen till den här?"
+
+msgid "copy_to_editor"
+msgstr "Kopiera kod till editorn"
 
 msgid "country"
 msgstr "Land"
@@ -283,6 +508,12 @@ msgstr "Skapa ett konto"
 msgid "create_accounts"
 msgstr "Skapa konton"
 
+msgid "create_accounts_placeholder"
+msgstr "Skriv in konton eller klistra in dem från ett kalkylark"
+
+msgid "create_accounts_prompt"
+msgstr "Du kommer att skapa {number_of_accounts} studentkonton. Är du säker?"
+
 msgid "create_adventure"
 msgstr "Skapa ett äventyr"
 
@@ -295,11 +526,29 @@ msgstr "Skapa ett konto"
 msgid "create_student_account_explanation"
 msgstr "Du kan spara dina egna program med ett konto."
 
+msgid "create_student_accounts"
+msgstr "Skapa studiekonton för"
+
 msgid "create_teacher_account"
 msgstr "Skapa ett lärarkonto"
 
 msgid "create_teacher_account_explanation"
 msgstr "Med ett lärarkonto kan du spara dina program och se dina elevers resultat."
+
+msgid "create_usernames_and_passwords_desc"
+msgstr "Ange ett användarnamn och lösenord per rad, separerat med ett semikolon. Eller, om du har data i ett tvåkolumnkalkylblad, kopiera filinnehållet och klistra in här."
+
+msgid "create_usernames_and_passwords_title"
+msgstr "Användarnamn och lösenord"
+
+msgid "create_usernames_desc"
+msgstr "Ange ett användarnamn per rad eller klistra in dem från ett kalkylark."
+
+msgid "create_usernames_title"
+msgstr "Användarnamn"
+
+msgid "created"
+msgstr "Skapad"
 
 msgid "creator"
 msgstr "Skapare"
@@ -307,8 +556,14 @@ msgstr "Skapare"
 msgid "current_password"
 msgstr "Aktuellt lösenord"
 
+msgid "custom_adventures"
+msgstr "Egna äventyr"
+
 msgid "customization_deleted"
 msgstr "Anpassningarna har tagits bort."
+
+msgid "customize"
+msgstr "Anpassa"
 
 msgid "customize_adventure"
 msgstr "Anpassa äventyret"
@@ -316,24 +571,38 @@ msgstr "Anpassa äventyret"
 msgid "customize_class"
 msgstr "Anpassa lektionen"
 
+msgid "customize_levels"
+msgstr "Anpassa nivåer"
+
+msgid "danger_zone"
+msgstr "Farazon"
+
 msgid "dash"
 msgstr "ett tankstreck"
+
+msgid "debug"
+msgstr "Felsökning"
 
 msgid "default_401"
 msgstr "Det ser ut som om du inte är behörig ..."
 
+msgid "default_403"
+msgstr "Det verkar som om den här åtgärden inte är tillåten…"
+
 msgid "default_404"
 msgstr "Vi kunde inte hitta den sidan ..."
 
-#, fuzzy
 msgid "default_500"
-msgstr "Något gick fel ..."
+msgstr "Något gick fel. Rapportera det gärna till oss på hello@hedy.org."
 
 msgid "delete"
 msgstr "Radera"
 
 msgid "delete_adventure_prompt"
 msgstr "Är du säker på att du vill ta bort äventyret?"
+
+msgid "delete_class"
+msgstr "Ta bort klass"
 
 msgid "delete_class_prompt"
 msgstr "Är du säker på att du vill ta bort lektionen?"
@@ -353,8 +622,14 @@ msgstr "Ta bort offentlig profil"
 msgid "delete_success"
 msgstr "Programmet har raderats."
 
+msgid "delete_tag_prompt"
+msgstr "Är du säker på att du vill ta bort taggen?"
+
 msgid "destroy_account"
 msgstr "Ta bort profil"
+
+msgid "destroy_account_message"
+msgstr "Att ta bort ditt konto kan inte ångras. Det tar bort ditt konto och alla tillhörande data, såsom din offentliga profil, program, äventyr och klasser. Se till att du vill fortsätta, eftersom åtgärden är oåterkallelig."
 
 msgid "directly_available"
 msgstr "Öppna direkt"
@@ -371,6 +646,9 @@ msgstr "Discord-server"
 msgid "distinguished_user"
 msgstr "Framstående användare"
 
+msgid "dont_show_message_again"
+msgstr "Visa inte det här meddelandet igen"
+
 msgid "double quotes"
 msgstr "dubbla citattecken"
 
@@ -380,12 +658,20 @@ msgstr "Ladda ner"
 msgid "duplicate"
 msgstr "Duplicera"
 
-#, fuzzy
+msgid "echo_and_ask_mismatch_exception"
+msgstr "Fel: echo och ask stämmer inte överens"
+
 msgid "echo_out"
-msgstr "Från och med nivå 2 behövs inte längre `{echo}`. Du kan nu istället upprepa ett svar med `{ask}` och `{print}`. Exempel: namnet är `{ask}` Vad heter du? `{print}` Hej namn"
+msgstr "Från nivå 2 behövs inte längre `{echo}`. Nu kan du upprepa ett svar med `{ask}` och `{print}`. Exempel: `name {is} {ask} What are you called? {print} hello name`"
+
+msgid "edit_adventure"
+msgstr "Redigera äventyr"
 
 msgid "edit_code_button"
 msgstr "Redigera kod"
+
+msgid "editor"
+msgstr "KODREDIGERARE"
 
 msgid "email"
 msgstr "Mejl"
@@ -408,6 +694,9 @@ msgstr "Skriv in ditt svar här ..."
 msgid "error_logo_alt"
 msgstr "Fel-logga"
 
+msgid "errors"
+msgstr "Fel"
+
 msgid "exclamation mark"
 msgstr "ett utropstecken"
 
@@ -416,6 +705,12 @@ msgstr "Mejladressen används redan."
 
 msgid "exists_username"
 msgstr "Användarnamnet är taget."
+
+msgid "exit_preview_mode"
+msgstr "Avsluta förhandsgranskningsläge"
+
+msgid "expand_output"
+msgstr "Expandera utmatning"
 
 msgid "experience_invalid"
 msgstr "Välj en giltig erfarenhet, alltså (Ja, Nej)."
@@ -438,8 +733,17 @@ msgstr "Ditt valda favoritprogram är ogiltigt."
 msgid "favourite_success"
 msgstr "Ditt program är favoritmarkerat."
 
+msgid "feedback_message_error"
+msgstr "Något gick snett, försök igen senare."
+
 msgid "female"
 msgstr "Tjej"
+
+msgid "filter"
+msgstr "Filter"
+
+msgid "flag_adventure_prompt"
+msgstr "Vill du flagga detta äventyr så att vi kan kontrollera dess lämplighet?"
 
 msgid "float"
 msgstr "ett tal/antal"
@@ -471,11 +775,29 @@ msgstr "Allmänna inställningar"
 msgid "give_link_to_teacher"
 msgstr "Ge den här länken till din lärare:"
 
+msgid "go_back"
+msgstr "Gå tillbaka"
+
 msgid "go_back_to_main"
 msgstr "Tillbaka till huvudsidan"
 
+msgid "go_to_your_clone"
+msgstr "Gå till din klon"
+
 msgid "goto_profile"
 msgstr "Gå till min profil"
+
+msgid "grading"
+msgstr "Gradering"
+
+msgid "grading_class_info"
+msgstr "Här kan du se din students inlämnade program."
+
+msgid "grading_table_explanation"
+msgstr "Tabellen visar program som inskickats av dina studenter. Filtren låter dig filtrera för alla eller en av en nivå, student och / eller äventyr; filtret blir eektiv efter att du klickat på knappen Filter. Genom att klicka på knapparna förutom tabellhuvudena kan du också sortera tabellen."
+
+msgid "graph_title"
+msgstr "Fel per äventyr slutfört på nivå {level}"
 
 msgid "hand_in"
 msgstr "Lämna in"
@@ -489,17 +811,35 @@ msgstr "Hur har du hört talas om Hedy?"
 msgid "heard_about_invalid"
 msgstr "Välj ett giltigt sätt hur du hörde talas om oss."
 
+msgid "hedy_introduction_slides"
+msgstr "Hedy Inledningsbilder"
+
 msgid "hedy_logo_alt"
 msgstr "Hedy-logga"
 
 msgid "hedy_on_github"
 msgstr "Hedy på Github"
 
+msgid "hedy_teacher_update_content"
+msgstr "Vi har gjort stora ändringar i innehållet för att göra Hedy ännu bättre! Det innebär att äventyr och nivåer kan ha flyttats eller tagits bort, vilket kan påverka dina nuvarande klassanpassningar.<br /><br />För att undvika problem och få det senaste innehållet klickar du på Uppdatera i klasstabellen. Då tas föråldrade äventyr bort från klassen och ersätts med våra nyare, förbättrade äventyr.<br /><br />Läs mer om ändringarna i det här <a href='https://mailchi.mp/8fd6211e776a/8w1lcvtsd8-16537057'>utdraget ur vårt nyhetsbrev</a>."
+
+msgid "hedy_teacher_update_title"
+msgstr "Viktiga förändringar av Hedy"
+
 msgid "hello_logo"
 msgstr "hej"
 
+msgid "hide_adventures"
+msgstr "Dölj äventyr"
+
+msgid "hide_classes"
+msgstr "Dölj klasser"
+
 msgid "hide_keyword_switcher"
 msgstr "Göm tangentbordsväxlaren"
+
+msgid "hide_slides"
+msgstr "Dölj bilder"
 
 msgid "highest_level_reached"
 msgstr "Högsta uppnådda nivån"
@@ -507,12 +847,32 @@ msgstr "Högsta uppnådda nivån"
 msgid "ill_work_some_more"
 msgstr "Jag jobbar på det lite till"
 
-#, fuzzy
 msgid "image_invalid"
 msgstr "Bilden du valde är ogiltig."
 
+msgid "improve_translation_on_weblate"
+msgstr "Förbättra den här översättningen på Weblate"
+
+msgid "incomplete_command_exception"
+msgstr "Ofullständigt kommando"
+
+msgid "incorrect_handling_of_quotes_exception"
+msgstr "Felaktig hantering av citattecken"
+
+msgid "incorrect_use_of_types_exception"
+msgstr "Felaktig användning av typer"
+
+msgid "incorrect_use_of_variable_exception"
+msgstr "Felaktig användning av variabel"
+
+msgid "indentation_exception"
+msgstr "Felaktig indentering"
+
 msgid "input"
 msgstr "indata från `{ask}`"
+
+msgid "input_variable_role"
+msgstr "Inmatning"
 
 msgid "integer"
 msgstr "ett tal"
@@ -520,11 +880,32 @@ msgstr "ett tal"
 msgid "invalid_class_link"
 msgstr "Ogiltig länk för att gå med i klassen."
 
+msgid "invalid_command_exception"
+msgstr "Ogiltigt kommando"
+
+msgid "invalid_keyword_language_comment"
+msgstr "# Det angivna nyckelordsspråket är ogiltigt, så språket för nyckelorden är engelska"
+
+msgid "invalid_language_comment"
+msgstr "# Det angivna språket är ogiltigt, så språket är engelska"
+
+msgid "invalid_level_comment"
+msgstr "# Den angivna nivån är ogiltig, så nivån är 1"
+
+msgid "invalid_program_comment"
+msgstr "# Det angivna programmet är ogiltigt, försök igen"
+
 msgid "invalid_teacher_invitation_code"
 msgstr "Koden för lärarinbjudan är ogiltig. För att bli lärare, kontakta hello@hedy.org."
 
 msgid "invalid_username_password"
 msgstr "Ogiltigt användarnamn/lösenord."
+
+msgid "invitations_sent"
+msgstr "Alla inbjudningarna skickades med framgång!"
+
+msgid "invite"
+msgstr "Bjud in"
 
 msgid "invite_by_username"
 msgstr "Bjud in via användarnamn"
@@ -538,18 +919,26 @@ msgstr "Du har fått en inbjudan att gå med i klassen"
 msgid "invite_prompt"
 msgstr "Ange ett användarnamn"
 
+msgid "invite_teacher"
+msgstr "Bjud in en lärare"
+
+msgid "invited_on"
+msgstr "Inbjuden den"
+
 msgid "join_class"
 msgstr "Gå med i klassen"
 
 msgid "join_prompt"
 msgstr "Du måste ha ett konto för att gå med i en klass. Vill du logga in nu?"
 
-#, fuzzy
 msgid "keybinding_waiting_for_keypress"
 msgstr "Väntar på en knapptryckning ..."
 
 msgid "keyword_language_invalid"
 msgstr "Välj ett giltigt språk för nyckelord (välj engelska eller ditt eget språk)."
+
+msgid "landcode_phone_number"
+msgstr "Lägg också till ditt lands landkod"
 
 msgid "language"
 msgstr "Språk"
@@ -559,6 +948,9 @@ msgstr "Välj ett giltigt språk."
 
 msgid "languages"
 msgstr "Vilka av de här programspråken har du använt tidigare?"
+
+msgid "last_changed"
+msgstr "Senast ändrad"
 
 msgid "last_edited"
 msgstr "Senast ändrad"
@@ -584,7 +976,6 @@ msgstr "Nivån är inte aktiv"
 msgid "level_future"
 msgstr "Den här nivån öppnas automatiskt den "
 
-#, fuzzy
 msgid "level_invalid"
 msgstr "Hedy-nivån är ogiltig."
 
@@ -594,11 +985,20 @@ msgstr "Den här nivån är inte tillgänglig för din klass ännu"
 msgid "level_title"
 msgstr "Nivå"
 
+msgid "levels"
+msgstr "nivåer"
+
 msgid "link"
 msgstr "Länk"
 
+msgid "linkedin_page"
+msgstr "Hedy på LinkedIn"
+
 msgid "list"
 msgstr "en lista"
+
+msgid "list_variable_role"
+msgstr "förteckning"
 
 msgid "logged_in_to_share"
 msgstr "Du måste vara inloggad för att spara och dela ett program."
@@ -631,9 +1031,8 @@ msgstr ""
 "Fortsätt programmera!\n"
 "Hedy-teamet"
 
-#, fuzzy
 msgid "mail_hello"
-msgstr "Hej {användarnamn}!"
+msgstr "Hej {username}!"
 
 msgid "mail_recover_password_body"
 msgstr ""
@@ -689,11 +1088,53 @@ msgstr "Prenumerera på Hedys nyhetsbrev"
 msgid "main_subtitle"
 msgstr "Textprogrammering för klassrummet"
 
+msgid "main_title"
+msgstr "Hedy Ordförande"
+
+msgid "make_adventure_private"
+msgstr "Gör privat"
+
+msgid "make_adventure_private_prompt"
+msgstr "Vill du göra det här äventyret privat? Andra lärare kommer inte längre att kunna se det, men skaparen kan dela det igen."
+
+msgid "make_public"
+msgstr "Publicera"
+
 msgid "make_sure_you_are_done"
 msgstr "Se till att du är färdig! Du kommer inte att kunna ändra ditt program när du klickat på \"Lämna in\"."
 
 msgid "male"
 msgstr "Kille"
+
+msgid "manage_students"
+msgstr "Hantera elever"
+
+msgid "manage_students_info"
+msgstr "Här kan du lägga till studenter genom att skapa deras konton, bjuda in dem eller ta bort dem från din klass."
+
+msgid "mistake_how_to_fix"
+msgstr "Hur man fixar det"
+
+msgid "mistake_what_goes_wrong"
+msgstr "Vad elever får fel"
+
+msgid "more_adventures"
+msgstr "Fler äventyr"
+
+msgid "more_info"
+msgstr "Ytterligare upplysningar"
+
+msgid "more_options"
+msgstr "Fler alternativ"
+
+msgid "multiple_keywords_warning"
+msgstr "Du försöker använda nyckelordet {orig_keyword} , men detta nyckelord kan ha flera betydelser. Välj det du försöker använda från denna lista och kopiera klistra in det i din kod, lockigt tandställning ingår: {keyword_list}"
+
+msgid "multiple_levels_warning"
+msgstr "Vi har märkt att du både har valt flera nivåer och inkluderat kodslippar i ditt äventyr, detta kan orsaka problem med syntax highlighter och automatisk översättning av nyckelord"
+
+msgid "mute"
+msgstr "Tyst"
 
 msgid "my_account"
 msgstr "Mitt konto"
@@ -707,8 +1148,14 @@ msgstr "Mina lektioner"
 msgid "my_messages"
 msgstr "Mina meddelanden"
 
+msgid "my_public_profile"
+msgstr "Min offentliga profil"
+
 msgid "name"
 msgstr "Namn"
+
+msgid "nav_hedy"
+msgstr "Hedy Ordförande"
 
 msgid "nav_learn_more"
 msgstr "Lär dig mer"
@@ -716,14 +1163,32 @@ msgstr "Lär dig mer"
 msgid "nav_start"
 msgstr "Hem"
 
+msgid "never"
+msgstr "Aldrig någonsin"
+
+msgid "new_class_page"
+msgstr "Ny klass"
+
 msgid "new_password"
 msgstr "Nytt lösenord"
+
+msgid "new_password_repeat"
+msgstr "Upprepa nytt lösenord"
 
 msgid "newline"
 msgstr "en ny rad"
 
+msgid "newsletter"
+msgstr "Nyhetsbrev"
+
+msgid "next_adventure"
+msgstr "Nästa äventyr"
+
 msgid "next_page"
 msgstr "Nästa sida"
+
+msgid "next_student"
+msgstr "Nästa student"
 
 msgid "no"
 msgstr "Nej"
@@ -734,15 +1199,32 @@ msgstr "Inget konto?"
 msgid "no_accounts"
 msgstr "Det finns inga konton att skapa."
 
+msgid "no_adventures_in_level"
+msgstr "Inga äventyr på nivå"
+
+msgid "no_adventures_yet"
+msgstr "Det finns på offentliga äventyr som matchar dessa kriterier. Försök att söka efter något annat."
+
+msgid "no_built_in_adventures_available"
+msgstr "Inga inbyggda äventyr tillgängliga"
+
+msgid "no_custom_adventures_available"
+msgstr "Inga egna äventyr tillgängliga"
+
+msgid "no_existing_class"
+msgstr "Inga befintliga klasser"
+
 msgid "no_more_flat_if"
 msgstr "Från och med nivå 8 måste koden efter `{if}` placeras på nästa rad och börja med fyra mellanslag."
 
-#, fuzzy
 msgid "no_programs"
 msgstr "Du har inga program än."
 
 msgid "no_shared_programs"
 msgstr "har inga delade program ..."
+
+msgid "no_students"
+msgstr "Det finns inga elever i denna klass"
 
 msgid "no_such_adventure"
 msgstr "Det här äventyret finns inte!"
@@ -755,6 +1237,15 @@ msgstr "Det finns ingen sådan Hedy-nivå!"
 
 msgid "no_such_program"
 msgstr "Det finns inget sådant Hedy-program!"
+
+msgid "no_tag"
+msgstr "Ingen tagg angavs!"
+
+msgid "no_usernames_found"
+msgstr "Inga användare hittades"
+
+msgid "not_adventure_yet"
+msgstr "Du måste fylla i ett äventyrsnamn först"
 
 msgid "not_enrolled"
 msgstr "Verkar som att du inte är i den här klassen!"
@@ -771,11 +1262,26 @@ msgstr "Du måste vara inloggad för att lämna in en uppgift."
 msgid "not_teacher"
 msgstr "Verkar som att du inte är en lärare!"
 
+msgid "not_used_in_classes"
+msgstr "Använd inte för närvarande i någon klass. Gå till För Lärare > Klasssida > Anpassa > Anpassa nivåer för att lägga till äventyret till en nivå för dina elever. "
+
 msgid "number"
 msgstr "ett tal"
 
 msgid "number_lines"
 msgstr "Antal rader"
+
+msgid "number_of_errors"
+msgstr "Antal fel: {number_of_errors}"
+
+msgid "ok"
+msgstr "OK"
+
+msgid "on_this_page"
+msgstr "På den här sidan"
+
+msgid "one_level_error"
+msgstr "Du måste välja minst en nivå."
 
 msgid "only_you_can_see"
 msgstr "Bara du kan se det här programmet."
@@ -810,11 +1316,20 @@ msgstr "Annat"
 msgid "other_text"
 msgstr "Ett annat textbaserat språk"
 
+msgid "outdated_class_warning"
+msgstr "Denna klass har föråldrat innehåll."
+
 msgid "overwrite_warning"
 msgstr "Du har redan ett program med det här namnet; om du sparar det här programmet kommer det att ersätta det gamla. Är du säker?"
 
+msgid "owner"
+msgstr "Ägare"
+
 msgid "page_not_found"
 msgstr "Vi kunde inte hitta den sidan!"
+
+msgid "pair_with_teacher"
+msgstr "Jag skulle vilja bli ihop med en annan lärare för hjälp"
 
 msgid "password"
 msgstr "Lösenord"
@@ -846,12 +1361,20 @@ msgstr "Lösenordet har uppdaterats."
 msgid "passwords_six"
 msgstr "Alla lösenord måste ha minst sex tecken."
 
+msgid "passwords_too_short"
+msgstr "Lösenord måste vara minst 6 tecken långa. Rätta följande lösenord, så att de är minst 6 symboler: {passwords}"
+
 msgid "pending_invites"
 msgstr "Väntande inbjudningar"
 
-#, fuzzy
 msgid "people_with_a_link"
-msgstr "Andra som har länken kan se detta program. Det finns också på sidan \"Utforska\"."
+msgstr "Andra som har länken kan se programmet. Det visas också på din offentliga profilsida om du har en sådan."
+
+msgid "performance_graph"
+msgstr "Resultatdiagram"
+
+msgid "performance_graph_info"
+msgstr "En graf där du kan se hur många äventyr dina elever har avslutat, bredvid hur många körningar och fel de har utfört per nivå."
 
 msgid "period"
 msgstr "en punkt"
@@ -862,17 +1385,53 @@ msgstr "Personlig text"
 msgid "personal_text_invalid"
 msgstr "Din personliga text är ogiltig."
 
+msgid "phone_number"
+msgstr "Telefonnummer"
+
+msgid "pick_a_level"
+msgstr "Välj en nivå"
+
 msgid "preferred_keyword_language"
 msgstr "Önskat språk för nyckelord"
 
 msgid "preferred_language"
 msgstr "Önskat språk"
 
+msgid "prepare_a_level"
+msgstr "Förbered en nivå"
+
+msgid "prepare_a_level_info"
+msgstr "Allt du behöver för en nivå på ett ställe: vad som är nytt i det, diabilder att lära ut det med, arbetsboken att dela ut, och de misstag dina elever sannolikt kommer att göra."
+
+msgid "prepare_level"
+msgstr "Förbered nivå"
+
+msgid "present"
+msgstr "Närvarande"
+
 msgid "preview"
 msgstr "Förhandsgranskning"
 
+msgid "preview_as_student"
+msgstr "Förhandsgranskningskurs som student"
+
+msgid "previewing_adventure"
+msgstr "Förhandsgranskning av äventyr"
+
+msgid "previewing_class"
+msgstr "Du förhandsgranskar klass <em> {class_name} </em> som lärare."
+
 msgid "previous_campaigns"
 msgstr "Visa tidigare kampanjer"
+
+msgid "previous_page"
+msgstr "Föregående sida"
+
+msgid "print_accounts"
+msgstr "Skriv ut"
+
+msgid "print_accounts_title"
+msgstr "Studentens konton för hedy.org"
 
 msgid "print_logo"
 msgstr "skriv"
@@ -901,6 +1460,18 @@ msgstr "Det här programmet innehåller ett fel. Är du säker på att du vill d
 msgid "program_header"
 msgstr "Mina program"
 
+msgid "program_size_too_long"
+msgstr "Ditt program kanske inte är längre än {amount_lines} linjer!"
+
+msgid "program_status_accepted"
+msgstr "Programmet är godkänt"
+
+msgid "program_status_not_accepted"
+msgstr "Programmet är inte accepterat"
+
+msgid "program_too_large_exception"
+msgstr "Programmen är för stora"
+
 msgid "programming_experience"
 msgstr "Har du erfarenhet av programmering?"
 
@@ -913,8 +1484,20 @@ msgstr "Program"
 msgid "prompt_join_class"
 msgstr "Vill du gå med i den här klassen?"
 
+msgid "provided_username_duplicates"
+msgstr "Du har levererat följande användarnamn mer än en gång: {usernames}"
+
 msgid "public"
 msgstr "Offentlig"
+
+msgid "public_adventures"
+msgstr "Bläddra bland offentliga äventyr"
+
+msgid "public_content"
+msgstr "Offentligt innehåll"
+
+msgid "public_content_info"
+msgstr "Här hittar du våra offentliga äventyr. Dessa är äventyr som gjorts av andra lärare från hela världen. Ta en titt och känn dig fri att använda äventyr i dina egna lektioner."
 
 msgid "public_invalid"
 msgstr "Avtalsvalet är ogiltigt"
@@ -937,6 +1520,9 @@ msgstr "Mina senaste program"
 msgid "recover_password"
 msgstr "Begär återställning av lösenord"
 
+msgid "reject_program"
+msgstr "Avvisa program"
+
 msgid "remove"
 msgstr "Ta bort"
 
@@ -949,8 +1535,20 @@ msgstr "Är du säker på att du vill ta bort anpassningarna för den här klass
 msgid "remove_student_prompt"
 msgstr "Är du säker på att du vill ta bort eleven från klassen?"
 
+msgid "remove_user_prompt"
+msgstr "Bekräfta att du tar bort användaren från klassen."
+
+msgid "rename_class"
+msgstr "Byt namnklass"
+
+msgid "rename_class_prompt"
+msgstr "Vad är namnet på den här kursen?"
+
 msgid "repair_program_logo_alt"
 msgstr "Ikon för programreparation"
+
+msgid "repeat_dep"
+msgstr "Från och med nivå 8, `{repeat}` måste användas med indentering. Du kan se exempel på fliken `{repeat}` på nivå 8."
 
 msgid "repeat_match_password"
 msgstr "Det upprepade lösenordet stämmer inte."
@@ -966,6 +1564,9 @@ msgstr "Är du säker på att du vill rapportera det här programmet?"
 
 msgid "report_success"
 msgstr "Programmet har rapporterats"
+
+msgid "request_invalid"
+msgstr "Begäran ogiltig"
 
 msgid "request_teacher"
 msgstr "Vill du ansöka om ett lärarkonto?"
@@ -988,11 +1589,20 @@ msgstr "Återställ"
 msgid "reset_password"
 msgstr "Återställ lösenord"
 
+msgid "restart"
+msgstr "Starta om"
+
 msgid "retrieve_adventure_error"
 msgstr "Du får inte se detta äventyr!"
 
 msgid "retrieve_class_error"
 msgstr "Bara lärare kan hämta klasser"
+
+msgid "retrieve_tag_error"
+msgstr "Fel vid sökning av taggar"
+
+msgid "role"
+msgstr "Roll"
 
 msgid "run_code_button"
 msgstr "Kör kod"
@@ -1006,11 +1616,35 @@ msgstr "Du måste ha ett konto för att spara ditt program. Vill du logga in nu?
 msgid "save_success_detail"
 msgstr "Programmet har sparats."
 
+msgid "save_turtle_drawing"
+msgstr "Spara ritning"
+
+msgid "saving_language_failed"
+msgstr "Att ändra äventyrets språk har misslyckats."
+
 msgid "search"
 msgstr "Sök ..."
 
 msgid "search_button"
 msgstr "Sök"
+
+msgid "search_results"
+msgstr "Sökresultat"
+
+msgid "second_teacher"
+msgstr "Andra lärare"
+
+msgid "second_teacher_copy_prompt"
+msgstr "Är du säker på att du vill kopiera den här läraren?"
+
+msgid "second_teacher_prompt"
+msgstr "Ange ett lärarnamn för att bjuda in dem."
+
+msgid "second_teacher_warning"
+msgstr "Alla lärare i denna klass kan anpassa den."
+
+msgid "see_adventure_shared_class"
+msgstr "Du kan se detta äventyr eftersom du delar klass {class_name} med {creator}"
 
 msgid "see_certificate"
 msgstr "Se diplom för {username}!"
@@ -1020,6 +1654,21 @@ msgstr "Välj"
 
 msgid "select_adventures"
 msgstr "Välj och beställ äventyr"
+
+msgid "select_all"
+msgstr "Välj alla"
+
+msgid "select_classes"
+msgstr "Välj klasser"
+
+msgid "select_lang"
+msgstr "Välj språk"
+
+msgid "select_levels"
+msgstr "Välj nivåer"
+
+msgid "selected"
+msgstr "Markerade"
 
 msgid "self_removal_prompt"
 msgstr "Är du säker på att du vill lämna den här klassen?"
@@ -1033,14 +1682,26 @@ msgstr "Denna inbjudan skickas av"
 msgid "sent_password_recovery"
 msgstr "Du bör snart få ett e-postmeddelande med instruktioner hur du återställer ditt lösenord."
 
+msgid "set_adventure_name"
+msgstr "Vad är namnet du vill ge till ditt äventyr?"
+
 msgid "settings"
 msgstr "Mina inställningar"
+
+msgid "settings_header"
+msgstr "Inställningar"
 
 msgid "share_by_giving_link"
 msgstr "Visa ditt program för andra genom att ge dem länken nedan:"
 
+msgid "share_with_teachers"
+msgstr "Dela med lärare"
+
 msgid "share_your_program"
 msgstr "Dela ditt program"
+
+msgid "show_editor"
+msgstr "Visa editor"
 
 msgid "signup_student_or_teacher"
 msgstr "Är du elev eller lärare?"
@@ -1051,27 +1712,98 @@ msgstr "ett enkelt citattecken"
 msgid "slash"
 msgstr "ett snedstreck"
 
+msgid "sleeping"
+msgstr "Sova..."
+
+msgid "slides"
+msgstr "Bildspel"
+
+msgid "slides_card_info"
+msgstr "Färdiggjorda bilder för varje Hedy nivå, att använda medan du undervisar. Du kan presentera dem direkt från din webbläsare."
+
+msgid "slides_for_level"
+msgstr "Bild för nivå"
+
+msgid "slides_info"
+msgstr "För varje nivå av Hedy har vi skapat diabilder för att hjälpa dig att undervisa. Bilderna innehåller förklaringar av varje nivå, och Hedy kod exempel som du kan köra inuti diabilder. Introduktionsbilder är en allmän förklaring av Hedy. Klicka bara på \"Present\" och kom igång! Medan du presenterar kan du trycka på \"S\" för att starta upp högtalarens anteckningar. Dessa anteckningar kommer att vägleda dig genom din lektion och kommer att erbjuda dig undervisning tips."
+
+msgid "slides_level_info"
+msgstr "Presentera nivån, ett koncept åt gången"
+
 msgid "social_media"
 msgstr "Sociala medier"
 
-#, fuzzy
+msgid "solution"
+msgstr "Lösning"
+
+msgid "solution_example"
+msgstr "Exempel på lösning"
+
+msgid "solution_example_explanation"
+msgstr "Det är här lösningen på ditt äventyr går. Detta kan användas om du vill dela detta äventyr med andra lärare, så att de kan veta vad din föreslagna lösning är."
+
+msgid "some_rows_missing_separator"
+msgstr "Följande rader saknas ett semikolon, så antingen användarnamnet eller lösenordet saknas: {rows}"
+
 msgid "something_went_wrong_keyword_parsing"
-msgstr "Det finns ett misstag i ditt äventyr; är alla nyckelord skrivna inom { }?"
+msgstr "Det finns ett fel i ditt äventyr. Har alla nyckelord omgetts korrekt med klammerparenteser?"
 
 msgid "space"
 msgstr "ett mellanslag"
 
+msgid "standard_new_class"
+msgstr "Ny standardklass"
+
+msgid "standard_new_class_explanation"
+msgstr "Skapa en klass med de äventyr som Hedy-teamet har gjort."
+
 msgid "star"
 msgstr "en stjärna"
+
+msgid "start_learning"
+msgstr "Nu sätter vi igång!"
+
+msgid "start_teaching"
+msgstr "Skapa ett konto"
 
 msgid "step_title"
 msgstr "Uppgift"
 
+msgid "stepper_variable_role"
+msgstr "stäpp"
+
+msgid "stop"
+msgstr "Sluta"
+
 msgid "stop_code_button"
 msgstr "Stoppa programmet"
 
+msgid "string"
+msgstr "Texten"
+
+msgid "student_accounts_created"
+msgstr "Framgångsrikt skapade studentkonton"
+
+msgid "student_adventures_table"
+msgstr "Studentäventyr"
+
+msgid "student_adventures_table_explanation"
+msgstr "Denna tabell visar program som skapats av studenter för varje äventyr i en nivå. Genom att klicka på ögonikonen, kan du visa programmets sida; efter att ha granskat programmet, kan du kryssa i checkmark för att indikera slutförande."
+
 msgid "student_already_invite"
 msgstr "Eleven har redan en väntande inbjudan."
+
+msgid "student_in_another_class"
+msgstr "Den här eleven går i en annan klass. Be eleven att lämna alla klasser och försöka igen."
+
+msgid "student_information"
+msgstr "Information till studerande"
+
+msgid "student_information_explanation"
+msgstr "Tabellen visar grundläggande information om eleverna i din klass. Det finns också flera åtgärder du kan göra i tabellen: ändra en elevs lösenord genom att klicka på pennans ikon, visa programmets sida för en student genom att klicka på kodikonen och ta bort en elev från klassen genom att klicka på den röda bin-ikonen."
+
+msgid "student_removed_successfully"
+msgstr "Studerande har framgångsrikt avlägsnats från klassen"
 
 msgid "student_signup_header"
 msgstr "Elev"
@@ -1091,18 +1823,47 @@ msgstr "Är du säker på att du vill lämna in det här programmet?"
 msgid "submitted"
 msgstr "Inlämnad"
 
-#, fuzzy
 msgid "submitted_header"
 msgstr "Programmet är inlämnat och kan inte ändras."
 
 msgid "subscribe"
 msgstr "Prenumerera"
 
+msgid "subscribe_message"
+msgstr "Håll dig uppdaterad med våra senaste nyheter och evenemang genom att prenumerera på vårt nyhetsbrev. Du kan välja att klicka på knappen nedan. Om du ändrar dig senare, använd avanmälningslänken i någon av våra e-postmeddelanden."
+
 msgid "subscribe_newsletter"
 msgstr "Prenumerera på nyhetsbrevet"
 
+msgid "subscribed_header"
+msgstr "Du är prenumererad"
+
+msgid "subscribed_message"
+msgstr "Tack för att du prenumererar på vårt nyhetsbrev! Vi hoppas att du njuter av det och vi skulle älska att höra någon feedback du har i vår <a target=\"_blank\" href=\"https://discord.gg/8yY7dEme9r\"> Discord server </a>. Om du ändrar dig senare, använd avprenumerationslänken i någon av våra e-postmeddelanden."
+
+msgid "successful_runs"
+msgstr "Lyckade körningar: {successful_runs}"
+
+msgid "successfully_subscribed"
+msgstr "Du har framgångsrikt prenumererat på vårt nyhetsbrev"
+
 msgid "surname"
 msgstr "Förnamn"
+
+msgid "survey_skip"
+msgstr "Visa inte det här igen."
+
+msgid "survey_submit"
+msgstr "Skicka"
+
+msgid "tag_in_adventure"
+msgstr "Tagg i äventyr"
+
+msgid "tag_input_placeholder"
+msgstr "Skriv in en ny tagg"
+
+msgid "tags"
+msgstr "Taggar"
 
 msgid "teacher"
 msgstr "Lärare"
@@ -1122,18 +1883,23 @@ msgstr "Lärare"
 msgid "teacher_welcome"
 msgstr "Välkommen till Hedy! Du är nu den stolta ägaren av ett lärarkonto som ger dig möjlighet att skapa klasser och bjuda in elever."
 
-#, fuzzy
+msgid "teachers"
+msgstr "Lärare"
+
+msgid "teaching_materials"
+msgstr "Undervisningsmaterial"
+
+msgid "teaching_materials_info"
+msgstr "Här hittar du undervisningsmaterial."
+
 msgid "template_code"
-msgstr ""
-"Detta är förklaringen till mitt äventyr!\n"
-"\n"
-"Så här kan jag visa ett kommando: <code>{print}</code>\n"
-"\n"
-"Men ibland kanske jag vill visa en kodsnutt, så här:\n"
-"<pre>\n"
-"ask Vad heter du?\n"
-"echo så ditt namn är\n"
-"</pre>"
+msgstr "Det här är beskrivningen av mitt äventyr!\\n\\nSå här kan jag visa ett kommando: <code>print</code>\\n\\nMen ibland kanske jag vill visa ett kodavsnitt, så här:\\n<pre>\\nask What's your name?\\nprint so your name is _\\n</pre>"
+
+msgid "template_code_solution"
+msgstr "Detta är lösningen på mitt äventyr! Och detta är rätt kod: <pre> fråga Vad är ditt namn? print så ditt namn är svar </pre>"
+
+msgid "this_adventure_has_an_example_solution"
+msgstr "Detta äventyr har en exempellösning"
 
 msgid "this_turns_in_assignment"
 msgstr "Detta lämnar in uppgiften till din lärare."
@@ -1156,6 +1922,9 @@ msgstr "Hedy - Anpassa klassen"
 msgid "title_for-teacher"
 msgstr "Hedy – För lärare"
 
+msgid "title_grade_class"
+msgstr "Klassklass"
+
 msgid "title_learn-more"
 msgstr "Hedy - Lär dig mer"
 
@@ -1165,11 +1934,17 @@ msgstr "Hedy - Logga in"
 msgid "title_my-profile"
 msgstr "Hedy - Mitt konto"
 
+msgid "title_performance_graph"
+msgstr "Resultatdiagram"
+
 msgid "title_privacy"
 msgstr "Hedy - Sekretessvillkor"
 
 msgid "title_programs"
 msgstr "Hedy – Mina program"
+
+msgid "title_public-adventures"
+msgstr "Hedy - Offentliga äventyr"
 
 msgid "title_recover"
 msgstr "Hedy - Återställ konto"
@@ -1189,26 +1964,92 @@ msgstr "Hedy - Visa äventyr"
 msgid "token_invalid"
 msgstr "Din inloggningstoken är ogiltig."
 
+msgid "too_many_accounts"
+msgstr "Du kan inte skapa mer än 100 studentkonton."
+
+msgid "tooltip_level_locked"
+msgstr "Din lärare inaktiverade den här nivån"
+
 msgid "translate_error"
 msgstr "Något gick fel när koden översattes. Testa att köra koden för att se om den har ett fel. Kod med fel kan inte översättas."
 
 msgid "translating_hedy"
 msgstr "Översätta Hedy"
 
+msgid "translator"
+msgstr "Översättare"
+
+msgid "turned_into_teacher"
+msgstr "Grattis, du blev lärare."
+
+msgid "unarchive"
+msgstr "Oarkiverande"
+
+msgid "unarchive_class"
+msgstr "Oskarp klass"
+
 msgid "unauthorized"
 msgstr "Du har inte åtkomst till den här sidan"
+
+msgid "unfavourite_confirm"
+msgstr "Är du säker på att du vill unfavorisera detta program?"
+
+msgid "unfavourite_success"
+msgstr "Ditt program är ovärdigt."
+
+msgid "unknown_variable_role"
+msgstr "okänd"
 
 msgid "unsaved_class_changes"
 msgstr "Det finns osparade ändringar; är du säker på att du vill lämna sidan?"
 
+msgid "unsubmit_program"
+msgstr "Avsluta program"
+
+msgid "unsubmit_warning"
+msgstr "Är du säker på att du vill avbryta detta program?"
+
+msgid "unsubmitted"
+msgstr "Ej beviljat"
+
+msgid "unsubscribed_header"
+msgstr "Du har blivit avskriven"
+
+msgid "unsubscribed_message"
+msgstr "Sorgligt att se dig gå. Om du avregistrerade av misstag kan du omprenumerera genom att fylla i <a href=\"http://eepurl.com/hk77Mv\"> detta formulär </a> ."
+
+msgid "update"
+msgstr "Uppdatera"
+
 msgid "update_adventure_prompt"
 msgstr "Är du säker på att du vill uppdatera det här äventyret?"
+
+msgid "update_class_prompt"
+msgstr "Är du säker på att du vill uppdatera kursen?"
 
 msgid "update_public"
 msgstr "Uppdatera offentlig profil"
 
+msgid "updated"
+msgstr "Uppdaterad"
+
 msgid "updating_indicator"
 msgstr "Uppdaterar"
+
+msgid "use_custom_passwords"
+msgstr "Ange dina egna lösenord"
+
+msgid "use_generated_passwords"
+msgstr "Skapa lösenord automatiskt"
+
+msgid "use_of_blanks_exception"
+msgstr "Användning av blanktecken i program"
+
+msgid "use_of_nested_functions_exception"
+msgstr "Användning av nästlade funktioner"
+
+msgid "used_in"
+msgstr "Används i:"
 
 msgid "user"
 msgstr "användare"
@@ -1219,17 +2060,110 @@ msgstr "Användaren finns inte eller har ingen offentlig profil"
 msgid "username"
 msgstr "Användarnamn"
 
+msgid "username_contains_separator"
+msgstr "Användarnamn kan inte innehålla ett semikolon. Kanske vill du ange dina egna lösenord? Om så är fallet, klicka på lösenorden växla och skapa konton igen. Om så inte är fallet, ta bort semikolon från följande användarnamn: {usernames}"
+
 msgid "username_empty"
 msgstr "Du har inte matat in något användarnamn!"
 
 msgid "username_invalid"
 msgstr "Ditt användarnamn är ogiltigt."
 
+msgid "username_invalid_characters"
+msgstr "Användarnamn får bara innehålla bokstäver, siffror och tecknen _ - . (inga mellanslag eller @)."
+
 msgid "username_three"
 msgstr "Användarnamn måste ha minst tre tecken."
 
+msgid "usernames_invalid_characters"
+msgstr "Användarnamn får bara innehålla bokstäver, siffror och tecknen _ - . (inga mellanslag eller @). Rätta följande användarnamn: {usernames}"
+
+msgid "usernames_too_short"
+msgstr "Användarnamnet måste vara minst 3 tecken långt. Rätta följande användarnamn, så att de är 3 eller fler symboler: {usernames}"
+
+msgid "usernames_unavailable"
+msgstr "Följande användarnamn är inte tillgängliga: {usernames} . Du kan skapa liknande konton, till exempel genom att lägga till ett understreck eller ditt klassnamn."
+
+msgid "view_adventures"
+msgstr "Visa äventyr"
+
+msgid "view_classes"
+msgstr "Visa klasser"
+
 msgid "view_program"
 msgstr "Visa program"
+
+msgid "view_slides"
+msgstr "Visa bilder"
+
+msgid "waiting_for_submit"
+msgstr "Väntar på att bli skickad"
+
+msgid "walker_variable_role"
+msgstr "gångjärn"
+
+msgid "weblate_modal_text"
+msgstr "Hedys översättningar underhålls av gemenskapen och kan uppdateras via plattformen Weblate. Läs mer i <a href=\"https://github.com/hedyorg/hedy/wiki/Hedy-Translation-Tutorial\" target=\"_blank\" rel=\"noopener\">Hedys översättningshandledning</a>. Tack för ditt bidrag!"
+
+msgid "website"
+msgstr "Webbplats"
+
+msgid "what_is_new_in_level"
+msgstr "Vad är nytt på den här nivån?"
+
+msgid "what_is_your_role"
+msgstr "Vad är din roll?"
+
+msgid "work_in_progress"
+msgstr "Pågående arbete"
+
+msgid "workbook"
+msgstr "Arbetsbok"
+
+msgid "workbook_circle_question_text"
+msgstr "**Fråga**: Cirkel {goal} i denna kod:"
+
+msgid "workbook_circle_question_title"
+msgstr "Tilldela"
+
+msgid "workbook_define_question_text"
+msgstr "**Fråga**: Vad betyder {word}?"
+
+msgid "workbook_define_question_title"
+msgstr "Definiera"
+
+msgid "workbook_input_question_text"
+msgstr "**Fråga**: Vilken kod sippet producerade denna utmatning?"
+
+msgid "workbook_input_question_title"
+msgstr "Inmatning"
+
+msgid "workbook_level_info"
+msgstr "Övningar att skriva ut, bort från skärmen"
+
+msgid "workbook_multiple_choice_question_text"
+msgstr "**Fråga**: Är denna kod korrekt eller har den ett fel?"
+
+msgid "workbook_multiple_choice_question_title"
+msgstr "Välj"
+
+msgid "workbook_open_question_title"
+msgstr "Oavslutad fråga"
+
+msgid "workbook_output_question_text"
+msgstr "**Fråga**: Vad är utdata från denna kod?"
+
+msgid "workbook_output_question_title"
+msgstr "Utmatning"
+
+msgid "workbooks"
+msgstr "Arbetsböcker"
+
+msgid "workbooks_info"
+msgstr "Övningar som skrivs ut per nivå, så att dina elever kan öva på att läsa och skriva Hedy-kod från datorn."
+
+msgid "written_by"
+msgstr "Skrivet av"
 
 msgid "year_invalid"
 msgstr "Mata in ett år mellan 1900 och {current_year}."
@@ -1754,3 +2688,4 @@ msgstr "Ditt program"
 
 #~ msgid "username_special"
 #~ msgstr "Användarnamn får inte innehålla `:` eller `@`."
+
