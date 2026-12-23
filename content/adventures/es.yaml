@@ -1,14 +1,14 @@
 adventures:
     story:
-        name: Historia
+        name: historia
         default_save_name: Historia
         description: Haz una historia breve
         levels:
             1:
                 story_text: |
-                    En el nivel 1 puedes crear una historia con un protagonista que tú elijas.
+                    En el nivel 1 puedes crear una historia con un protagonista distinto que tú mismo eliges.
 
-                    En la primera línea, usa `{ask}` y pregunta quién es el personaje principal de tu historia. Luego utiliza {answer} para usar el nombre del personaje.
+                    En la primera línea, utiliza `{ask}` y pregunta quién será el protagonista de tu historia. Luego utiliza `{answer}` si quieres emplear el nombre del personaje.
                 example_code: |
                     ```
                     {ask} El protagonista de esta historia es
@@ -45,10 +45,10 @@ adventures:
                     ```
                     nombre {is} {ask} ¿Cómo se llama el protagonista?
                     {print} nombre está caminando por el bosque
-                    {print} nombre está bastante asustado
-                    {print} Por todos lados se oyen extraños ruidos
+                    {print} nombre está un poco asustada
+                    {print} De repente oye un ruido extraño...
                     {sleep}
-                    {print} nombre tiene miedo de que éste sea un bosque encantado
+                    {print} nombre tiene miedo de que este sea un bosque encantado
                     ```
                 story_text_2: |
                     ### Ejercicio
@@ -120,10 +120,10 @@ adventures:
             6:
                 story_text: |-
                     ¡Ahora que puedes usar `{elif}` puedes crear una historia incluso más interactiva! Podrías crear varios personajes que, por ejemplo, tengan diferentes características.
-                    O podrías hacer que tu jugador elija qué camino tomar, qué puerta abrir o qué poción mágica beber...
+                    O podrías hacer que tu jugador elija qué camino tomar, qué puerta abrir, o qué poción mágica beber...
 
                     ### Ejercicio
-                    Crea tu propia historia con 3 opciones o más usando {elif}.
+                    Crea tu propia historia con 3 opciones o más usando `{elif}`.
                 example_code: |
                     ```
                     character {is} {ask} '¿Quién te ayudará en tu aventura?'
@@ -140,9 +140,11 @@ adventures:
                     ```
                     {print} '¡OH NO! ¡El T-rex se está acercando!'
                     final = {ask} '¿Quieres un final triste o feliz?'
+                    #Contar el final feliz de la historia:
                     {if} final {is} feliz
                         {print} 'Justo a tiempo Richard salta de vuelta en la máquina del tiempo!'
                         {print} _
+                    #Contar el triste final de la historia:
                     {else}
                         {print} '¡Oh, no! Richard es demasiado lento...
                         {print} _
@@ -176,29 +178,20 @@ adventures:
                         {print} 'Robin se va a casa'
                     ```
                 story_text_2: |
-                    Al usar los comandos `{and}` y `{or}`, puedes hacer tus historias más versátiles. Puedes hacer dos preguntas y responder a la combinación de ambas.
+                    Al usar los comandos `{and}` y `{or}`, puedes hacer tus historias más versátiles. Puedes hacer varias preguntas y responder a la combinación de ambas.
 
                     ### Ejercicio 1
                     Mira el código de ejemplo y termínalo. Luego añade al menos 2 códigos `{if}`más con `{and}` o `{or}`.
 
                     ### Ejercicio 2
                     Encuentra una historia de un nivel anterior, añade un `{and}` o un `{or}`.
-                    example_code: |
-                    ```
-                    {print} 'Nuestro héroe está caminando por el bosque'
-                    {print} 'El camino se divide en dos'
-                    path = {ask} '¿Qué camino deberíamos elegir?'
-                    weapon = {ask} '¿Qué arma esté sacando?'
-                    {if} path {is} 'left' {and} weapon {is} 'sword'
-                        _
-                    ```
             11:
                 story_text: |
-                    En este nivel puedes usar el comando {for} en tu historia. De esta manera puedes programar fácilmente el libro para niños 'oso pardo, oso pardo, ¿qué ves?'
+                    En este nivel puedes usar el comando `{for}` en tu historia. De esta manera puedes programar fácilmente el libro para niños «oso pardo, oso pardo, ¿qué ves ahí?»
 
                     ### Ejercicio
 
-                    Mira en <a href="https://www.yonkerspublicschools.org/cms/lib/NY01814060/Centricity/Domain/1621/Brown%20Bear%20Book.pdf"> la historia </a> si no la conoces, asegúrate que este igual que el libro.
+                    Lee <a href="https://fliphtml5.com/jmlya/nquy"> la historia </a> si no la conoces, asegúrate que se imprime igual que el libro.
                 example_code: "```\nanimales = _ , _ , _ \n{print} 'Oso pardo, Oso pardo'\n {print} '¿Qué ves?'\n```\n"
             16:
                 story_text: |
@@ -332,7 +325,7 @@ adventures:
                     ```
         name: '{ask}'
     calculator:
-        name: Calculadora
+        name: calculadora
         default_save_name: Calculadora
         description: Haz una calculadora
         levels:
@@ -363,15 +356,15 @@ adventures:
             15:
                 example_code: |
                     ```
-                    {define} calcular_nota_media
+                    {def} calcular_nota_media():
                         total = 0
-                        {for} i {in} {range} 1 {to} 4
-                            nota = {ask} _
+                        {for} i {in} {range} (1,4):
+                            nota = {input} _
                             total = total + _
                             {return} _ / 4
 
-                    nota_media = {call} _
-                    {print} 'Tu nota media es ' nota_media
+                    nota_media = _
+                    {print} ('Tu nota media es ' nota_media)
                     ```
                 story_text: "En esta aventura vamos a crear una calculadora que calcule tu nota media por ti. Si consigues que tu calculadora funcione, puedes avanzar a la siguiente aventura, que te permitirá añadir dos funciones adicionales.\n\n### Ejercicio 1\nRellena los huecos en blanco para hacer que la calculadora funcione.\n* Empieza por la cuarta línea, añade una pregunta para averiguar que nota obtuvo el alumno.\n* En la quinta línea, querrás calcular el total de todas las notas, así que total = total + nota.\n* Después tenemos que establecer el valor devuelto. Queremos devolver la media, así que el total dividio por la cantidad de pruebas (4).\n* Por último completamos el código llamando a la función de la línea 8.\n\n¿Lo conseguiste? ¡Increíble! ¿Quieres añadir aún más a tu calculadora? **¡Esta aventura continúa en la siguiente aventura!**\n"
             11:
@@ -379,18 +372,19 @@ adventures:
                 story_text: "¡Este juego de calculadora te ayuda a practicar las tablas de multiplicación!\n### Ejercicio\nRellena los huecos en blanco. Queremos que este programa pregunte al jugador las siguientes preguntas:\n```\n¿Cuánto es 1 veces 1?\n¿Cuánto es 1 veces 2?\n¿Cuánto es 1 veces 3?\n¿Cuánto es 2 veces 1?\n¿Cuánto es 2 veces 2?\n¿Cuánto es 2 veces 3?\n¿Cuánto es 3 veces 1?\n¿Cuánto es 3 veces 2?\n¿Cuánto es 3 veces 3?\n_\n```\n"
             16:
                 story_text: |
-                    Puedes agregar el bucle `{while}` al jugo de la calculadora que aprendiste a hacer en el nivel anterior.
+                    Puedes agregar el bucle `{while}` al juego de la calculadora que aprendiste a hacer en el nivel anterior.
                     Esto asegura que el jugador no pueda continuar a la siguiente pregunta si se responde incorrectamente.
 
-                    ### Exercise
-                    Add the `{while}` loop in the function, ask the player what number_1 times number_2 is and print their answer.
-                    Then `{call}` the function.
+                    ### Ejercicio
+                    Añade el bucle `{while}` en la función, pregunta al jugador cuánto es el numero_1 multiplicado por el numero_2 e imprime su respuesta.
+                    Después llama a la función.
                 example_code: |
                     ```
-                    {def} nueva_pregunta:
-                        numeros = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
-                        numero_1 = numeros {at} {random}
-                        numero_2 = numeros {at} {random}
+                    #Definir una pregunta:
+                    {def} nueva_pregunta():
+                        numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                        numero_1 = numeros[random]
+                        numero_2 = numeros[random]
                         correcta = numero_1 * numero_2
                         respuesta = 0
                         _
@@ -398,6 +392,7 @@ adventures:
                         _
                         {print}('¡Bien hecho!')
 
+                    #Hacer las preguntas:
                     {print}('Da 10 respuestas correctas para ganar!')
                     {for} i {in} {range}(1, 10):
                         _
@@ -631,7 +626,7 @@ adventures:
                     ### Ejercicio
                     Depure este código. ¡Buena suerte!
     dice:
-        name: Dados
+        name: dados
         default_save_name: Dados
         description: Crea tu propio juego de dados
         levels:
@@ -784,7 +779,7 @@ adventures:
                 story_text: "Por último, vamos a convertir `{for} i {in} {range} 1 {to} 5` en código real de Python, como esto:\n"
         name: '{for}'
     fortune:
-        name: El adivino
+        name: adivino
         default_save_name: El adivino
         description: Deja que Hedy prediga el futuro
         levels:
@@ -995,10 +990,10 @@ adventures:
                     _ {print} nombre ' es mejor en ' asignaturas {at} {random}
                     _ {print} nombre ' su gran miedo es ' miedos {at} {random}
                     ```
-        name: Harry Potter
+        name: harry Potter
         default_save_name: Harry Potter
     haunted:
-        name: La Casa Embrujada
+        name: la casa encantada
         default_save_name: La Casa Embrujada
         description: Escapa de la casa embrujada
         levels:
@@ -1305,7 +1300,7 @@ adventures:
                     ```
         name: '{is}'
     language:
-        name: Idioma
+        name: idioma
         default_save_name: Idioma
         description: Practica palabras en otro idioma
         levels:
@@ -1528,7 +1523,7 @@ adventures:
                         {print}('🥳')
                     ```
     parrot:
-        name: Loro
+        name: loro
         default_save_name: Loro
         description: ¡Crea tu propia mascota loro que copiará lo que digas!
         levels:
@@ -1609,7 +1604,7 @@ adventures:
                     _ _ '🧒 No, Hedy, di ' nueva_palabra
                     ```
     piggybank:
-        name: Cerdito hucha
+        name: cerdito hucha
         default_save_name: Cerdito hucha
         description: ¡Cuenta tu dinero!
         levels:
@@ -1852,7 +1847,7 @@ adventures:
                     ```
         name: '{repeat} 2'
     restaurant:
-        name: Restaurante
+        name: restaurante
         default_save_name: Restaurante
         description: Crea tu propio restaurante virtual
         levels:
@@ -2110,7 +2105,7 @@ adventures:
                     {print} 'Gracias por su pedido!'
                     {print} 'Disfruten de su comida!'
     rock:
-        name: Piedra, papel o tijera
+        name: piedra, papel o tijera
         default_save_name: Piedra_2
         description: Crea tu propio juego de piedra, papel y tijera
         levels:
@@ -2243,7 +2238,7 @@ adventures:
                     {elif} computer_choice {is} tijera {and} your_choice {is} papel
                         {print} 'La computadora ganó!'
     secret:
-        name: Super Espía
+        name: super espía
         default_save_name: Super Espía
         description: Haz tu propio código espía
         levels:
@@ -2375,7 +2370,7 @@ adventures:
         name: ¡Canta una canción! 2
         description: Canta una canción 2
     turtle:
-        name: La tortuga
+        name: tortuga
         default_save_name: Tortuga
         description: Haz tu propio dibujo
         levels:
@@ -2813,7 +2808,7 @@ adventures:
                     Así que no olvides cambiar el valor en el bucle.
 
                     En el código de ejemplo, continuamos hasta que se de una respuesta verdadera.
-                    Si nunca se da la respuesta correcta, 'el bucle nunca termina!
+                    Si nunca se da la respuesta correcta, ¡el bucle nunca termina!
                 example_code: |
                     ```
                     respuesta = 0
@@ -2821,6 +2816,8 @@ adventures:
                         respuesta = {input}('¿Cuánto es 5 veces 5?')
                     {print}('La respuesta es correcta')
                     ```
+                answer_code: |
+                    Respuesta propia
         description: '{while}'
         name: '{while}'
     hotel:
@@ -2850,21 +2847,21 @@ adventures:
                     mensaje_bienvenida(titulo, nombre, pais_procedencia, 105)
                     ```
     calculator_2:
-        name: Calculadora 2
+        name: calculadora 2
         default_save_name: Calculadora 2
         description: Calculadora 2
         levels:
             15:
                 example_code: "```\n# Utiliza tu propio código de la aventura anterior.\n```\n"
-                story_text: "### Ejercicio 2\n**Esta es la segunda parte de esta aventura.** La aventura comienza en la aventura anterior.\nPor supuesto, no quieres calcular la media de 4 pruebas. Podrías querer calcular la media de 10 pruebas, o solo 2...\nPodemos solucionar este problema añadiendo el argumento y la variable 'candidad_de_pruebas'.\n* Empieza una nueva línea en la línea 3. Establece el argumento candidad_de_pruebas preguntando al alumno cuántas pruebas ha realizado.\n* Cambia el 4 de la línea 4 por el nuevo argumento candidad_de_pruebas.\n* Por último, cambia el 4 en la línea 6 a candidad_de_pruebas\n\nPrueba el nuevo programa. ¿Funciona?\n\n### Ejercicio 3\n¿Querías mejorar aún más el programa? ¡Genial! En el programa anterior solo podías calcular la nota media de una asignatura, pero sería mejor si pudieras calcular la nota media de todas las asignaturas que quisieras!\nNo te diremos cómo hacerlo, pero te daremos un consejo: Empieza tu código en la línea con: {define} calcular_nota_media {with} asignatura.\n"
+                story_text: "### Ejercicio 2\n**Esta es la segunda parte de esta aventura.** La aventura comienza en la aventura anterior.\nPor supuesto, no siempre quieres calcular la media de 4 pruebas. Podrías querer calcular la media de 10 pruebas, o solo 2...\nPodemos solucionar este problema añadiendo el argumento y la variable 'candidad_de_pruebas'.\n* Empieza una nueva línea en la línea 3. Establece el argumento candidad_de_pruebas preguntando al alumno cuántas pruebas ha realizado.\n* Cambia el 4 de la línea 4 por el nuevo argumento candidad_de_pruebas.\n* Por último, cambia el 4 en la línea 6 a candidad_de_pruebas\n\nPrueba el nuevo programa. ¿Funciona?\n\n### Ejercicio 3\n¿Querías mejorar aún más el programa? ¡Genial! En el programa anterior solo podías calcular la nota media de una asignatura, ¡pero sería mejor si pudieras calcular la nota media de todas las asignaturas que quisieras!\nNo te diremos cómo hacerlo, pero te daremos un consejo: Empieza tu código en la línea con: `{def} calcular_nota_media(asignatura):`.\n"
     quizmaster:
         name: quizmaster
         description: Crea tu propio cuestionario!
-        default_save_name: quizmaster
+        default_save_name: Presentador de concursos
     years:
         name: año nuevo
-        description: Conteo regresivo para el Año Nuevo!
-        default_save_name: Conteo regresivo para el Año Nuevo
+        description: ¡Cuenta atrás para el Año Nuevo!
+        default_save_name: Cuenta atrás de Año Nuevo
     and_or_command:
         name: '{and} y {or}'
         description: y, o
