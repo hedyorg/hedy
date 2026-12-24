@@ -452,8 +452,8 @@ adventures:
         levels:
             4:
                 story_text: |
-                    Yeni bir komut zamanı! `{clear}` ile çıktı ekranınızdaki tüm metni temizleyebilirsiniz. Bu şekilde ekranınızın çok fazla metinle dolmasını önleyebilirsiniz.
-                    Dikkat! Eğer bir `{clear}` komutu kullanıyorsanız, bunun yanında bir `{sleep}` kullanmayı unutmayın. Aksi takdirde Hedy size okumaya zaman bırakmadan ekranınızı temizleyecektir!
+                    Yeni bir komut zamanı! `{clear}` komutuyla çıktı ekranındaki bütün metni temizleyebilirsin. Böylece ekranının metinle dolup taşmasını önleyebilirsin.
+                    Dikkat! `{clear}` komutunu kullanıyorsan üstüne `{sleep}` yazman gerekebilir. Yoksa örnekte görebileceğin gibi Hedy sana okuyacak zaman vermeden ekranını temizler!
                 example_code: |
                     ```
                     {print} '3'
@@ -462,7 +462,7 @@ adventures:
                     {clear}
                     {print} '1'
                     {clear}
-                    {print} 'Beklemek...'
+                    {print} 'Bekle...'
                     {sleep} 3
                     {clear}
                     {print} 'SÜRPRİZ!'
@@ -778,19 +778,19 @@ adventures:
             4:
                 story_text: |
                     ### Alıştırma
-                    Bu örnek koddan tüm tırnak işaretlerini kaldırdık, bunları doğru yerlere ekleyebilir misiniz?
+                    Bu örnek koddaki bütün tırnak işaretlerini kaldırdık. Hepsini doğru yerlere ekleyebilir misin?
 
                     ### Alıştırma 2
-                    Önceki seviyeye geri dönün ve falcı kodunuzu kopyalayın. Doğru noktalara tırnak işaretleri ekleyerek kodun bu seviyede çalışmasını sağlayın.
+                    Önceki seviyeye geri dön ve falcı kodunu kopyala. Doğru yerlere tırnak işareti ekleyerek kodun bu seviyede çalışmasını sağla.
                 example_code: |
                     ```
-                    _ Bu koda tırnak işaretlerini ekleyin _
-                    {print} Ben falcı Hedy!
+                    # Bu koda tırnak işaretlerini ekle
+                    {print} Ben falcı Hedy'yim!
                     soru {is} {ask} Ne bilmek istiyorsun?
-                    {print} Sorduğun soru: soru
+                    {print} Sorduğun soru:  soru
                     cevaplar {is} evet, hayır, belki
                     {print} Kristal kürem diyor ki...
-                    {sleep} 2
+                    {sleep} _
                     {print} cevaplar {at} {random}
                     ```
             6:
@@ -1038,23 +1038,23 @@ adventures:
                     ```
             4:
                 story_text: |
-                    Bu seviyede oyunlarınızda tırnak işaretlerini nasıl kullanacağınızı öğreneceksiniz.
+                    Bu seviyede oyunlarında tırnak işaretini nasıl kullanacağını öğreneceksin.
 
                     ### Alıştırma
-                    Perili Evinizi 4. seviyeye dayanıklı yapabilir misiniz?
+                    Perili evini 4. seviyede çalışır hale getirebilir misin?
 
                     ### Alıştırma 2
-                    Önceki seviyeye geri dönün ve perili ev kodunuzu kopyalayın. Doğru noktalara tırnak işaretleri ekleyerek kodun bu seviyede çalışmasını sağlayın.
+                    Önceki seviyeye geri dön ve perili ev kodunu kopyala. Doğru yerlere tırnak işareti ekleyerek kodun bu seviyede çalışmasını sağla.
                 example_code: |
                     ```
-                    _ Bu koda tırnak işaretleri ekleyin _
+                    # Bu koda tırnak işareti ekle
                     {print} Perili evden kaçış!
-                    {print} Önünüzde 3 kapı var...
-                    seçim {is} {ask} Hangi kapıyı seçiyorsunuz?
-                    {print} Seçtiğiniz kapı ... choice
-                    canavarlar {is} bir zombi, bir vampir, KAÇAMAYACAĞINIZ BİR ŞEY
-                    {print} Karşınıza çıkan...
-                    {sleep}
+                    {print} Önünde 3 kapı var...
+                    seçim {is} {ask} Hangi kapıyı seçiyorsun?
+                    {print} Seçtiğin kapı ... seçim
+                    canavarlar {is} bir zombi, bir vampir, HİÇBİR ŞEY YOK KURTULDUN
+                    {print} Karşına çıkan...
+                    {sleep} _
                     {print} canavarlar {at} {random}
                      ```
             5:
@@ -1426,16 +1426,16 @@ adventures:
                     ```
             4:
                 story_text: |
-                    Bu seviyede `{ask}` ve `{print}` komutları ile tırnak işaretlerini kullanmamız gerekiyor.
+                    Bu seviyede `{ask}` ve `{print}` komutlarıyla tırnak işareti kullanmamız gerekiyor.
                     ### Alıştırma
-                    Boşluklardaki tırnak işaretlerini doldurarak kodu tamamlayın.
+                    Boşluklara tırnak işareti koyarak kodu tamamla.
                 example_code: |
                     ```
                     kelimeler {is} gaak, Hedy
-                    {print} _ Papağanınızı eğitin! _
-                    yeni_kelime {is} {ask} _ Ona hangi kelimeyi öğretmek istiyorsunuz? _
+                    {print} _ Papağanını eğit! _
+                    yeni_kelime {is} {ask} _ Ona hangi kelimeyi öğretmek istiyorsun? _
                     {add} yeni_kelime {to_list} kelimeler
-                    {print} _ 🧒 Hadi _ new_word _ de, Hedy!_
+                    {print} _ 🧒 Hadi _ yeni_kelime _ de, Hedy! _
                     {print} _ 🦜 _ kelimeler {at} {random}
                     ```
             5:
@@ -1545,10 +1545,10 @@ adventures:
             4:
                 story_text: |
                     ## 'Tırnak işaretleri'
-                    4. seviyede `{ask}` ve `{print}` artık biraz değişti.
-                    Yazdırmak istediğiniz metni tırnak işaretleri arasına almalısınız.
-                    Bu yararlıdır, çünkü artık istediğiniz tüm kelimeleri yazdırabilirsiniz. Ayrıca `{is}` ile bir şeyi saklamak için kullandığınız kelimeler de buna dahil.
-                    Çoğu programlama dilinde de yazdırırken tırnak işareti kullanılır, böylece gerçek programlamaya bir adım daha yaklaşmış oluruz!
+                    4\. seviyede `{ask}` ve `{print}` değişti.
+                    Yazdırmak istediğin metni tırnak işaretleri arasına yazmalısın.
+                    Bu işine yarar, çünkü artık istediğin bütün kelimeleri yazdırabilirsin. `{is}` komutuyla bir şey saklamak için kullandığın kelimeleri de.
+                    Çoğu programlama dilinde de yazdırırken tırnak işareti kullanılır. Yani gerçek programlamaya bir adım daha yaklaşıyoruz!
                 example_code: |
                     ```
                     {print} 'Şu andan itibaren tırnak işareti kullanmanız gerekiyor!'
@@ -1556,15 +1556,22 @@ adventures:
                     {print} 'Kullanmamız gereken ' cevap
                     ```
                 story_text_2: |
-                    ## Kısaltmalar
-                    Önemli! Artık tırnak işareti kullandığımıza göre, Hedy'nin veya TC'de gibi kısaltmalar için kesme işareti kullandığınızda Hedy'nin kafasının karışacağını unutmayın.
-                    Bu kesme işaretlerini kaldırdığınızdan ve yazım şeklini "Hedy nin" veya "TC de" olarak değiştirdiğinizden emin olun. (Tek tırnak için şimdilik başka çözümümüz yok).
-                    Kesme işaretlerinin yanlış kullanım şeklini görmek için örnek koda göz atın.
+                    ## Kesme işareti
+                    Önemli! Artık tırnak işareti kullandığımız için "Hedy'nin" ya da "Hedy'yim" gibi kelimelerdeki kesme işareti Hedy'nin kafasını karıştırır.
+                    Yazdığın satırda kesme işareti varsa mutlaka çift tırnak işareti kullan!
+                    Kesme işaretinin yanlış kullanımını görmek için örnek koda bak.
                 example_code_2: |
                     ```
-                    _ Kesme işaretlerini kullanmanın yanlış yolu budur _
-                    {print} 'Ayşe'nin çocuklarına bakıyorum.'
-                    {print} 'Çocuklarla oyun'dan daha eğlenceli ne olabilir ki?'
+                    #Bu, kesme işaretinin yanlış kullanımı
+                    {print} 'Hedy'nin çocuklarına bakıyorum'
+                    {print} 'Hedy'nin çocuklarından daha eğlenceli kim var?'
+
+                    #Sorunu böyle çözersin
+                    {print} "Hedy'nin çocuklarına bakıyorum"
+                    {print} "Hedy'nin çocuklarından daha eğlenceli kim var?"
+
+                    # Şimdi sen dene! Aşağıya tırnak işaretli bir kod satırı yaz
+                    _
                     ```
         default_save_name: tırnak_işaretleri
     random_command:
@@ -1802,24 +1809,28 @@ adventures:
                     ```
             4:
                 story_text: |
+                    Restoranda da `{print}` ya da `{ask}` komutuyla tırnak işareti kullanmalısın.
+
                     ### Alıştırma
-                    Çalışması için bu koda tırnak işaretlerini ekleyin! Dikkatli olun: değişkenler tırnak işareti içinde olmamalıdır.
-                    Ardından, çıktı ekranınızda her seferinde yalnızca bir satır göstermek için `{clear}` komutunu kullanın.
+                    Çalışması için bu koda tırnak işaretlerini ekle! Dikkat et: değişkenler tırnak işareti içinde olmamalı.
+                    Sonra `{clear}` komutunu kullanarak çıktı ekranında her seferinde sadece bir satır göster.
 
                     ### Alıştırma 2
-                    Önceki seviyeye geri dönün ve restoran kodunuzu kopyalayın. Doğru noktalara tırnak işaretleri ekleyerek ve bazı yerlerde `{clear}` komutları ekleyerek kodun bu seviye için de çalışmasını sağlayın.
+                    Önceki seviyeye geri dön ve restoran kodunu kopyala. Doğru yerlere tırnak işareti ekleyerek kodun bu seviyede çalışmasını sağla ve birkaç `{clear}` komutu ekle.
                 example_code: |
                     ```
-                    _ Bu koda tırnak işaretlerini ekleyin _
-                    {print} Restaurant Chez Hedy'ye hoş geldiniz!
-                    {print} Bugün pizza ya da lazanya servis edeceğiz.
-                    yemek {is} {ask} Ne yemeyi istersiniz?
-                    {print} Harika bir seçim! yemek benim de favorim!
-                    sos {is} {ask} Et mi yoksa sebze mi istersiniz?
-                    {print} sos içeren yemek hemen geliyor!
+                    # Bu koda tırnak işaretlerini ekle
+                    {print} Chez Hedy restoranına hoş geldiniz!
+                    {print} Bugün pizza ya da lazanya var.
+                    yemek {is} {ask} Ne yemek istersiniz?
+                    {print} Harika seçim!  yemek  benim favorim!
+                    malzeme {is} {ask} Üstüne et mi sebze mi istersiniz?
+                    {print} Üstünde  malzeme  olan  yemek  hemen geliyor!
                     içecek {is} {ask} Yanında ne içmek istersiniz?
                     {print} Siparişiniz için teşekkür ederiz.
-                    {print} yemek ve içecek hemen hazır olacak!
+                    {print} yemek  ve  içecek  birazdan yanınızda!
+                    {sleep} _
+                    {print} Yemeğiniz hazır! Buyurun!
                     ```
             6:
                 story_text: |
