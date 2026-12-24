@@ -13,16 +13,16 @@ adventures:
                     ```
                     {ask} El protagonista de esta historia es
                     {print} {answer} camina por un bosque
-                    {print} Está bastante asustado, {answer} sigue caminando
+                    {print} Está bastante asustado/a, {answer} sigue caminando
                     {print} {answer} oye ruidos extraños por todos lados
-                    {print} Tiene miedo de que éste sea un bosque embrujado
+                    {print} Tiene miedo de que éste sea un bosque encantado
                     ```
                 story_text_2: |
                     ### Ejercicio
                     Ahora crea tu propia historia de un mínimo de 6 líneas de código.
                     Esta historia no puede ser la misma que el código de ejemplo.
-                    Utiliza mínimo un comando `{ask}` y un comando `{answer}`.
-                    La puedes hacer sobre cualquier tema que quieras.
+                    Utiliza al menos un comando `{ask}` y un comando `{answer}`.
+                    La puedes crear sobre cualquier tema que quieras.
                     Si no se te ocurre ningún tema, usa uno de estos: en el cine, un partido o un día en el zoológico.
                 answer_code: |
                     ```
@@ -30,9 +30,9 @@ adventures:
                     {ask} ¿Qué animal vi primero?
                     {print} Primero vi al {answer}
                     {print} Después vi un pingüino
-                    {print} Estaba almorzando
+                    {print} Estaba comiendo
                     {ask} ¿Qué comía el pingüino?
-                    {print} El pingüino estaba almorzando {answer}
+                    {print} El pingüino estaba comiendo {answer}
                     ```
             2:
                 story_text: |
@@ -40,7 +40,7 @@ adventures:
 
                     Para eso debes realizar un poquito más de programación. Debes dar primero un nombre al protagonista de tu historia.
 
-                    Puedes luego usar este nombre en las oraciones que siguen.
+                    Después puedes usar este nombre en cualquier lugar de una frase.
                 example_code: |-
                     ```
                     nombre {is} {ask} ¿Cómo se llama el protagonista?
@@ -59,6 +59,18 @@ adventures:
                     Corrige el código utilizando variables y el comando `{is}` con el comando `{ask}`, como has aprendido en este nivel.
 
                     **Extra** Añade un comando `{sleep}` a tu código para aumentar la tensión en tu historia.
+                answer_code: |
+                    ```
+                    {print} Un día fui al zoo
+                    primer_animal {is} {ask} ¿Qué animal vi primero?
+                    {print} Primero vi un primer_animal
+                    {print} Después vi un pingüino
+                    {print} Estaba comiendo
+                    comida {is} {ask} ¿Qué estaba comiendo el pingüino?
+                    {print} El pingüino estaba comiendo...
+                    {sleep} 3
+                    {print} comida
+                    ```
             3:
                 story_text: |
                     En el nivel 3 puedes hacer tu historia más divertida. Puedes usar aleatoriedad para cualquier monstruo, animal, o cualquier otro obstáculo, como este:
@@ -68,7 +80,7 @@ adventures:
                     {print} Ahora escucha el ruido de un animales {at} {random}
                     ```
                 story_text_2: |
-                    El comando `{add}` puede ser útil en tu historia.
+                    El comando `{add}` también puede ser útil en tu historia.
                 example_code_2: |
                     ```
                     {print} Se escucha un sonido
@@ -78,7 +90,7 @@ adventures:
                     {print} fue un animales {at} {random}
                     ```
                 story_text_3: |
-                    Este es un ejemplo del comando `{remove}` en su historia
+                    Este es un ejemplo del comando `{remove}` en tu historia
 
                     ### Ejercicio
                     Copia tu historia de los niveles anteriores en este nivel.
@@ -86,11 +98,24 @@ adventures:
                     Añade nuevas líneas de código a tu historia, de forma que todos los nuevos comandos aparezcan al menos una vez en tu historia.
                 example_code_3: |
                     ```
-                    {print} Su mochila se hizo muy pesada.
-                    {print} Dentro de ella había una botella de agua, una linterna y un ladrillo
-                    bolso {is} agua, linterna, ladrillo
-                    botar {is} {ask} ¿Qué artículo debería botar él?
-                    {remove} botar {from} bolso
+                    {print} Su mochila pesaba demasiado.
+                    {print} Dentro de ella había una botella de agua, una linterna y un ladrillo.
+                    mochila {is} agua, linterna, ladrillo
+                    deshacer {is} {ask} ¿De qué artículo se debería deshacer?
+                    {remove} deshacer {from} mochila
+                    ```
+                answer_code: |
+                    ```
+                    animales {is} león, cebra, flamenco
+                    {print} ¡Hola niñ@s! ¡Hoy vamos al zoo!
+                    animal_favorito {is} {ask} ¿Qué animal quieres ver hoy?
+                    {add} animal_favorito {to_list} animales
+                    {sleep} 2
+                    {print} Vamos a los animales {at} {random}
+                    {sleep}
+                    animal_menos_favorito {is} {ask} ¿Qué animal no quieres ver?
+                    {remove} animal_menos_favorito {from} animales
+                    {print} ¡Vamos a los animales {at} {random} ahora!
                     ```
             5:
                 story_text: |
@@ -117,6 +142,15 @@ adventures:
                     {if} final {is} bueno {print} nombre ' coge la espada y el monstruo huye rápidamente'
                     {else} {print} 'El monstruo se come' nombre
                     ```
+                answer_code: |
+                    ```
+                    nombre {is} {ask} '¿Quién es el héroe?'
+                    {print} '¡Ay, no, el avión se va a estrellar, ¿quién nos va a salvar?'
+                    {print} "Mira quien está volando por los aires, es " nombre
+                    final {is} {ask} '¿Salvarás el avión o lo destruirás?'
+                    {if} final {is} salvar {print} nombre "aterrizó el avión, ¡nos ha salvado!"
+                    {else} {print} "¡Ay, no! " nombre " está destruyendo el avión, ¡ayuda!"
+                    ```
             6:
                 story_text: |-
                     ¡Ahora que puedes usar `{elif}` puedes crear una historia incluso más interactiva! Podrías crear varios personajes que, por ejemplo, tengan diferentes características.
@@ -126,16 +160,18 @@ adventures:
                     Crea tu propia historia con 3 opciones o más usando `{elif}`.
                 example_code: |
                     ```
-                    character {is} {ask} '¿Quién te ayudará en tu aventura?'
-                    {if} character {is} 'Daisy'
+                    personaje {is} {ask} '¿Quién te ayudará en tu aventura?'
+                    {if} personaje {is} 'Daisy'
                     {print} '¡Has elegido a Daisy! ¡Ella es la más inteligente de todos!'
-                    {elif} character {is} 'Jason'
+                    {elif} personaje {is} 'Jason'
                     {print} '¡Has elegido a Jason! ¡Él es el más fuerte de todos!'
-                    {elif} character {is} 'Sam'
+                    {elif} personaje {is} 'Sam'
                     {print} '¡Has elegido a Sam! ¡Él es el más rápido de todos!'
                     ```
+                answer_code: |
+                    Respuesta propia
             9:
-                story_text: "En este nivel puedes usar varias líneas en tus comandos `{if}`, ¡de esta manera puedes mejorar tu final malo o bueno!\n\n### Ejercicio 1\n El código de ejemplo muestra dos finales diferentes; uno donde los personajes usan una máquina del tiempo y otro en el que no.\nCompleta los espacios en blanco con al menos una frase por cada final. \n**Extra** Haz que la historia dure más. ¿Qué ocurre en la historia? Puedes también añadir un segundo `{ask}` con diferentes opciones.\n\n### Ejercicio 2\nVuelve a tus historias guardadas, escoge la historia del nivel 5. Escribe un final bueno y uno malo de al menos tres líneas cada uno.\n"
+                story_text: "En este nivel puedes usar varias líneas en tus comandos `{if}`, ¡de esta manera puedes mejorar tu final malo o bueno!\n\n### Ejercicio 1\nEl código de ejemplo muestra dos finales diferentes; uno donde los personajes usan una máquina del tiempo y otro en el que no.\nCompleta los espacios en blanco con al menos una frase por cada final. \n**Extra** Haz que la historia dure más. ¿Qué ocurre en la historia? Puedes también añadir un segundo `{ask}` con diferentes opciones.\n\n### Ejercicio 2\nVuelve a tus historias guardadas, escoge la historia del nivel 5. Escribe un final bueno y uno malo de al menos tres líneas cada uno.\n"
                 example_code: |
                     ```
                     {print} '¡OH NO! ¡El T-rex se está acercando!'
@@ -149,9 +185,22 @@ adventures:
                         {print} '¡Oh, no! Richard es demasiado lento...
                         {print} _
                     ```
+                answer_code: |
+                    ```
+                    {print} '¡OH NO! ¡El T-rex se está acercando!'
+                    final = {ask} '¿Quieres un final triste o feliz?'
+                    {if} final {is} feliz
+                        {print} 'Justo a tiempo Richard salta de vuelta en la máquina del tiempo!'
+                        {print} 'Uf, menos mal que lo ha conseguido.'
+                        {print} 'Justo a tiempo'
+                    {else}
+                        {print} '¡Oh, no! Richard es demasiado lento...
+                        {print} ¡El T-rex soltó un rugido atronador'
+                        {print} ' Abre su boca y se zampa a Richard de un bocado'
+                    ```
             10:
                 story_text: |
-                    En este nivel puedes usar los comandos `{if}` y `{repeat}`  dentro de otros comandos `{if}` y `{repeat}`.
+                    En este nivel puedes usar los comandos `{if}` y `{repeat}` dentro de otros comandos `{if}` y `{repeat}`. 
                     Esto te da muchas opciones y te ayuda a hacer tu historia mas interactiva.
 
                     ### Ejercicio 1
@@ -171,9 +220,9 @@ adventures:
                         {print} 'Robin ve un libro que luce interesante'
                         libro = {ask} '¿Compra el libro Robin?'
                         {if} libro {is} si
-                            {print} 'Robin compra el libro y se va a casa'
-                        {else}
-                            {print} 'Robin deja la tienda y se va a casa'
+                        _{print} 'Robin compra el libro y se va a casa'
+                        _{else}
+                        _{print} 'Robin deja la tienda y se va a casa'
                     {else}
                         {print} 'Robin se va a casa'
                     ```
@@ -185,6 +234,37 @@ adventures:
 
                     ### Ejercicio 2
                     Encuentra una historia de un nivel anterior, añade un `{and}` o un `{or}`.
+                example_code_2: |
+                    ```
+                    {print} 'Nuestro héroe camina por el bosque'
+                    {print} 'El camino se divide en dos vías'
+                    camino = {ask} '¿Qué camino debe elegir?'
+                    arma = {ask} '¿Qué arma saca?'
+                    {if} camino {is} izquierda {and} arma {is} espada
+                        _
+                    ```
+                answer_code: |
+                    ```
+                    {print} 'Robin está paseando por el centro de la ciudad'
+                    ubicacion = {ask} '¿Robin va a una tienda, o se va a casa?'
+                    {if} ubicacion {is} tienda
+                        {print} 'Ella entra en la tienda.'
+                        {print} 'Robin ve un libro que parece interesante'
+                        libro = {ask} '¿Robin va a comprar el libro?'
+                        {if} sibro {is} sí
+                            {print} 'Robin compra el libro y se va a casa'
+                        {else}
+                            {print} 'Robin deja la tienda y se va a casa'
+                    {else}
+                        {print} 'Robin se va a casa'
+                        helado = {ask} '¿Robin para a comprar un helado de camino a casa?'
+                        {if} helado {is} sí
+                            {print} 'Robin para primero a por un helado'
+                            {print} 'Elige un sorbete de limón'
+                            {print} 'Está delicioso'
+                        {else}
+                            {print} 'Se va directa a casa'
+                    ```
             11:
                 story_text: |
                     En este nivel puedes usar el comando `{for}` en tu historia. De esta manera puedes programar fácilmente el libro para niños «oso pardo, oso pardo, ¿qué ves ahí?»
@@ -193,13 +273,31 @@ adventures:
 
                     Lee <a href="https://fliphtml5.com/jmlya/nquy"> la historia </a> si no la conoces, asegúrate que se imprime igual que el libro.
                 example_code: "```\nanimales = _ , _ , _ \n{print} 'Oso pardo, Oso pardo'\n {print} '¿Qué ves?'\n```\n"
+                answer_code: |
+                    ```
+                    animales = pájaro rojo, pato amarillo, caballo azul, rana verde, gato morado, perro blanco, oveja negra, pez dorado, profesor
+                    {print} 'Oso pardo, oso pardo'
+                    {print} '¿Qué ves?'
+                    {for} animal {in} animales
+                        {print} 'Veo un ' animal ' mirándome'
+                        {print} animal ', ' animal
+                        {print} '¿Qué ves?'
+                    {print} 'Veo niños mirándome'
+                    {print} 'Niños, niños'
+                    {print} '¿Qué veis?'
+                    {print} 'Vemos un '
+                    {for} animal {in} animales
+                        {print} animal
+                    {print} 'mirándonos'
+                    {print} '¡Eso es lo que vemos!'
+                    ```
             16:
                 story_text: |
                     Usar un bucle `{while}` puede hacer que tus historias sean más interesantes. Por ejemplo, puedes usar `{while} game == 'on'` para seguir jugando hasta que termine.
                     O puedes usar `{while} sword == 'lost'` para evitar que el jugador continúe el juego hasta que encuentre algo.
 
-                    ### Exercise
-                    The example code shows you how to use the `{while}` loop in a story. Now **think of your own scenario** in which the player has to find something before they can continue.
+                    ### Ejercicio
+                    El código de ejemplo te muestra como utilizar el bucle `{while}` en una historia. Ahora **imagina tu propia situación** en la que el jugador tiene que encontrar algo antes de que pueda continuar.
             13:
                 example_code: |
                     ```
@@ -210,8 +308,18 @@ adventures:
                     Vamos a imprimir una historia, y tenemos que usar corchetes con `{print}`.
 
                     ### Ejercicio
-                    Crea una historia de al menos 5 oraciones. Primero, usa la variable `nombre` en tu historia. Luego crea dos otras variables y usa también.
-                    Consejo: Recuerda las comas en un `{print} entre texto y variables!
+                    Crea una historia de al menos 5 oraciones. Primero, usa la variable `name` en tu historia. Luego crea dos otras variables y usa también.
+                    Consejo: ¡Recuerda las comas en un `{print}` entre texto y variables!
+                answer_code: |
+                    ```
+                    nombre = 'Hedy'
+                    {print}('¡Bienvenido a esta historia!')
+                    {print}('Érase una vez, había un loro llamado ', nombre '.')
+                    {print}('¡A ' nombre, ' le encantaba programar!')
+                    {print}("Tristemente, los otros loros no sabían como programar.")
+                    {print}('Un día ', nombre, ' decidió enseñar programación a los otros loros')
+                    {print}('¡Las clases resultaron ser un gran éxito entre los demás loros!')
+                    ```
             8:
                 example_code: |
                     ```
@@ -219,19 +327,24 @@ adventures:
                     {repeat} 5 {times} {print} '¡Ayuda!'
                     {print} '¿Por qué nadie me ayuda?'
                     ```
+                story_text: |
+                    ### Ejercicio
+                    Vuelve a crear este programa **usando solo 3 líneas**
+                show_output: Verdadero
             4:
                 story_text: |
                     ### Ejercicio
-                    Recrea esta historia interactiva!
+                    ¡Recrea esta historia interactiva!
                     Recuerda usar las comillas y siempre ejecutar el programa varias veces para ver qué ocurre.
                 example_code: |
                     nombre {is} {ask} '¿Cuál es tu nombre?'
-                    {print} 'El personaje principal se llama ' nombre
+                    {print}  'El personaje principal se llama ' nombre
                     {print} nombre  ' ahora va a caminar por el bosque'
-                    {print} nombre ' está un poco asustado'
+                    {print} nombre ' está un poco asustado/a'
                     animales {is} 🦔, 🐿, 🦉, 🦇
                     {print} 'Oyen el sonido de un ' animales {at} {random}
                     {print} nombre ' piensa que este es un bosque encantado'
+                show_output: Verdadero
     add_remove_command:
         name: '{add} {to_list} y {remove} {from}'
         default_save_name: comando_añadir_borrar
