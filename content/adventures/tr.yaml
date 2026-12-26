@@ -2350,6 +2350,25 @@ adventures:
                     `{if}` komutuna bir şart yazman gerekir. Bu seviyede şartı yazma şekli de biraz değişiyor. Bu seviyeden itibaren kelimeler yerine işaretler kullanacağız.
                     Önceden iki şeyi karşılaştırmak için sadece `{is}` kullanıyorduk. Artık iki tane eşittir işareti kullanabilirsin: `==`. Çoğu programlama dilinde de böyle yazılır.
                     Ayrıca artık şartın bulunduğu satırın sonuna iki nokta koymamız gerekiyor.
+                example_code: |
+                    ```
+                    en_sevdiğin_renk = {input}('En sevdiğin renk hangisi?')
+                    {if} en_sevdiğin_renk == 'yeşil':
+                        {print}('Yaşasın, benim de!')
+                    {elif} en_sevdiğin_renk == 'pembe':
+                        {print}('Harika seçim!')
+                    {else}:
+                        {print}('Hmm, ben aynı fikirde değilim')
+                    ```
+                    ```
+                    isim = {input}('Senin adın ne?')
+                    {if} isim _ 'Hedy':
+                        {print}('Harikasın!')
+                    {else} _
+                        {print}('Tanıştığımıza memnun oldum!')
+                    ```
+                answer_code: |
+                    Cevap öğrenciye göre değişir
     in_command:
         default_save_name: içinde_komutu
         description: içinde komutuna giriş
@@ -5555,3 +5574,73 @@ adventures:
                     ```
                 answer_code: |
                     Cevap öğrenciye göre değişir
+    market:
+        levels:
+            13:
+                story_text: |
+                    Bu macerada bir market için kod yazabilirsin. Örnek koda bir göz at.
+                    Bu markette elma, ekmek ve peynir satılıyor. Müşterilere her ürünün fiyatını söyleyip kaç tane almak istediklerini sorabilir misin?
+                    Hatta markete yeni ürünler de ekleyebilirsin. Müşteriye ne kadar ödeyeceğini söylemeyi de unutma.
+                example_code: |
+                    ```
+                    #Hedy marketini tanıt:
+                    {print}('Hedy marketine hoş geldiniz!')
+                    {print}('Burada ekmek, elma ve peynir satıyoruz')
+
+                    #Müşteriye kaç tane almak istediğini sor:
+                    ekmek_fiyatı = 5
+                    {print}('Bir ekmeğin fiyatı: ', _ )
+                    ekmek_sayısı = {input}('Kaç ekmek almak istersiniz?')
+                    toplam_ekmek = ekmek_fiyatı * _
+
+                    elma_fiyatı =
+
+
+                    #Toplam fiyatı söyle:
+
+
+
+
+                    ```
+                answer_code: |
+                    ```
+                    #Hedy marketini tanıt:
+                    {print}('Hedy marketine hoş geldiniz!')
+                    {print}('Burada ekmek, elma ve peynir satıyoruz')
+
+                    #Müşteriye kaç tane almak istediğini sor:
+                    ekmek_fiyatı = 5
+                    {print}('Bir ekmeğin fiyatı: ', ekmek_fiyatı)
+                    ekmek_sayısı = {input}('Kaç ekmek almak istersiniz?')
+                    toplam_ekmek = ekmek_fiyatı * ekmek_sayısı
+
+                    elma_fiyatı = 1
+                    {print}('Bir elmanın fiyatı: ', elma_fiyatı)
+                    elma_sayısı = {input}('Kaç elma almak istersiniz?')
+                    toplam_elma = elma_fiyatı * elma_sayısı
+
+                    peynir_fiyatı = 8
+                    {print}('Bir parça peynirin fiyatı: ', peynir_fiyatı)
+                    peynir_sayısı = {input}('Kaç parça peynir almak istersiniz?')
+                    toplam_peynir = peynir_fiyatı * peynir_sayısı
+
+                    #Toplam fiyatı söyle:
+                    toplam = toplam_ekmek + toplam_elma + toplam_peynir
+                    {print}('Toplam ', toplam, ' lira lütfen.')
+                    {print}('İyi günler!')
+
+                    ```
+    operators:
+        levels:
+            13:
+                story_text: |
+                    Matematikte iki sayıyı karşılaştıran başka işaretler de görmüş olabilirsin. Örneğin "büyük ya da eşit" işareti.
+                    Bu işaretler programlamada da var, onlara operatör diyoruz.
+                    Birinci sayının ikinciden küçük ya da ikinciye eşit olup olmadığını kontrol etmek istersen `<=` kullanabilirsin. Örneğin yaş `<=` 11.
+                    Birinci sayının ikinciden büyük ya da ikinciye eşit olup olmadığını kontrol etmek istersen `>=` kullanabilirsin. Örneğin puan `>=` 11.
+                example_code: |
+                    ```
+                    boy = {input}('Boyun kaç santimetre?')
+                    {if} boy >= 160:
+                        {print}('Yaşasın, boyun yetiyor. Hız treninde iyi eğlenceler!')
+                    ```
