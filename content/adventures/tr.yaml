@@ -2777,24 +2777,27 @@ adventures:
                     ```
             13:
                 story_text: |-
-                    Gerçek Python koduna ulaştık! Yani bu, bundan sonra `{print}` ve `{range}` ile beraber artık bir de parantez kullanmamız gerektiği anlamına geliyor.
-                    Bu aynı zamanda İngilizce komutları kullandığınız sürece bu seviyedeki Hedy kodunu herhangi bir Python ortamında kullanabileceğiniz anlamına gelir. Şimdiye kadar kullanmadıysanız, bunu yapmak için komutlar menüsünden geçişi değiştirebilirsiniz.
+                    Kodumuz artık gerçek Python'a daha çok benziyor!
+                    Bu seviyede yeni komut görmeyeceksin. Sadece komutları biraz farklı, Python'a daha çok benzeyen bir şekilde yazacağız.
+                    Yani bundan sonra `{print}` ile birlikte parantez kullanmamız gerekiyor.
+                    Ayrıca İngilizce komutları kullandığın sürece bu seviyedeki temel Hedy kodlarını her Python ortamında çalıştırabilirsin.
+                    Şimdiye kadar İngilizce komutlara geçmediysen bunu komutlar menüsündeki anahtarla yapabilirsin.
                 example_code: |
                     ```
                     {print}('Merhaba!')
-                    {for} i {in} {range}(1, 10):
-                        {print}('Bu, satır ', i)
                     ```
-                story_text_2: Birden fazla öğe yazdırmak istiyorsanız, bunları virgülle ayırmanız gerekir.
+                story_text_2: Birden çok şey yazdırmak istersen aralarına virgül koyman gerekiyor.
                 example_code_2: |
                     ```
                     sıcaklık = 25
-                    {print}('Hava dışarıda ', sıcaklık, ' derece')
+                    {print}('Dışarısı ', sıcaklık, ' derece')
                     ```
                     ```
                     isim = 'Hedy'
-                    {print}('Benim adım ', isim)
+                    {print} _ 'Benim adım ', isim _
                     ```
+                answer_code: |
+                    Cevap öğrenciye göre değişir
         name: '{print}'
     quizmaster:
         name: Kısa sınav ustası
@@ -5643,4 +5646,83 @@ adventures:
                     boy = {input}('Boyun kaç santimetre?')
                     {if} boy >= 160:
                         {print}('Yaşasın, boyun yetiyor. Hız treninde iyi eğlenceler!')
+                    ```
+                story_text_3: |
+                    Bir şeyin başka bir şeye eşit *olmadığını* da kontrol edebilirsin. Bunun için `!=` kullan, şöyle:
+                example_code_3: |
+                    ```
+                    isim = {input}('Senin adın ne?')
+                    {if} isim != 'Hedy':
+                        {print}('Sen Hedy değilsin')
+
+                    ```
+                answer_code: |
+                    Cevap öğrenciye göre değişir
+    park:
+        levels:
+            13:
+                story_text: |
+                    Bu macera, içinde birkaç eğlence olan bir lunaparkla ilgili. Ama bu eğlencelere katılmak için bazı şartlara uyman gerekiyor. Örneğin boyun ve yaşın uygun olmalı.
+                    Örnek kodu tamamla. Perili ev için bir alt yaş sınırı var. Yükseklik korkun varsa hız trenine binemezsin tabii. Hız trenine bir de en az boy şartı ekle.
+                    Atlıkarınca küçük çocuklar için. O yüzden ona da bir üst yaş sınırı ekle. İstersen başka eğlenceler de ekleyebilirsin!
+                example_code: |
+                    ```
+                    {print}("'Hedy Tepesi' lunaparkına hoş geldin!")
+                    {print}("Bu lunaparkta üç eğlencemiz var: perili ev, hız treni ve atlıkarınca." )
+
+                    #Üç eğlenceden birini dene:
+                    eğlence = {input}('Hangi eğlenceyi denemek istersin?')
+
+                    {if} eğlence == 'perili ev':
+                        yaş = {input}('Kaç yaşındasın?')
+                        {if} yaş > 12:
+                            {print}('Yaşın yetiyor. Korkmanın tadını çıkar!')
+                        _ :
+                            {print}('Üzgünüm, yaşın yetene kadar beklemen gerekiyor.')
+
+                    {if} eğlence == 'hız treni':
+                        korku = {input}('Yükseklik korkun var mı?')
+                        {if} korku == 'evet':
+                            {print}('Üzgünüm, senin yerde kalman daha iyi.')
+                        {elif} _ :
+                            boy = _
+
+                    {if} eğlence == 'atlıkarınca':
+                        _
+
+                    ```
+                answer_code: |
+                    ```
+                    {print}("'Hedy Tepesi' lunaparkına hoş geldin!")
+                    {print}("Bu lunaparkta üç eğlencemiz var: perili ev, hız treni ve atlıkarınca." )
+
+                    #Üç eğlenceden birini dene:
+                    eğlence = {input}('Hangi eğlenceyi denemek istersin?')
+
+                    {if} eğlence == 'perili ev':
+                        yaş = {input}('Kaç yaşındasın?')
+                        {if} yaş > 12:
+                            {print}('Yaşın yetiyor. Korkmanın tadını çıkar!')
+                        {else}:
+                            {print}('Üzgünüm, yaşın yetene kadar beklemen gerekiyor.')
+
+                    {if} eğlence == 'hız treni':
+                        korku = {input}('Yükseklik korkun var mı?')
+                        {if} korku == 'evet':
+                            {print}('Üzgünüm, senin yerde kalman daha iyi.')
+                        {elif} korku == 'hayır' :
+                            boy = {input}('Boyun kaç santimetre?')
+                            {if} boy > 150:
+                                {print}('İyi eğlenceler!')
+                            {else}:
+                                {print}('Üzgünüm, boyun yetmiyor.')
+
+
+                    {if} eğlence == 'atlıkarınca':
+                        yaş = {input}('Kaç yaşındasın?')
+                        {if} yaş < 10:
+                            {print}('Bu eğlence tam sana göre. İyi eğlenceler!')
+                        {else}:
+                            {print}('Üzgünüm, bunun için fazla büyüksün.')
+
                     ```
