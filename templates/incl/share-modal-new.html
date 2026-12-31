@@ -21,9 +21,9 @@
                 </div>
               </div>
       
-              <div class="flex gap-8 items-center mt-4">
-                <button class="blue-btn-new" id="do_hand_in_button"> <span class="fa-regular fa-paper-plane mr-4"></span> {{_('hand_in')}}</button>
-                <a href="#" _="on click trigger closeShareModal">{{_('ill_work_some_more')}}</a>
+              <div class="flex flex-wrap gap-4 justify-end items-center mt-4">
+                <button class="blue-btn-new" data-cy="keep_working_button" _="on click trigger closeShareModal">{{_('ill_work_some_more')}}</button>
+                <button class="green-btn-new" id="do_hand_in_button"> <span class="fa-regular fa-paper-plane mr-4"></span> {{_('hand_in')}}</button>
               </div>
             </div>      
             <div data-view="if-submitted">
@@ -42,8 +42,9 @@
             <p><a href="/login">{{_('login')}}</a></p>
           </div>        
         {% endif %}
-        <div class="flex justify-end mt-4">
-          <button class="blue-btn-new" _="on click trigger closeShareModal">{{_('close')}}</button>
+        {# While the program is not handed in yet, the "work on it a little longer" button closes the modal instead #}
+        <div class="flex justify-end mt-4" {% if username and current_user_is_in_class %}data-view="if-submitted"{% endif %}>
+          <button class="blue-btn-new" data-cy="close_share_modal_button" _="on click trigger closeShareModal">{{_('close')}}</button>
         </div>
       </div>
     </div>
