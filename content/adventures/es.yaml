@@ -384,6 +384,16 @@ adventures:
                     _
                     {print} Recibe un batido de sabores {at} {random}
                     ```
+                answer_code: |
+                    ```
+                    {print} Batido misterioso
+                    sabores {is} fresa, chocolate, vainilla
+                    espera {is} {ask} ¿Qué sabor estás esperando?
+                    {add} espera {to_list} sabores
+                    alergias {is} {ask} ¿Eres alérgico a cualquiera de los sabores?
+                    {remove} alergias {from} sabores
+                    {print} Recibe un batido de sabores {at} {random}
+                    ```
     ask_command:
         default_save_name: comando_preguntar
         description: Introducción al comando {ask}
@@ -405,8 +415,25 @@ adventures:
                     Prueba el comando `{ask}` y el comando `{answer}`. Primero, rellena los espacios en blanco para hacer que este programa funcione.
                     Luego, pregunta otras dos preguntas utilizando el comando `{ask}`, después de cada `{ask}` usa un `{answer}` para imprimir la respuesta en la pantalla.
                 example_code_3: |
+                    ```
                     _ ¿Cómo estás?
-                    _ Estás
+                    _ Estás _
+                    ```
+                example_code_2: |
+                    ```
+                    {print} ¡Hola!
+                    {ask} ¿Cómo te llamas?
+                    {print} ¡Hola, {answer}!
+                    ```
+                answer_code: |
+                    ```
+                    {ask} ¿Cómo estás?
+                    {print} Estás {answer}
+                    {ask} ¿Cuál es tu deporte favorito?
+                    {print} Te gusta {answer}
+                    {ask} ¿Cuál es tu deporte menos favorito?
+                    {print} {answer} es tu deporte menos favorito
+                    ```
             2:
                 example_code: |
                     ```
@@ -422,12 +449,28 @@ adventures:
                     Este ejemplo te muestra cómo puedes usar las variables 'nombre' y 'edad'.
 
                     ## {ask}
-                    ¿Ves cómo ha cambiado también el comando `{ask}`?
-                    Para indicarle al ordenador en qué variable quieres almacenar tu respuesta, empiezas tu línea con el nombre de la variable, luego `{is}` y luego el `{ask}`.
+                    ¿Ves cómo ha cambiado también el comando `{ask}`? Para indicarle al ordenador en qué variable quieres almacenar tu respuesta, empiezas tu línea con el nombre de la variable, luego `{is}` y luego el `{ask}`.
                 story_text_2: |
                     ### Ejercicio
                     Es hora de crear tus propias variables! Pregunta al jugador qué es su bebida favorita y su libro favorito y imprime las respuestas.
                     Completa el programa imprimiendo en una línea todas las cosas que le gustan al jugador.
+                example_code_2: |
+                    ```
+                    animal_favorito {is} {ask} ¿Cuál es tu animal favorito?
+                    {print} Me gusta animal_favorito
+
+                    {print} Así que te gusta _ , _ y _ .
+                    ```
+                answer_code: |
+                    ```
+                    animal_favorito {is} {ask} ¿Cuál es tu animal favorito?
+                    {print} Me gusta animal_favorito
+                    bebida_favorita {is} {ask} ¿Cuál es tu bebida favorita?
+                    {print} Me gusta beber bebida_favorita
+                    libro_favorito {is} {ask} ¿Cuál es tu libro favorito?
+                    {print} Me gusta leer libro_favorito
+                    {print} Así que te gusta animal_favorito, bebida_favorita y libro_favorito
+                    ```
             13:
                 story_text: El último cambio que tenemos que hacer para conseguir el código en Python es cambiar `{ask}` por `{input}`.
                 example_code: |
@@ -436,6 +479,8 @@ adventures:
                     nombre = {input}('¿Cómo te llamas?')
                     {print}('Así que te llamas ', nombre)
                     ```
+                answer_code: |
+                    Respuesta propia
         name: '{ask}'
     calculator:
         name: calculadora
@@ -447,10 +492,10 @@ adventures:
                     Ahora que puedes calcular, ¡puedes hacer una calculadora!
                 example_code: |
                     ```
-                    número_1 = {ask} 'Rellena el primer número:'
-                    número_2 = {ask} 'Escribe el segundo número:'
-                    respuesta_correcta = número_1 * número_2
-                    {print} número_1 ' por ' número_2 ' es ' respuesta_correcta
+                    numero_1 = {ask} 'Rellena el primer número:'
+                    numero_2 = {ask} 'Escribe el segundo número:'
+                    respuesta_correcta = numero_1 * numero_2
+                    {print} numero_1 ' por ' numero_2 ' es ' respuesta_correcta
                     ```
                 story_text_2: |
                     ### Ejercicio
@@ -466,6 +511,29 @@ adventures:
                 story_text_3: |
                     **Extra** También puedes dejar que el ordenador haga productos aleatorios por sí mismo usando `{random}`.
                 example_code_3: "```\nnumeros = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10\nnumero_1 = _\nnumero_2 = _\nrespuesta_correcta = numero_1 * numero_2\nrespuesta_dada = {ask} '¿Cuánto es ' number_1 ' veces ' number_2 '?'\n{if} _\n{else} _\n```"
+                answer_code: |
+                    Ejercicio
+                    ```
+                    respuesta_correcta = 11 * 27
+                    respuesta = {ask} '¿Cuánto es 11 por 27?'
+                    {if} respuesta {is} respuesta_correcta 
+                    {print} '¡Buen trabajo!'
+                    {else}
+                    {print} '¡Incorrecto! Era ' respuesta_correcta
+                    ```
+
+                    Extra
+                    ```
+                    numeros = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                    numero_1 = numeros {at} {random}
+                    numero_2 = numeros {at} {random}
+                    respuesta_correcta = numero_1 * numero_2
+                    respuesta_dada = {ask} '¿Cuánto es ' numero_1 ' por ' numero_2 '?'
+                    {if} respuesta_dad {is} respuesta_correcta
+                    {print} '¡Buen trabajo!'
+                    {else}
+                    {print} '¡Incorrecto! Era ' respuesta_correcta
+                    ```
             15:
                 example_code: |
                     ```
@@ -482,7 +550,19 @@ adventures:
                 story_text: "En esta aventura vamos a crear una calculadora que calcule tu nota media por ti. Si consigues que tu calculadora funcione, puedes avanzar a la siguiente aventura, que te permitirá añadir dos funciones adicionales.\n\n### Ejercicio 1\nRellena los huecos en blanco para hacer que la calculadora funcione.\n* Empieza por la cuarta línea, añade una pregunta para averiguar que nota obtuvo el alumno.\n* En la quinta línea, querrás calcular el total de todas las notas, así que total = total + nota.\n* Después tenemos que establecer el valor devuelto. Queremos devolver la media, así que el total dividio por la cantidad de pruebas (4).\n* Por último completamos el código llamando a la función de la línea 8.\n\n¿Lo conseguiste? ¡Increíble! ¿Quieres añadir aún más a tu calculadora? **¡Esta aventura continúa en la siguiente aventura!**\n"
             11:
                 example_code: "```\nnumeros = 1, 2, 3\n{for} _\n    {for} _\n        respuesta = {ask} _\n        correcta = numero_1 * numero_2\n        {if} respuesta {is} correcta\n            {print} '¡Gran trabajo!'\n        {else}\n            {print} 'No es correcto. La respuesta correcta es ' correcta\n```\n"
-                story_text: "¡Este juego de calculadora te ayuda a practicar las tablas de multiplicación!\n### Ejercicio\nRellena los huecos en blanco. Queremos que este programa pregunte al jugador las siguientes preguntas:\n```\n¿Cuánto es 1 veces 1?\n¿Cuánto es 1 veces 2?\n¿Cuánto es 1 veces 3?\n¿Cuánto es 2 veces 1?\n¿Cuánto es 2 veces 2?\n¿Cuánto es 2 veces 3?\n¿Cuánto es 3 veces 1?\n¿Cuánto es 3 veces 2?\n¿Cuánto es 3 veces 3?\n_\n```\n"
+                story_text: "¡Este juego de calculadora te ayuda a practicar las tablas de multiplicación!\n### Ejercicio\nRellena los huecos en blanco. Queremos que este programa pregunte al jugador las siguientes preguntas:\n```\n¿Cuánto es 1 por 1?\n¿Cuánto es 1 por 2?\n¿Cuánto es 1 por 3?\n¿Cuánto es 2 por 1?\n¿Cuánto es 2 por 2?\n¿Cuánto es 2 por 3?\n¿Cuánto es 3 por 1?\n¿Cuánto es 3 por 2?\n¿Cuánto es 3 por 3?\n_\n```\n"
+                answer_code: |
+                    ```
+                    numeros = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                    {for} numero_1 {in} numeros
+                        {for} numero_2 {in} numeros
+                            respuesta = {ask} '¿Cuánto es ' numero_2 ' por ' numero_1 '?'
+                            correcto = numero_1 * numero_2
+                            {if} respuesta {is} correcto
+                                {print} '¡Buen trabajo!'
+                            {else}
+                                {print} 'Es incorrecto. La respuesta correcta es ' correcto
+                    ```
             16:
                 story_text: |
                     Puedes agregar el bucle `{while}` al juego de la calculadora que aprendiste a hacer en el nivel anterior.
@@ -519,24 +599,77 @@ adventures:
                     ¿Puedes completar la línea 10 para que el código funcione?
 
                     ### Ejercicio 2
-                    Da al jugador retroalimentación cuando ingrese una respuesta, como `{print} 'Correcto!'` o `{print} 'Incorrecto! La respuesta correcta es ' correct_answer`.
+                    Dale al jugador respuesta cuando ingrese una respuesta, como `{print} 'Correcto!'` o `{print} 'Incorrecto! La respuesta correcta es ' correct_answer`.
                 example_code: |
-                    puntuación = 0
-                    #Preguntando 10 preguntas matemáticas:
+                    ```
+                    puntuacion = 0
+                    #Haciendo 10 preguntas matemáticas:
                     {repeat} 10 {times}
                         #Elegir una pregunta aleatoria:
-                        números = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
-                        número_1 = números {at} {random}
-                        número_2 = números {at} {random}
-                        respuesta_correcta = número_1 * número_2
-                        #Preguntando la pregunta:
-                        {print} '¿Qué es ' número_1 ' por ' número_2 '?'
+                        numeros = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                        numero_1 = números {at} {random}
+                        numero_2 = números {at} {random}
+                        respuesta_correcta = numero_1 * numero_2
+                        #Haciendo la pregunta:
+                        {print} '¿Qué es ' numero_1 ' por ' numero_2 '?'
                         respuesta = {ask} 'Escribe tu respuesta aquí...'
                         {print} 'Tu respuesta es ' respuesta
                         #Contando los puntos
                         {if} _ {is} _
-                            puntuación = puntuación + 1
-                    {print} '¡Buen trabajo! Tu puntuación es... ' puntuación ' de 10!'
+                            puntuacion = puntuacion + 1
+                    {print} '¡Buen trabajo! ¡Tu puntuación es... ' puntuacion ' de 10!'
+                    ```
+                answer_code: |
+                    Ejercicio 1
+                    ```
+                    puntuacion = 0
+                    {repeat} 10 {times}
+                        numeros = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                        numero_1 = números {at} {random}
+                        numero_2 = números {at} {random}
+                        respuesta_correcta = numero_1 * numero_2
+                        {print} '¿Qué es ' numero_1 ' por ' numero_2 '?'
+                        respuesta = {ask} 'Escribe tu respuesta aquí...'
+                        {print} 'Tu respuesta es ' respuesta
+                        {if} respuesta {is} respuesta_correcta
+                            puntuacion = puntuacion + 1
+                    {print} '¡Buen trabajo! ¡Tu puntuación es... ' puntuacion ' de 10!'
+                    ```
+                    Ejercicio 2
+                    ```
+                    puntuacion = 0
+                    {repeat} 10 {times}
+                        numeros = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                        numero_1 = números {at} {random}
+                        numero_2 = números {at} {random}
+                        respuesta_correcta = numero_1 * numero_2
+                        {print} '¿Qué es ' numero_1 ' por ' numero_2 '?'
+                        respuesta = {ask} 'Escribe tu respuesta aquí...'
+                        {print} 'Tu respuesta es ' respuesta
+                        {if} respuesta {is} respuesta_correcta
+                            puntuacion = puntuacion + 1
+                        {else}
+                            {print} '¡Incorrecto! La respuesta correcta es ' respuesta_correcta
+                    {print} '¡Buen trabajo! ¡Tu puntuación es... ' puntuacion ' de 10!'
+                    ```
+            13:
+                story_text: |
+                    En este nivel harás un programa para practicar las multiplicaciones. 
+                    Tu eliges qué números quieres multiplicar. 
+                    Termina el código: Imprime si la respuesta es correcta o incorrecta, e imprime la respuesta correcta si se cometió error.
+                example_code: |
+                    ```
+                    #Pregunta las variables para multiplicar:
+                    numero_1 = {input}('¿Cuál es el primer número que quieres multiplicar?')
+                    numero_2 = {input}('¿Cuál es el segundo número que quieres multiplicar?')
+
+                    #Preguntar por la respuesta y comprobarla:
+                    respuesta = {input}('¿Cuánto es ',numero_1, ' por ', numero_2, '?' )
+                    respuesta_correcta = numero_1 * numero_2
+                    {if} respuesta _
+                        {print}('¡Sí, es correcto!')
+                    _
+                    ```
     clear_command:
         default_save_name: comando_limpiar
         description: Comando {clear}
@@ -2979,6 +3112,24 @@ adventures:
         name: '{and} y {or}'
         description: y, o
         default_save_name: y_o_comando
+        levels:
+            10:
+                story_text: |-
+                    ¡Ahora aprenderemos `{and}` y `{or}`! Si quieres comprobar dos afirmaciones, no tienes que usar dos `{if}`, sino que puedes usar `{and}` y `{or}`.
+                    Si usas `{and}`, ambas afirmaciones, la izquierda y la derecha de `{and}`, deben ser verdaderas. También podemos usar `{or}`. En ese caso, solo una afirmación debe ser correcta.
+                example_code: |
+                    ```
+                    nombre = {ask} '¿Cómo te llamas?'
+                    edad = {ask} '¿Cuántos años tienes?'
+                    {if} nombre {is} 'Hedy' {and} edad {is} 2
+                        {print} '¡Eres el Hedy real!'
+                    {elif} nombre {is} Hedy {or} edad {is} 2
+                        {print} 'Casi.. ¡pero no eres Hedy!'
+                    {else}
+                        {print} '¡No eres Hedy!'
+                    ```
+                answer_code: |
+                    Respuesta propia
     elif_command:
         name: '{elif}'
         description: '{elif}'
